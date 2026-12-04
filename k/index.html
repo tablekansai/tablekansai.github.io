@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kalender · TABLE KANSAI</title>
+<link rel="icon" href="/assets/img/logo.png">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f4f0e8; color: #473B33; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; text-align: center; }
+  main { padding: 32px 24px; max-width: 380px; }
+  img { width: 56px; height: auto; }
+  .brand { letter-spacing: .3em; font-size: 12px; margin: 14px 0 28px; }
+  h1 { font: 400 26px/1.2 Georgia, "Times New Roman", serif; margin: 0 0 6px; }
+  .wann { margin: 0 0 4px; }
+  .wo { margin: 0; font-size: 14px; opacity: .75; }
+  .btn { display: inline-block; margin-top: 26px; padding: 14px 26px; border-radius: 999px; background: #4E5545; color: #f4f0e8; text-decoration: none; font-weight: 600; border: 0; font-size: 16px; cursor: pointer; }
+  .tipp { font-size: 13px; margin-top: 18px; opacity: .8; }
+  .alt { font-size: 12px; margin-top: 26px; opacity: .6; }
+  .alt a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/assets/img/logo.png" alt="">
+  <p class="brand">TABLE KANSAI</p>
+  <div id="inhalt"><p>…</p></div>
+</main>
+<script>
+// Kurzer Kalenderlink aus dem Dining Pass:
+//   /k/#i.CODE  Kalenderdatei (.ics) für iPhone, Mac, Outlook – wird hier im Browser erstellt
+//   /k/#g.CODE  weiter zu Google Kalender
+// CODE = base64url von «1|Buchung|JJJJMMTThhmm (Japan-Zeit)|Minuten|Sprache|Name|Name JP|Lage|Maps|Personen|Restaurant-Nr.».
+// Alles steht im Teil nach # und verlässt das Gerät nicht (ausser beim Weiterleiten zu Google).
+(function () {
+  var T = {
+    de: { personen: "Personen", buchung: "Buchung", rnr: "Reservationsnummer Restaurant", notiz: "Bitte sei 5–10 Minuten vor der reservierten Zeit da.", notfall: "Notfall",
+          erinnerung: "In 2 Stunden beginnt dein Erlebnis", ortszeit: "Uhr Ortszeit Japan", knopf: "Zum Kalender hinzufügen",
+          tipp: "Auf dem iPhone danach unten auf «Hinzufügen» tippen. Der Haken oben rechts schliesst nur das Fenster.",
+          alt: "Klappt nicht? Andere Variante öffnen", fehler: "Dieser Kalenderlink ist unvollständig.", google: "Weiter zu Google Kalender …",
+          tage: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
+          monate: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"] },
+    fr: { personen: "personnes", buchung: "Référence", rnr: "N° de réservation du restaurant", notiz: "Merci d’arriver 5 à 10 minutes avant l’heure réservée.", notfall: "Urgence",
+          erinnerung: "Votre expérience commence dans 2 heures", ortszeit: "heure locale au Japon", knopf: "Ajouter au calendrier",
+          tipp: "Sur iPhone, touchez ensuite « Ajouter » en bas. La coche en haut à droite ferme seulement la fenêtre.",
+          alt: "Cela ne fonctionne pas ? Ouvrir l’autre variante", fehler: "Ce lien de calendrier est incomplet.", google: "Ouverture de Google Agenda …",
+          tage: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+          monate: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"] }
+  };
+  var inhalt = document.getElementById("inhalt");
+  var esc = function (s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var zeige = function (html) { inhalt.innerHTML = html; };
+
+  var m = location.hash.slice(1).match(/^([ig])\.([A-Za-z0-9_-]{8,})$/);
+  var f = null;
+  if (m) {
+    try {
+      var bin = atob(m[2].replace(/-/g, "+").replace(/_/g, "/"));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      f = new TextDecoder().decode(bytes).split("|");
+    } catch (e) { f = null; }
+  }
+  var z = f && f[0] === "1" && (f[2] || "").match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/);
+  var L = T[f && f[4]] || T[/^fr\b/i.test(navigator.language || "") ? "fr" : "de"];
+  document.documentElement.lang = L === T.fr ? "fr" : "de";
+  if (!z) { zeige("<p>" + L.fehler + "</p>"); return; }
+
+  var buchung = f[1], dauer = Math.min(Math.max(+f[3] || 120, 30), 600), name = f[5], nameJp = f[6], lage = f[7], maps = f[8], personen = f[9], rnr = f[10];
+  var startMs = Date.UTC(+z[1], +z[2] - 1, +z[3], +z[4] - 9, +z[5]);
+  var endeMs = startMs + dauer * 60000;
+  var utc = function (ms) { return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); };
+  var link = !maps ? "" : maps.charAt(0) === "~" ? "https://maps.app.goo.gl/" + maps.slice(1) : maps;
+  var titelName = [name, nameJp].filter(Boolean).join(" ") || "Restaurant";
+  var uhrzeit = z[4] + ":" + z[5];
+  var notiz = [
+    uhrzeit + " " + L.ortszeit + (personen ? " · " + personen + " " + L.personen : ""),
+    rnr && L.rnr + ": " + rnr,
+    L.notiz,
+    link && "Google Maps: " + link,
+    (buchung ? L.buchung + " " + buchung + " · " : "") + L.notfall + " WhatsApp +41 78 304 11 16"
+  ].filter(Boolean).join("\n");
+  var titel = titelName + " · Table Kansai";
+  var ort = [titelName, lage].filter(Boolean).join(", ");
+
+  if (m[1] === "g") {
+    zeige("<p>" + L.google + "</p>");
+    var q = new URLSearchParams({ action: "TEMPLATE", text: titel, dates: utc(startMs) + "/" + utc(endeMs), location: ort, details: notiz });
+    location.replace("https://calendar.google.com/calendar/render?" + q);
+    return;
+  }
+
+  // .ics aufbauen (Zeiten in UTC: jedes Gerät zeigt sie in seiner Zeitzone richtig an)
+  var e = function (s) { return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); };
+  var id = (buchung || "").replace(/[^\w-]/g, "");
+  var zeilen = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Table Kansai//Dining Pass//DE", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT", "UID:" + (id || "tk") + "-" + utc(startMs) + "@tablekansai.com", "DTSTAMP:" + utc(Date.now()),
+    "DTSTART:" + utc(startMs), "DTEND:" + utc(endeMs), "SUMMARY:" + e(titel), "LOCATION:" + e(ort), "DESCRIPTION:" + e(notiz),
+    /^https:\/\//.test(link) ? "URL:" + link : "",
+    "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT2H", "DESCRIPTION:" + e(L.erinnerung + ": " + titelName), "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR"
+  ].filter(Boolean);
+  var enc = new TextEncoder();
+  var falten = function (zeile) {
+    var teile = [], akt = "", len = 0;
+    for (var ch of zeile) {
+      var n = enc.encode(ch).length;
+      if (len + n > (teile.length ? 74 : 75)) { teile.push(akt); akt = ""; len = 0; }
+      akt += ch; len += n;
+    }
+    teile.push(akt);
+    return teile.join("\r\n ");
+  };
+  var ics = zeilen.map(falten).join("\r\n") + "\r\n";
+  var datei = "Table-Kansai_" + (id || "Dining-Pass") + ".ics";
+  var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+
+  var d = new Date(+z[1], +z[2] - 1, +z[3]);
+  var datum = L === T.fr
+    ? L.tage[d.getDay()].replace(/^./, function (c) { return c.toUpperCase(); }) + " " + (+z[3] === 1 ? "1er" : +z[3]) + " " + L.monate[+z[2] - 1] + " " + z[1]
+    : L.tage[d.getDay()] + ", " + (+z[3]) + ". " + L.monate[+z[2] - 1] + " " + z[1];
+
+  zeige(
+    "<h1>" + esc(titelName) + "</h1>" +
+    "<p class=\"wann\">" + esc(datum) + " · " + uhrzeit + "</p>" +
+    "<p class=\"wo\">" + esc(lage) + "</p>" +
+    "<a class=\"btn\" id=\"los\" href=\"" + url + "\" download=\"" + esc(datei) + "\">" + L.knopf + "</a>" +
+    "<p class=\"tipp\">" + L.tipp + "</p>" +
+    "<p class=\"alt\"><a href=\"https://tk-dining-pass.odd-sky-5935.workers.dev/k/i." + m[2] + "\">" + L.alt + "</a></p>"
+  );
+})();
+</script>
+</body>
+</html>
