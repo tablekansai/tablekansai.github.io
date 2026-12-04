@@ -36,13 +36,13 @@
   var T = {
     de: { personen: "Personen", buchung: "Buchung", rnr: "Reservationsnummer Restaurant", notiz: "Bitte sei 5–10 Minuten vor der reservierten Zeit da.", notfall: "Notfall",
           erinnerung: "In 2 Stunden beginnt dein Erlebnis", ortszeit: "Uhr Ortszeit Japan", knopf: "Zum Kalender hinzufügen",
-          tipp: "Auf dem iPhone danach unten auf «Hinzufügen» tippen. Der Haken oben rechts schliesst nur das Fenster.",
+          tipp: "iPhone: Die Frage «Zu Kalender hinzufügen?» mit «Hinzufügen» bestätigen, danach im Termin unten nochmals auf «Hinzufügen» tippen (der Haken oben schliesst nur das Fenster).",
           alt: "Klappt nicht? Andere Variante öffnen", fehler: "Dieser Kalenderlink ist unvollständig.", google: "Weiter zu Google Kalender …",
           tage: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
           monate: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"] },
     fr: { personen: "personnes", buchung: "Référence", rnr: "N° de réservation du restaurant", notiz: "Merci d’arriver 5 à 10 minutes avant l’heure réservée.", notfall: "Urgence",
           erinnerung: "Votre expérience commence dans 2 heures", ortszeit: "heure locale au Japon", knopf: "Ajouter au calendrier",
-          tipp: "Sur iPhone, touchez ensuite « Ajouter » en bas. La coche en haut à droite ferme seulement la fenêtre.",
+          tipp: "iPhone : confirmez « Ajouter au calendrier ? » avec « Ajouter », puis touchez encore « Ajouter » en bas de l’événement (la coche en haut ferme seulement la fenêtre).",
           alt: "Cela ne fonctionne pas ? Ouvrir l’autre variante", fehler: "Ce lien de calendrier est incomplet.", google: "Ouverture de Google Agenda …",
           tage: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
           monate: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"] }
@@ -116,6 +116,10 @@
   var datei = "Table-Kansai_" + (id || "Dining-Pass") + ".ics";
   var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
 
+  // iPhone/iPad: Safari speichert eine hier erzeugte Datei nur unter «Downloads». Der Kalender öffnet sich nur,
+  // wenn die .ics von einer echten Webadresse kommt (unser Kalenderdienst, liefert text/calendar).
+  var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var dienst = "https://tk-dining-pass.tablekansai.workers.dev/k/i." + m[2];
   var d = new Date(+z[1], +z[2] - 1, +z[3]);
   var datum = L === T.fr
     ? L.tage[d.getDay()].replace(/^./, function (c) { return c.toUpperCase(); }) + " " + (+z[3] === 1 ? "1er" : +z[3]) + " " + L.monate[+z[2] - 1] + " " + z[1]
@@ -125,9 +129,9 @@
     "<h1>" + esc(titelName) + "</h1>" +
     "<p class=\"wann\">" + esc(datum) + " · " + uhrzeit + "</p>" +
     "<p class=\"wo\">" + esc(lage) + "</p>" +
-    "<a class=\"btn\" id=\"los\" href=\"" + url + "\" download=\"" + esc(datei) + "\">" + L.knopf + "</a>" +
+    "<a class=\"btn\" id=\"los\" href=\"" + (ios ? dienst : url) + "\"" + (ios ? "" : " download=\"" + esc(datei) + "\"") + ">" + L.knopf + "</a>" +
     "<p class=\"tipp\">" + L.tipp + "</p>" +
-    "<p class=\"alt\"><a href=\"https://tk-dining-pass.odd-sky-5935.workers.dev/k/i." + m[2] + "\">" + L.alt + "</a></p>"
+    (ios ? "" : "<p class=\"alt\"><a href=\"" + dienst + "\">" + L.alt + "</a></p>")
   );
 })();
 </script>
