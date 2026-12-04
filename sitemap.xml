@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tablekansai.com/buchungsbedingungen</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/buchungsbedingungen"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-conditions-de-reservation"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/datenschutzbestimmungen</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/datenschutzbestimmungen"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-politique-de-confidentialite"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/fr-conditions-de-reservation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-conditions-de-reservation"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/buchungsbedingungen"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/fr-mentions-legales</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/impressum"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/fr-politique-de-confidentialite</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-politique-de-confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/datenschutzbestimmungen"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/fr-team</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-team"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/team"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/fr</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/impressum</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/impressum"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-mentions-legales"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/reserver-un-restaurant-a-kyoto</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/reserver-un-restaurant-a-kyoto"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/restaurant-reservieren-kyoto"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/reserver-un-restaurant-a-osaka</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/reserver-un-restaurant-a-osaka"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/restaurant-reservieren-osaka"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/reserver-un-restaurant-au-japon</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/reserver-un-restaurant-au-japon"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/restaurant-reservieren-japan"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/restaurant-reservieren-japan</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/restaurant-reservieren-japan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/reserver-un-restaurant-au-japon"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/restaurant-reservieren-kyoto</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/restaurant-reservieren-kyoto"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/reserver-un-restaurant-a-kyoto"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/restaurant-reservieren-osaka</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/restaurant-reservieren-osaka"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/reserver-un-restaurant-a-osaka"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/team</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/team"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-team"/>
+  </url>
+</urlset>
