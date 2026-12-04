@@ -92,13 +92,13 @@ dd small { font-size: 10pt; color: var(--muted); }
 
 /* Seite 2 */
 .special { position: relative; overflow: hidden; background: var(--paper-2); border-radius: 3mm; padding: 8mm 9mm 8mm; border-left: 3px solid var(--gold); }
-.special .kanji { position: absolute; right: 6mm; top: 3mm; font-family: var(--jp); font-size: 54pt; line-height: 1; color: rgba(176,138,74,.22); writing-mode: vertical-rl; letter-spacing: .05em; }
+.special .kanji { position: absolute; right: 6mm; top: 3mm; font-family: var(--jp); font-size: 54pt; line-height: 1; color: rgba(176,138,74,.22); text-align: center; }
 .special .label { color: var(--gold); }
 .special h3 { font-family: var(--serif); font-weight: 400; font-size: 24pt; line-height: 1.1; margin: 1.5mm 0 3mm; }
 .special .intro { font-family: var(--serif); font-style: italic; font-size: 12.5pt; line-height: 1.35; max-width: 125mm; color: var(--brown); margin-bottom: 4mm; }
 .special ol { counter-reset: r; max-width: 140mm; }
 .special li { counter-increment: r; position: relative; padding: 2.2mm 0 2.2mm 9mm; border-top: 1px solid var(--line); font-size: 9.5pt; line-height: 1.45; }
-.special li::before { content: counter(r, decimal-leading-zero); position: absolute; left: 0; top: 2.4mm; font-size: 7.5pt; font-weight: 600; letter-spacing: .1em; color: var(--gold); }
+.special li .n { position: absolute; left: 0; top: 2.4mm; font-size: 7.5pt; font-weight: 600; letter-spacing: .1em; color: var(--gold); }
 
 .section-label { margin: 8mm 0 3mm; }
 .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm 7mm; }
@@ -231,7 +231,7 @@ body { background: var(--paper-2); }
       <button type="button" class="btn" id="print">PDF erstellen</button>
       <button type="button" class="btn ghost" id="reset">Neu</button>
     </div>
-    <p class="help">Mac: «PDF erstellen», dann im Druckfenster unten links «Als PDF sichern» (Safari) bzw. Ziel «Als PDF speichern» (Chrome). Der Dateiname wird automatisch vorgeschlagen.<br>iPhone: «PDF erstellen», dann oben das Teilen-Symbol und «In Dateien sichern».</p>
+    <p class="help">Mac: «PDF erstellen», dann im Druckfenster unten links «Als PDF sichern» (Safari) bzw. Ziel «Als PDF speichern» (Chrome). Der Dateiname wird automatisch vorgeschlagen.<br>iPhone/iPad: «PDF erstellen» antippen, kurz warten, dann «PDF teilen / sichern»: «In Dateien sichern» oder direkt per WhatsApp oder Mail verschicken. QR-Code und Links bleiben anklickbar.</p>
   </form>
 
   <main class="preview" id="preview"></main>
@@ -508,11 +508,11 @@ const QR = (() => {
         <h2>${t.knigge_titel}</h2>
       </div>
       <div class="special">
-        <p class="kanji" lang="ja" aria-hidden="true">${KANJI[katKey] || ""}</p>
+        <p class="kanji" lang="ja" aria-hidden="true">${[...(KANJI[katKey] || "")].join("<br>")}</p>
         <p class="label">${t.fuer_dein}</p>
         <h3>${esc(kat.titel)}</h3>
         <p class="intro">${esc(kat.einleitung)}</p>
-        <ol>${kat.regeln.map((r) => `<li>${esc(r)}</li>`).join("")}</ol>
+        <ol>${kat.regeln.map((r, i) => `<li><span class="n">${String(i + 1).padStart(2, "0")}</span>${esc(r)}</li>`).join("")}</ol>
       </div>
       <p class="label section-label">${t.knigge_allgemein}</p>
       <div class="rules">
@@ -531,17 +531,104 @@ const QR = (() => {
   }
 
   // Seite zu voll (z.B. längere französische Texte)? Knigge-Teil schrittweise etwas verkleinern.
-  function shrink() {
-    preview.querySelectorAll(".page").forEach((page) => {
-      const parts = page.querySelectorAll(".special, .rules, .section-label, .booking, .tip");
-      let z = 1;
-      parts.forEach((el) => { el.style.zoom = ""; });
-      while (page.scrollHeight > page.clientHeight + 1 && z > 0.78) {
-        z -= 0.02;
-        parts.forEach((el) => { el.style.zoom = z; });
-      }
-    });
+  // (mit transform statt zoom, damit es auch beim selbst erstellten iPhone-PDF gilt)
+  function shrinkPage(page) {
+    const parts = [...page.querySelectorAll(".special, .rules, .section-label, .booking, .tip")];
+    parts.forEach((el) => { el.style.transform = el.style.transformOrigin = el.style.width = el.style.marginBottom = ""; });
+    const mb = parts.map((el) => parseFloat(getComputedStyle(el).marginBottom) || 0);
+    let z = 1;
+    while (page.scrollHeight > page.clientHeight + 1 && z > 0.78) {
+      z -= 0.02;
+      parts.forEach((el, i) => {
+        el.style.transformOrigin = "0 0";
+        el.style.transform = `scale(${z})`;
+        el.style.width = `${100 / z}%`;
+        el.style.marginBottom = `${mb[i] - el.offsetHeight * (1 - z)}px`;
+      });
+    }
   }
+  function shrink() { preview.querySelectorAll(".page").forEach(shrinkPage); }
+
+  // ---------- iPhone/iPad: PDF selbst erstellen (iOS-Druck verliert die Links) ----------
+  const LIBS = [
+    "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+  ];
+  const loadScript = (src) => new Promise((resolve, reject) => {
+    if (document.querySelector(`script[src="${src}"]`)) return resolve();
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error("Für das PDF braucht es eine Internetverbindung."));
+    document.head.appendChild(s);
+  });
+
+  async function makePdf() {
+    for (const src of LIBS) await loadScript(src);
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const pdf = new window.jspdf.jsPDF({ unit: "mm", format: "a4", compress: true });
+    const holder = document.createElement("div");
+    holder.style.cssText = "position:fixed;left:-12000px;top:0;";
+    holder.lang = preview.lang;
+    document.body.appendChild(holder);
+    try {
+      const pages = [...preview.querySelectorAll(".page")];
+      for (let i = 0; i < pages.length; i++) {
+        const page = pages[i].cloneNode(true);
+        page.style.zoom = "";
+        page.style.margin = "0";
+        page.style.boxShadow = "none";
+        holder.appendChild(page);
+        shrinkPage(page);
+        const canvas = await window.html2canvas(page, { scale: 3, backgroundColor: "#f4f0e8", logging: false });
+        if (i) pdf.addPage();
+        pdf.addImage(canvas.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, 210, 297);
+        const pr = page.getBoundingClientRect();
+        const k = 210 / pr.width;
+        page.querySelectorAll("a[href^='http']").forEach((a) => {
+          const r = a.getBoundingClientRect();
+          pdf.link((r.left - pr.left) * k, (r.top - pr.top) * k, r.width * k, r.height * k, { url: a.href });
+        });
+        holder.removeChild(page);
+      }
+    } finally {
+      holder.remove();
+    }
+    return new File([pdf.output("blob")], `${document.title}.pdf`, { type: "application/pdf" });
+  }
+
+  const printBtn = document.getElementById("print");
+  let ready = null; // fertiges PDF, wartet aufs Teilen
+  const resetBtn = () => { ready = null; printBtn.textContent = "PDF erstellen"; printBtn.disabled = false; };
+
+  async function iosClick() {
+    if (ready) {
+      const file = ready;
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); } catch (e) { /* abgebrochen */ }
+      } else {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(file);
+        a.download = file.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+      return;
+    }
+    printBtn.disabled = true;
+    printBtn.textContent = "PDF wird erstellt …";
+    try {
+      ready = await makePdf();
+      printBtn.textContent = "PDF teilen / sichern";
+    } catch (e) {
+      console.error(e);
+      resetBtn();
+      window.print(); // Notlösung: normaler Druck (ohne anklickbare Links)
+    }
+    printBtn.disabled = false;
+  }
+  window.TK_makePdf = makePdf; // zum Testen
 
   // Vorschau an die Breite anpassen
   function fit() {
@@ -562,14 +649,15 @@ const QR = (() => {
     } catch (e) {}
   }
 
-  form.addEventListener("input", () => { render(); save(); });
+  form.addEventListener("input", () => { render(); save(); if (ready) resetBtn(); });
   window.addEventListener("resize", fit);
   window.addEventListener("beforeprint", () => preview.querySelectorAll(".page").forEach((p) => { p.style.zoom = 1; }) || shrink());
   window.addEventListener("afterprint", fit);
-  document.getElementById("print").addEventListener("click", () => window.print());
+  printBtn.addEventListener("click", () => (IOS ? iosClick() : window.print()));
   document.getElementById("reset").addEventListener("click", () => {
     if (!form.elements.gast.value || window.confirm("Formular leeren und neuen Pass beginnen?")) {
       form.reset();
+      resetBtn();
       try { localStorage.removeItem(KEY); } catch (e) {}
       render();
     }
