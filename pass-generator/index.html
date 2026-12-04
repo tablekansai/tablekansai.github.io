@@ -725,11 +725,11 @@ const QR = (() => {
     url: document.getElementById("nt-url"),
     pw: document.getElementById("nt-pw")
   };
-  const NT_STANDARD = "https://tk-dining-pass.odd-sky-5935.workers.dev";
+  const NT_STANDARD = "https://tk-dining-pass.tablekansai.workers.dev";
   let ntDaten = [];
   try {
     const s = JSON.parse(localStorage.getItem(NT_KEY) || "{}");
-    nt.url.value = s.url || NT_STANDARD;
+    nt.url.value = (s.url || NT_STANDARD).replace("odd-sky-5935.workers.dev", "tablekansai.workers.dev"); // alte Adresse (bis 2026-12-04)
     nt.pw.value = s.pw || "";
   } catch (e) {}
   if (!nt.url.value || !nt.pw.value) nt.setup.open = true;
