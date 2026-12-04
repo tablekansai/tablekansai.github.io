@@ -711,7 +711,7 @@ const QR = (() => {
   const kurzDatum = (iso) => {
     if (!iso) return "ohne Datum";
     const [y, m, d] = iso.split("-").map(Number);
-    return `${d}. ${MONATE.de[m - 1].slice(0, 3)}`;
+    return `${d}. ${MONATE.de[m - 1].slice(0, 3)}${y !== new Date().getFullYear() ? " " + y : ""}`;
   };
 
   nt.laden.addEventListener("click", async () => {
@@ -725,13 +725,14 @@ const QR = (() => {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.fehler || `Fehler ${res.status}`);
       ntDaten = data.reservationen || [];
-      nt.liste.innerHTML = `<option value="">${ntDaten.length ? "Reservation wählen …" : "Keine anstehenden Reservationen"}</option>` +
+      nt.liste.innerHTML = `<option value="">${ntDaten.length ? "Reservation wählen …" : "Keine Reservationen gefunden"}</option>` +
         ntDaten.map((r, i) => {
           const pass = r.dining_pass ? ` · Pass: ${r.dining_pass.split(" /")[0]}` : "";
-          return `<option value="${i}">${esc(kurzDatum(r.datum))} · ${esc(r.restaurant || "?")} · ${esc(r.gast || "?")}${esc(pass)}</option>`;
+          const trenner = !r.kommend && (i === 0 || ntDaten[i - 1].kommend) ? `<option disabled>── Vergangene ──</option>` : "";
+          return `${trenner}<option value="${i}">${esc(kurzDatum(r.datum))} · ${esc(r.restaurant || "?")} · ${esc(r.gast || "?")}${esc(pass)}</option>`;
         }).join("");
       nt.setup.open = false;
-      ntMeldung(`${ntDaten.length} Reservation${ntDaten.length === 1 ? "" : "en"} geladen (ab 14 Tagen zurück).`);
+      ntMeldung(`${ntDaten.length} Reservation${ntDaten.length === 1 ? "" : "en"} geladen, davon ${ntDaten.filter((r) => r.kommend).length} kommend.`);
     } catch (e) {
       ntMeldung(/Failed to fetch|NetworkError|Load failed/.test(e.message) ? "Keine Verbindung zum Worker. Adresse und Internet prüfen." : e.message, true);
     }
