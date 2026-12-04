@@ -176,6 +176,9 @@ body { background: var(--paper-2); }
   .app { display: block; }
   .preview { padding: 0; }
   .preview .page { zoom: 1 !important; box-shadow: none; margin: 0; }
+  .preview .page:last-child { break-after: auto; page-break-after: auto; }
+  /* iPhone/iPad drucken immer mit eigenem Rand: Pass etwas verkleinern und mittig setzen, damit er auf eine Seite passt */
+  html.ios .preview .page { zoom: .84 !important; margin: 0 auto; }
 }
 </style>
 </head>
@@ -371,6 +374,11 @@ const QR = (() => {
   const form = document.getElementById("form");
   const preview = document.getElementById("preview");
   const KEY = "tk-dining-pass-entwurf";
+
+  // iPhone/iPad (alle Browser dort, auch Ecosia/Chrome, nutzen Safaris Druck mit festem Rand)
+  const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    || location.hash === "#ios-test";
+  if (IOS) document.documentElement.classList.add("ios");
 
   const KANJI = { sushi: "鮨", kaiseki: "懐石", teppanyaki: "鉄板焼", yakiniku: "焼肉", teezeremonie: "茶道", allgemein: "食" };
   const TAGE = {
@@ -575,7 +583,7 @@ const QR = (() => {
     taxi: "運転手さま：\nお客様を下記の住所までお連れください。よろしくお願いいたします。\n細見美術館 3F 古香庵\n〒606-8342\n京都府京都市左京区岡崎最勝寺町6-3\n細見美術館 3F 古香庵",
     maps: "https://maps.app.goo.gl/kMbd2mK8gmSWyCe39"
   };
-  if (location.hash.startsWith("#beispiel")) {
+  if (location.hash.startsWith("#beispiel") || location.hash === "#ios-test") {
     Object.entries(BEISPIEL).forEach(([k, v]) => { form.elements[k].value = v; });
     if (location.hash === "#beispiel-fr") form.elements.sprache.value = "fr";
   }
