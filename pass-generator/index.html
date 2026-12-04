@@ -155,6 +155,13 @@ body { background: var(--paper-2); }
 .f .yen { position: relative; display: block; margin: 0; font-weight: 400; }
 .f .yen::before { content: "¥"; position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--muted); }
 .f .yen input { padding-left: 26px; }
+.row-btn { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-bottom: 6px; }
+.row-btn select { width: 100%; font: 15px/1.4 var(--sans); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; }
+.btn.small { flex: none; padding: 9px 16px; font-size: 13px; }
+.notion .warn { color: var(--muted); }
+.notion .warn.err { color: var(--shu); }
+.notion details { margin: 4px 0 10px; font-size: 13px; }
+.notion summary { cursor: pointer; color: var(--muted); margin-bottom: 8px; }
 .warn { color: var(--shu); font-size: 12px; margin-top: 4px; min-height: 0; }
 .actions { position: sticky; bottom: -40px; background: var(--paper); padding: 14px 0 6px; display: flex; gap: 10px; border-top: 1px solid var(--line); }
 .btn { font: 600 14px var(--sans); letter-spacing: .04em; border-radius: 999px; padding: 12px 20px; border: 1px solid var(--ink); cursor: pointer; background: var(--ink); color: var(--paper); flex: 1; }
@@ -188,6 +195,21 @@ body { background: var(--paper-2); }
     <p class="eyebrow">Table Kansai</p>
     <h1>Dining Pass Generator</h1>
     <p class="sub">Ausfüllen, prüfen, als PDF sichern. Alles bleibt auf diesem Gerät.</p>
+
+    <fieldset class="notion">
+      <legend>Aus Notion laden</legend>
+      <div class="row-btn">
+        <select id="nt-liste" aria-label="Reservation wählen"><option value="">Reservation wählen …</option></select>
+        <button type="button" class="btn small" id="nt-laden">Laden</button>
+      </div>
+      <p class="warn" id="nt-info"></p>
+      <details id="nt-setup">
+        <summary>Verbindung einrichten</summary>
+        <label class="f"><span>Worker-Adresse</span><input id="nt-url" inputmode="url" placeholder="https://….workers.dev"></label>
+        <label class="f"><span>Passwort</span><input id="nt-pw" type="password" autocomplete="current-password"></label>
+        <p class="help">Wird nur auf diesem Gerät gespeichert.</p>
+      </details>
+    </fieldset>
 
     <fieldset>
       <legend>Buchung</legend>
@@ -661,6 +683,77 @@ const QR = (() => {
       try { localStorage.removeItem(KEY); } catch (e) {}
       render();
     }
+  });
+
+  // ---------- Notion: Reservationen über den Worker laden ----------
+  const NT_KEY = "tk-dining-pass-notion";
+  const nt = {
+    liste: document.getElementById("nt-liste"),
+    laden: document.getElementById("nt-laden"),
+    info: document.getElementById("nt-info"),
+    setup: document.getElementById("nt-setup"),
+    url: document.getElementById("nt-url"),
+    pw: document.getElementById("nt-pw")
+  };
+  const NT_STANDARD = "https://tk-dining-pass.odd-sky-5935.workers.dev";
+  let ntDaten = [];
+  try {
+    const s = JSON.parse(localStorage.getItem(NT_KEY) || "{}");
+    nt.url.value = s.url || NT_STANDARD;
+    nt.pw.value = s.pw || "";
+  } catch (e) {}
+  if (!nt.url.value || !nt.pw.value) nt.setup.open = true;
+  const ntSave = () => { try { localStorage.setItem(NT_KEY, JSON.stringify({ url: nt.url.value.trim(), pw: nt.pw.value })); } catch (e) {} };
+  nt.url.addEventListener("change", ntSave);
+  nt.pw.addEventListener("change", ntSave);
+  const ntMeldung = (text, err) => { nt.info.textContent = text; nt.info.classList.toggle("err", !!err); };
+
+  const kurzDatum = (iso) => {
+    if (!iso) return "ohne Datum";
+    const [y, m, d] = iso.split("-").map(Number);
+    return `${d}. ${MONATE.de[m - 1].slice(0, 3)}`;
+  };
+
+  nt.laden.addEventListener("click", async () => {
+    const url = nt.url.value.trim().replace(/\/+$/, "");
+    if (!url || !nt.pw.value) { nt.setup.open = true; ntMeldung("Bitte zuerst Worker-Adresse und Passwort eintragen.", true); return; }
+    ntSave();
+    nt.laden.disabled = true;
+    ntMeldung("Lade aus Notion …");
+    try {
+      const res = await fetch(url, { headers: { "X-TK-Passwort": nt.pw.value } });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.fehler || `Fehler ${res.status}`);
+      ntDaten = data.reservationen || [];
+      nt.liste.innerHTML = `<option value="">${ntDaten.length ? "Reservation wählen …" : "Keine anstehenden Reservationen"}</option>` +
+        ntDaten.map((r, i) => {
+          const pass = r.dining_pass ? ` · Pass: ${r.dining_pass.split(" /")[0]}` : "";
+          return `<option value="${i}">${esc(kurzDatum(r.datum))} · ${esc(r.restaurant || "?")} · ${esc(r.gast || "?")}${esc(pass)}</option>`;
+        }).join("");
+      nt.setup.open = false;
+      ntMeldung(`${ntDaten.length} Reservation${ntDaten.length === 1 ? "" : "en"} geladen (ab 14 Tagen zurück).`);
+    } catch (e) {
+      ntMeldung(/Failed to fetch|NetworkError|Load failed/.test(e.message) ? "Keine Verbindung zum Worker. Adresse und Internet prüfen." : e.message, true);
+    }
+    nt.laden.disabled = false;
+  });
+
+  nt.liste.addEventListener("change", () => {
+    const r = ntDaten[nt.liste.value];
+    if (!r) return;
+    const felder = ["buchung", "gast", "datum", "zeit", "personen", "kategorie", "restaurant", "restaurant_jp", "ort", "erlebnis", "preis", "einheit", "hinweise", "taxi", "maps"];
+    felder.forEach((k) => { if (form.elements[k] && r[k] != null) form.elements[k].value = r[k]; });
+    if (!form.elements.kategorie.value) form.elements.kategorie.value = "allgemein";
+    const fehlt = [];
+    if (!r.taxi) fehlt.push("Taxi-Text");
+    if (!r.maps) fehlt.push("Maps-Link");
+    if (!r.buchung) fehlt.push("Buchungsnummer");
+    if (!r.zeit) fehlt.push("Uhrzeit");
+    ntMeldung(`Übernommen. Bitte Sprache, Lage und Erlebnis prüfen${r.kategorie_notion ? ` (Notion-Kategorie: ${r.kategorie_notion})` : ""}.` +
+      (fehlt.length ? ` In Notion fehlt: ${fehlt.join(", ")}.` : ""), fehlt.length > 0);
+    render();
+    save();
+    if (ready) resetBtn();
   });
 
   // Beispiel zum Ausprobieren: Datei mit #beispiel am Ende der Adresse öffnen
