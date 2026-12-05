@@ -32,8 +32,16 @@ document.documentElement.classList.add('js');
   const video = document.getElementById('hero-video');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (video && !reduce && window.matchMedia('(min-width: 821px)').matches) {
+    // Standbild nicht kurz aufblitzen lassen: erst dunkler Grund, dann Video weich einblenden
+    const bild = video.getAttribute('poster');
+    video.removeAttribute('poster');
+    video.classList.add('is-loading');
+    const zeigen = () => video.classList.add('is-playing');
+    const zurueck = () => { video.setAttribute('poster', bild); video.classList.remove('is-loading'); };
+    video.addEventListener('playing', zeigen, { once: true });
     video.src = video.dataset.src;
-    video.play().catch(() => {});
+    video.play().catch(zurueck);
+    setTimeout(() => { if (!video.classList.contains('is-playing')) { zurueck(); zeigen(); } }, 4000);
   }
 
   // Sanftes Einblenden beim Scrollen
