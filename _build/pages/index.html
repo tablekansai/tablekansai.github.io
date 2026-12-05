@@ -19,7 +19,8 @@ hero: dark
         "logo": "https://tablekansai.com/assets/img/logo.png",
         "email": "contact@tablekansai.com",
         "areaServed": ["Osaka", "Kyoto", "Kobe"],
-        "address": { "@type": "PostalAddress", "addressLocality": "Bern", "addressCountry": "CH" }
+        "address": { "@type": "PostalAddress", "addressLocality": "Bern", "addressCountry": "CH" },
+        "sameAs": ["https://www.instagram.com/tablekansai/"]
       },
       {
         "@type": "Service",
@@ -47,8 +48,8 @@ hero: dark
       zu <em>Japans besten Tischen</em>
     </h1>
     <p class="hero-lead">
-      Du sagst uns, was du erleben möchtest. Wir wählen das passende Lokal aus,
-      übernehmen die Reservation und sprechen direkt auf Japanisch mit dem Restaurant.
+      Viele der besonderen Lokale in Kansai reservieren nur auf Japanisch, oft nur per Telefon,
+      manche nur über eine Kontaktperson. Wir wählen aus, was zu dir passt, und sprechen für dich mit dem Restaurant.
     </p>
     <div class="hero-actions">
       <a class="btn btn-light" href="{{TALLY}}" target="_blank" rel="noopener">Tisch anfragen</a>
@@ -117,6 +118,8 @@ hero: dark
   </ol>
 </section>
 
+{{TEIL:huerden-de}}
+
 <!-- ============ EXPERIENCES ============ -->
 <section class="experiences">
   <div class="section-head">
@@ -168,7 +171,7 @@ hero: dark
       <li class="reveal">
         <span class="step-no">01</span>
         <div>
-          <h3>Formular ausfüllen <small>ca. 3 Minuten</small></h3>
+          <h3>Formular ausfüllen <small>ca. 3 Minuten · unverbindlich</small></h3>
           <p>Anlass, Atmosphäre, Budget, kulinarische Vorlieben und Allergien. Je besser wir deine Wünsche kennen, desto gezielter wählen wir aus.</p>
         </div>
       </li>
@@ -182,8 +185,8 @@ hero: dark
       <li class="reveal">
         <span class="step-no">03</span>
         <div>
-          <h3>Dein Dining Pass</h3>
-          <p>Sobald die Reservation bestätigt ist, bekommst du deinen Pass: Uhrzeit, Adresse, Taxi-Adresse auf Japanisch und Etikette-Hinweise.</p>
+          <h3>Bestätigung &amp; Dining Pass</h3>
+          <p>Steht die Reservation, erhältst du die Bestätigung und einen Zahlungslink über CHF/EUR {{PRICE}}. Nach der Zahlung folgt dein Pass: Uhrzeit, Adresse, Taxi-Adresse auf Japanisch, Kalendereintrag und Etikette-Hinweise.</p>
         </div>
       </li>
     </ol>
@@ -282,8 +285,8 @@ hero: dark
         <li>Persönlicher Support bei Fragen rund um dein Erlebnis</li>
       </ul>
 
-      <a class="btn btn-block" href="{{TALLY}}" target="_blank" rel="noopener">Dining Pass wählen</a>
-      <p class="price-note">Speisen und Getränke bezahlst du direkt im Restaurant. Mehr als 4 Personen? <a href="mailto:contact@tablekansai.com">Schreib uns kurz vorab.</a></p>
+      <a class="btn btn-block" href="{{TALLY}}" target="_blank" rel="noopener">Unverbindlich anfragen</a>
+      <p class="price-note">Du bezahlst erst, wenn deine Reservation bestätigt ist. Speisen und Getränke bezahlst du direkt im Restaurant. Mehr als 4 Personen? <a href="mailto:contact@tablekansai.com">Schreib uns kurz vorab.</a></p>
     </div>
 
     <aside class="guarantee reveal">
@@ -292,7 +295,7 @@ hero: dark
       </span>
       <p class="eyebrow">Deine Reservationssicherheit</p>
       <p class="guarantee-title">Kein passendes Erlebnis?<br><em>Kein Servicehonorar.</em></p>
-      <p>Können wir für deine Wünsche, Reisedaten und Rahmenbedingungen kein passendes Erlebnis vermitteln, erstatten wir dir das Servicehonorar zurück.</p>
+      <p>Du bezahlst erst, wenn deine Reservation bestätigt ist. Können wir für deine Wünsche, Reisedaten und Rahmenbedingungen kein passendes Erlebnis vermitteln, kostet dich unser Service nichts.</p>
     </aside>
   </div>
 </section>
@@ -306,6 +309,13 @@ hero: dark
   </div>
 
   <div class="faq-list">
+    <details>
+      <summary>Kann ich nicht einfach selbst reservieren oder das Hotel fragen?</summary>
+      <div>
+        <p>Bei manchen Restaurants geht das, und dann brauchst du uns nicht. Bei den kleinen, besonderen Lokalen klappt es oft nicht: Sie reservieren nur auf Japanisch oder per Telefon, öffnen Termine nur zu bestimmten Zeiten oder nehmen neue Gäste nur über eine Kontaktperson an.</p>
+        <p>Hotel-Concierges helfen, aber meist bei bekannten Adressen und nur, wenn du dort übernachtest. Wir wählen zudem aus, was zu dir passt, klären Allergien auf Japanisch und geben dir den Dining Pass mit.</p>
+      </div>
+    </details>
     <details>
       <summary>Muss ich bereits wissen, in welches Restaurant ich möchte?</summary>
       <div>
@@ -336,13 +346,13 @@ hero: dark
     <details>
       <summary>Was passiert, wenn mein Wunschrestaurant oder Wunschtermin nicht verfügbar ist?</summary>
       <div>
-        <p>Dann suchen wir nach Möglichkeit eine sorgfältig ausgewählte Alternative, die zu deinen Wünschen passt. Können wir kein passendes Erlebnis vermitteln, erstatten wir dir das Servicehonorar zurück.</p>
+        <p>Dann suchen wir nach Möglichkeit eine sorgfältig ausgewählte Alternative, die zu deinen Wünschen passt. Können wir kein passendes Erlebnis vermitteln, bezahlst du nichts.</p>
       </div>
     </details>
     <details>
       <summary>Wie bezahle ich das Essen vor Ort?</summary>
       <div>
-        <p>Der Dining Pass kostet einmalig <span data-price-inline>CHF {{PRICE}}</span>. Das Servicehonorar umfasst Auswahl, Reservationsvermittlung, Kommunikation auf Japanisch und die im Pass beschriebenen Leistungen.</p>
+        <p>Der Dining Pass kostet einmalig <span data-price-inline>CHF {{PRICE}}</span>. Das Servicehonorar umfasst Auswahl, Reservationsvermittlung, Kommunikation auf Japanisch und die im Pass beschriebenen Leistungen. Du bezahlst es erst nach bestätigter Reservation über einen sicheren Zahlungslink (Stripe).</p>
         <p>Speisen, Getränke und andere Leistungen des Restaurants bezahlst du direkt vor Ort. Ist eine Vorauszahlung, Anzahlung oder Kreditkartengarantie nötig, informieren wir dich.</p>
       </div>
     </details>
@@ -361,7 +371,7 @@ hero: dark
     <details>
       <summary>Was, wenn ich meine Reise ändern oder stornieren muss?</summary>
       <div>
-        <p>Gib uns so früh wie möglich Bescheid. Ziehst du deine Anfrage zurück, bevor wir mit der Bearbeitung begonnen haben, prüfen wir eine Rückerstattung gemäss unseren Buchungsbedingungen.</p>
+        <p>Gib uns so früh wie möglich Bescheid. Solange wir dir noch keine Reservation bestätigt haben, kannst du deine Anfrage jederzeit kostenlos zurückziehen.</p>
         <p>Wurde die Reservation bereits bestätigt, ist unsere Leistung erbracht und das Servicehonorar wird grundsätzlich nicht zurückerstattet. Wir helfen dir aber, die Reservation nach Möglichkeit zu ändern oder zu stornieren; allfällige Kosten richten sich nach dem Restaurant.</p>
       </div>
     </details>

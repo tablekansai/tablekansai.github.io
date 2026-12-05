@@ -12,7 +12,7 @@ hero: dark
   "@context": "https://schema.org",
   "@type": "Service",
   "name": "TABLE KANSAI Dining Pass",
-  "provider": { "@type": "Organization", "name": "TABLE KANSAI", "url": "https://tablekansai.com/fr", "email": "contact@tablekansai.com" },
+  "provider": { "@type": "Organization", "name": "TABLE KANSAI", "url": "https://tablekansai.com/fr", "email": "contact@tablekansai.com", "sameAs": ["https://www.instagram.com/tablekansai/"] },
   "serviceType": "Sélection et réservation de restaurants au Japon",
   "areaServed": ["Osaka", "Kyoto", "Kobe"],
   "offers": { "@type": "Offer", "price": "{{PRICE}}", "priceCurrency": "CHF" }
@@ -32,8 +32,8 @@ hero: dark
       aux <em>meilleures tables du Japon</em>
     </h1>
     <p class="hero-lead">
-      Vous nous dites ce que vous souhaitez vivre. Nous sélectionnons l’adresse qui vous correspond,
-      nous chargeons de la réservation et échangeons directement en japonais avec le restaurant.
+      Au Kansai, beaucoup d’adresses d’exception ne réservent qu’en japonais, souvent uniquement par téléphone,
+      certaines seulement via un contact. Nous choisissons ce qui vous correspond et parlons pour vous au restaurant.
     </p>
     <div class="hero-actions">
       <a class="btn btn-light" href="{{TALLY}}" target="_blank" rel="noopener">Demander une table</a>
@@ -102,6 +102,8 @@ hero: dark
   </ol>
 </section>
 
+{{TEIL:huerden-fr}}
+
 <!-- ============ EXPERIENCES ============ -->
 <section class="experiences">
   <div class="section-head">
@@ -153,7 +155,7 @@ hero: dark
       <li class="reveal">
         <span class="step-no">01</span>
         <div>
-          <h3>Remplissez le formulaire <small>env. 3 minutes</small></h3>
+          <h3>Remplissez le formulaire <small>env. 3 minutes · sans engagement</small></h3>
           <p>Occasion, ambiance, budget, préférences culinaires et éventuelles allergies. Plus nous connaissons vos envies, plus notre sélection est précise.</p>
         </div>
       </li>
@@ -167,8 +169,8 @@ hero: dark
       <li class="reveal">
         <span class="step-no">03</span>
         <div>
-          <h3>Votre Dining Pass</h3>
-          <p>Dès que la réservation est confirmée, vous recevez votre pass : heure, adresse, adresse en japonais pour le taxi et conseils de savoir-vivre.</p>
+          <h3>Confirmation &amp; Dining Pass</h3>
+          <p>Dès que la réservation est obtenue, vous recevez la confirmation et un lien de paiement de EUR/CHF {{PRICE}}. Après le paiement suit votre pass : heure, adresse, adresse en japonais pour le taxi, entrée de calendrier et conseils de savoir-vivre.</p>
         </div>
       </li>
     </ol>
@@ -266,8 +268,8 @@ hero: dark
         <li>Accompagnement personnalisé pour toute question concernant votre expérience</li>
       </ul>
 
-      <a class="btn btn-block" href="{{TALLY}}" target="_blank" rel="noopener">Choisir le Dining Pass</a>
-      <p class="price-note">Les repas et boissons sont à régler directement au restaurant. Plus de 4 personnes ? <a href="mailto:contact@tablekansai.com">Contactez-nous au préalable.</a></p>
+      <a class="btn btn-block" href="{{TALLY}}" target="_blank" rel="noopener">Demander sans engagement</a>
+      <p class="price-note">Vous ne payez qu’une fois votre réservation confirmée. Les repas et boissons sont à régler directement au restaurant. Plus de 4 personnes ? <a href="mailto:contact@tablekansai.com">Contactez-nous au préalable.</a></p>
     </div>
 
     <aside class="guarantee reveal">
@@ -276,7 +278,7 @@ hero: dark
       </span>
       <p class="eyebrow">Votre sécurité de réservation</p>
       <p class="guarantee-title">Aucune expérience adaptée ?<br><em>Aucuns frais de service.</em></p>
-      <p>Si nous ne parvenons pas à organiser une expérience culinaire adaptée à vos souhaits, à vos dates de voyage et aux conditions indiquées, nous vous remboursons les frais de service.</p>
+      <p>Vous ne payez qu’une fois votre réservation confirmée. Si nous ne parvenons pas à organiser une expérience culinaire adaptée à vos souhaits, à vos dates de voyage et aux conditions indiquées, notre service ne vous coûte rien.</p>
     </aside>
   </div>
 </section>
@@ -290,6 +292,13 @@ hero: dark
   </div>
 
   <div class="faq-list">
+    <details>
+      <summary>Je ne peux pas simplement réserver moi-même ou demander à l’hôtel ?</summary>
+      <div>
+        <p>Pour certains restaurants, oui, et vous n’avez alors pas besoin de nous. Pour les petites adresses d’exception, c’est souvent impossible : elles ne réservent qu’en japonais ou par téléphone, n’ouvrent leurs dates qu’à certains moments ou n’acceptent de nouveaux clients que via un contact.</p>
+        <p>Les concierges d’hôtel aident, mais surtout pour des adresses connues et seulement si vous y séjournez. Nous choisissons en plus ce qui vous correspond, transmettons vos allergies en japonais et vous remettons le Dining Pass.</p>
+      </div>
+    </details>
     <details>
       <summary>Dois-je déjà savoir dans quel restaurant je souhaite aller ?</summary>
       <div>
@@ -320,13 +329,13 @@ hero: dark
     <details>
       <summary>Que se passe-t-il si le restaurant ou la date souhaités ne sont pas disponibles ?</summary>
       <div>
-        <p>Nous recherchons, dans la mesure du possible, une autre adresse soigneusement sélectionnée qui correspond à vos souhaits. Si nous ne parvenons pas à organiser une expérience adaptée, nous vous remboursons les frais de service.</p>
+        <p>Nous recherchons, dans la mesure du possible, une autre adresse soigneusement sélectionnée qui correspond à vos souhaits. Si nous ne parvenons pas à organiser une expérience adaptée, vous ne payez rien.</p>
       </div>
     </details>
     <details>
       <summary>Comment puis-je payer le repas sur place ?</summary>
       <div>
-        <p>Le Dining Pass coûte <span data-price-inline>CHF {{PRICE}}</span>, en une seule fois. Ces frais couvrent notre sélection, la réservation, la communication en japonais et les prestations décrites dans le pass.</p>
+        <p>Le Dining Pass coûte <span data-price-inline>CHF {{PRICE}}</span>, en une seule fois. Ces frais couvrent notre sélection, la réservation, la communication en japonais et les prestations décrites dans le pass. Vous ne les réglez qu’après confirmation de la réservation, au moyen d’un lien de paiement sécurisé (Stripe).</p>
         <p>Les repas, boissons et autres prestations du restaurant sont réglés directement sur place. Si un acompte, un paiement anticipé ou une garantie par carte de crédit est nécessaire, nous vous en informons.</p>
       </div>
     </details>
@@ -345,7 +354,7 @@ hero: dark
     <details>
       <summary>Que se passe-t-il si je dois modifier mon voyage ou annuler ?</summary>
       <div>
-        <p>Informez-nous le plus tôt possible. Si vous retirez votre demande avant que nous ayons commencé à la traiter, nous examinons un remboursement conformément à nos conditions de réservation.</p>
+        <p>Informez-nous le plus tôt possible. Tant que nous ne vous avons confirmé aucune réservation, vous pouvez retirer votre demande gratuitement à tout moment.</p>
         <p>Lorsqu’une réservation a déjà été confirmée, notre prestation est considérée comme fournie et les frais de service ne sont en principe pas remboursés. Nous vous aidons toutefois à modifier ou annuler la réservation ; les éventuels frais dépendent du restaurant.</p>
       </div>
     </details>
