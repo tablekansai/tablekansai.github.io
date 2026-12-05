@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Post-Generator · TABLE KANSAI</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url("/assets/fonts/instrument-serif.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Instrument Serif"; src: url("/assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "Hanken Grotesk"; src: url("/assets/fonts/hanken-grotesk.woff2") format("woff2"); font-weight: 300 700; }
+  :root { --paper: #f4f0e8; --paper-2: #ebe4d8; --ink: #473B33; --gold: #b08a4a; --olive: #4E5545; --muted: #8a7f76; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper-2); color: var(--ink); font: 15px/1.45 "Hanken Grotesk", -apple-system, sans-serif; }
+  .app { display: grid; grid-template-columns: 400px 1fr; min-height: 100vh; }
+  .form { background: var(--paper); padding: 28px 26px 60px; border-right: 1px solid #ddd3c3; }
+  h1 { font: 400 28px/1.1 "Instrument Serif", serif; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+  fieldset { border: 0; border-top: 1px solid #ddd3c3; margin: 0; padding: 16px 0 6px; }
+  legend { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); padding: 0 8px 0 0; }
+  label { display: block; margin-bottom: 12px; }
+  label > span { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+  input, select, textarea { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid #d6cbb9; border-radius: 8px; background: #fff; color: var(--ink); }
+  textarea { resize: vertical; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .arten { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .arten label { margin: 0; }
+  .arten input { position: absolute; opacity: 0; }
+  .arten span { display: block; border: 1px solid #d6cbb9; border-radius: 10px; padding: 9px 10px; background: #fff; cursor: pointer; font-size: 13px; font-weight: 600; margin: 0; }
+  .arten small { display: block; font-weight: 400; color: var(--muted); font-size: 11.5px; }
+  .arten input:checked + span { border-color: var(--olive); box-shadow: 0 0 0 2px var(--olive) inset; }
+  .btn { display: inline-block; border: 0; border-radius: 999px; background: var(--olive); color: var(--paper); padding: 11px 18px; font: 600 14px/1 "Hanken Grotesk", sans-serif; cursor: pointer; }
+  .btn.ghost { background: transparent; color: var(--olive); border: 1px solid var(--olive); }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .hint { font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+  .err { color: #a4483c; }
+  details summary { cursor: pointer; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  [hidden] { display: none !important; }
+  .preview { padding: 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  canvas { width: min(100%, 540px); height: auto; box-shadow: 0 10px 40px rgba(54,45,39,.18); border-radius: 4px; background: #fff; }
+  @media (max-width: 860px) { .app { grid-template-columns: 1fr; } .form { border-right: 0; } .preview { padding: 18px 12px 40px; order: -1; position: sticky; top: 0; background: var(--paper-2); z-index: 2; } canvas { width: min(100%, 300px); } }
+</style>
+</head>
+<body>
+<div class="app">
+  <form class="form" id="form" onsubmit="return false">
+    <h1>Post-Generator</h1>
+    <p class="sub">Instagram-Beiträge im Hochformat (1080 × 1350). Alle Texte lassen sich anpassen. *Sternchen* färben ein Wort ein.</p>
+
+    <fieldset>
+      <legend>Beitragsart</legend>
+      <div class="arten">
+        <label><input type="radio" name="art" value="empfehlung" checked><span>Empfehlung<small>Ort aus Notion, mit Foto</small></span></label>
+        <label><input type="radio" name="art" value="hook"><span>Aufhänger<small>Grosse Schlagzeile, Karussell-Start</small></span></label>
+        <label><input type="radio" name="art" value="tipp"><span>Tipp-Folie<small>Nummerierte Folie im Karussell</small></span></label>
+        <label><input type="radio" name="art" value="angebot"><span>Angebot<small>Wer wir sind, was es kostet</small></span></label>
+      </div>
+      <div class="row">
+        <label><span>Sprache</span><select name="sprache"><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
+        <label data-arten="empfehlung tipp"><span>Hintergrund</span><select name="farbe"><option value="hell">Hell (Papier)</option><option value="dunkel">Dunkel (Braun)</option></select></label>
+      </div>
+    </fieldset>
+
+    <fieldset data-arten="empfehlung">
+      <legend>Aus Notion</legend>
+      <div class="btns"><button type="button" class="btn" id="laden">Empfehlungen laden</button></div>
+      <label><span>Empfehlung</span><select id="liste"><option value="">Zuerst laden …</option></select></label>
+      <p class="hint" id="info"></p>
+      <details id="setup"><summary>Verbindung einrichten</summary>
+        <label><span>Worker-Adresse</span><input id="nt-url" placeholder="https://…workers.dev"></label>
+        <label><span>Passwort</span><input id="nt-pw" type="password" autocomplete="current-password"></label>
+        <p class="hint">Gleiche Angaben wie im Dining Pass Generator, nur in diesem Browser gespeichert.</p>
+      </details>
+    </fieldset>
+
+    <fieldset>
+      <legend>Bild</legend>
+      <label><span id="foto-titel">Foto</span><input type="file" id="foto" accept="image/*"></label>
+      <div class="row">
+        <label><span>Ausschnitt</span><select name="fokus"><option value="0.5">Mitte</option><option value="0.2">Oben</option><option value="0.8">Unten</option></select></label>
+        <label><span>&nbsp;</span><button type="button" class="btn ghost" id="foto-weg">Foto entfernen</button></label>
+      </div>
+      <p class="hint" id="foto-hinweis"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Inhalt</legend>
+      <div class="row">
+        <label data-arten="tipp"><span>Nummer</span><input name="nummer" placeholder="01"></label>
+        <label data-arten="empfehlung"><span>Stadt</span><input name="stadt" placeholder="Kyoto"></label>
+        <label data-arten="empfehlung hook"><span>Grosses Zeichen <small>(ohne Foto)</small></span><input name="kanji" placeholder="抹茶" lang="ja"></label>
+      </div>
+      <label><span>Rubrik (klein, oben)</span><input name="rubrik"></label>
+      <label><span>Titel</span><textarea name="titel" rows="2"></textarea></label>
+      <label data-arten="empfehlung tipp angebot"><span id="text-titel">Text</span><textarea name="text" rows="4"></textarea></label>
+      <label data-arten="empfehlung"><span>Ort und Preis</span><input name="ort" placeholder="Teramachi · ¥¥"></label>
+      <div class="row" data-arten="angebot">
+        <label><span>Name</span><input name="person"></label>
+        <label><span>Zeile darunter</span><input name="rolle"></label>
+      </div>
+      <label><span>Unten rechts</span><input name="fuss"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Bildunterschrift</legend>
+      <label><textarea id="caption" rows="12"></textarea></label>
+      <div class="btns">
+        <button type="button" class="btn" id="bild">Bild sichern</button>
+        <button type="button" class="btn ghost" id="kopieren">Text kopieren</button>
+      </div>
+      <p class="hint" id="meldung">iPhone: «Bild sichern» öffnet Teilen → «Bild sichern» legt es in Fotos. Karussell: jede Folie einzeln sichern, in Instagram mehrere Bilder wählen.</p>
+    </fieldset>
+  </form>
+
+  <main class="preview">
+    <canvas id="c" width="1080" height="1350"></canvas>
+  </main>
+</div>
+
+<script>
+(function () {
+  var W = 1080, H = 1350, M = 92;
+  var form = document.getElementById("form"), f = form.elements;
+  var cv = document.getElementById("c"), ctx = cv.getContext("2d");
+  var $ = function (id) { return document.getElementById(id); };
+  var F = { serif: '"Instrument Serif", Didot, serif', sans: '"Hanken Grotesk", "Helvetica Neue", sans-serif', jp: '"Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif' };
+  var FARBEN = {
+    hell: { bg: "#f4f0e8", text: "#362d27", leise: "#6f6259", gold: "#a8803f", hi: "#a8803f", linie: "rgba(176,138,74,.45)", kanji: "rgba(176,138,74,.2)", karte: "#ebe4d8" },
+    dunkel: { bg: "#362d27", text: "#f4f0e8", leise: "#d8ccbd", gold: "#d1ad6c", hi: "#e3c993", linie: "rgba(201,164,101,.5)", kanji: "rgba(201,164,101,.18)", karte: "#2c2420" }
+  };
+  var ROSE = "#c99599";
+  var STADT_JP = { Osaka: "大阪", Kyoto: "京都", Kobe: "神戸" };
+  var KAT = [ // Kategorie → [Zeichen, Hashtags DE, Hashtags FR]
+    [/Café|Kaffee/i, "珈琲", "#kaffee #kissaten #japancafe", "#café #kissaten #caféjaponais"],
+    [/Matcha|Wagashi|Tee/i, "抹茶", "#matcha #wagashi #japanischertee", "#matcha #wagashi #théjaponais"],
+    [/Märkte|Markt/i, "市場", "#streetfood #markt #japanfood", "#streetfood #marché #cuisinejaponaise"],
+    [/Izakaya/i, "居酒屋", "#izakaya #japanfood", "#izakaya #cuisinejaponaise"],
+    [/Sake|Drinks/i, "酒", "#sake #nihonshu #bar", "#saké #nihonshu #bar"],
+    [/Spezialitäten|Snacks/i, "名物", "#streetfood #japanfood", "#streetfood #cuisinejaponaise"],
+    [/Souvenir|Kunsthandwerk/i, "工芸", "#kunsthandwerk #souvenirs", "#artisanat #souvenirs"]
+  ];
+  var T = {
+    de: { empf: "Empfehlung", tippIntro: "Unser Tipp für deine Zeit in Kansai.", wischen: "Wischen →", weiter: "Weiter →",
+          cta: "Dein Restaurant in Osaka, Kyoto oder Kobe reservieren wir für dich, auf Japanisch und ohne Stress. Anfrage gratis, Link in der Bio.",
+          tags: "#tablekansai #kansai #japanreise #japanreisen #reisetipps #japanfood" },
+    fr: { empf: "Recommandation", tippIntro: "Notre conseil pour votre séjour dans le Kansai.", wischen: "Glisser →", weiter: "Suite →",
+          cta: "Nous réservons votre restaurant à Osaka, Kyoto ou Kobe, en japonais et sans stress. Demande gratuite, lien en bio.",
+          tags: "#tablekansai #kansai #voyagejapon #japon #conseilsvoyage #cuisinejaponaise" }
+  };
+  // Startinhalte je Beitragsart (alles änderbar)
+  var VORLAGE = {
+    hook: {
+      de: { rubrik: "Dining-Knigge", titel: "5 Dinge, die du in einem japanischen Restaurant *nie* tun solltest.", kanji: "作法", fuss: "" },
+      fr: { rubrik: "Savoir-vivre à table", titel: "5 choses à ne *jamais* faire dans un restaurant japonais.", kanji: "作法", fuss: "" }
+    },
+    tipp: {
+      de: { nummer: "01", rubrik: "Dining-Knigge", titel: "Kein *Trinkgeld.*", text: "In Japan ist der Service im Preis inbegriffen. Trinkgeld sorgt eher für Verwirrung. Ein herzliches «Gochisōsama deshita» beim Gehen freut dafür umso mehr.", fuss: "" },
+      fr: { nummer: "01", rubrik: "Savoir-vivre à table", titel: "Pas de *pourboire.*", text: "Au Japon, le service est compris. Un pourboire crée plutôt de la confusion. Un chaleureux « Gochisōsama deshita » en partant fait d’autant plus plaisir.", fuss: "" }
+    },
+    angebot: {
+      de: { rubrik: "Restaurants in Osaka · Kyoto · Kobe", titel: "Dein Tisch in *Kansai.*", text: "Anfrage gratis und unverbindlich.\nCHF 39, erst nach bestätigter Reservation.\nPersönlich – von Benjamin & Yumi.", person: "Benjamin & Yumi", rolle: "Das Team hinter Table Kansai · Schweiz & Osaka", fuss: "tablekansai.com" },
+      fr: { rubrik: "Restaurants à Osaka · Kyoto · Kobe", titel: "Votre table au *Kansai.*", text: "Demande gratuite et sans engagement.\nCHF 39, seulement après confirmation.\nPersonnel – par Benjamin & Yumi.", person: "Benjamin & Yumi", rolle: "L’équipe de Table Kansai · Suisse & Osaka", fuss: "tablekansai.com" }
+    },
+    empfehlung: {
+      de: { stadt: "Kyoto", kanji: "抹茶", rubrik: "", titel: "Ippodo Tea", text: "Traditionsreiche Adresse für japanischen Tee seit 1717. Matcha frisch zubereitet, direkt am Teramachi.", ort: "Teramachi · ¥¥", fuss: "tablekansai.com" },
+      fr: { stadt: "Kyoto", kanji: "抹茶", rubrik: "", titel: "Ippodo Tea", text: "Maison de thé japonais depuis 1717. Matcha préparé minute, en plein Teramachi.", ort: "Teramachi · ¥¥", fuss: "tablekansai.com" }
+    }
+  };
+  var FELDER = ["nummer", "stadt", "kanji", "rubrik", "titel", "text", "ort", "person", "rolle", "fuss"];
+
+  var daten = [], aktuell = null, rohText = "", foto = null, captionEigen = false, letzteVorlage = "";
+  var logo = new Image(); logo.src = "/assets/img/logo-360.png"; logo.onload = function () { zeichne(); };
+  var art = function () { return form.querySelector("input[name=art]:checked").value; };
+  var sprache = function () { return f.sprache.value; };
+
+  // ---------- Vorlagen und Sichtbarkeit ----------
+  function stand() { return JSON.stringify(FELDER.map(function (n) { return f[n].value; })); }
+  function vorlage(a, l) {
+    var v = VORLAGE[a][l];
+    FELDER.forEach(function (n) { f[n].value = v[n] != null ? v[n] : ""; });
+    letzteVorlage = stand();
+  }
+  function sichtbarkeit() {
+    var a = art();
+    form.querySelectorAll("[data-arten]").forEach(function (el) { el.hidden = el.getAttribute("data-arten").split(" ").indexOf(a) < 0; });
+    $("text-titel").textContent = a === "angebot" ? "Drei Fakten (je eine Zeile)" : "Text";
+    $("foto-titel").textContent = a === "angebot" ? "Porträt (rund, unten)" : a === "hook" ? "Foto (ganzes Bild, empfohlen)" : "Foto (optional)";
+    $("foto-hinweis").textContent = a === "hook" ? "Ohne Foto erscheint das grosse Zeichen auf Braun." : a === "tipp" ? "Mit Foto wird es oben im Rahmen gezeigt." : "";
+  }
+  form.querySelectorAll("input[name=art]").forEach(function (r) {
+    r.addEventListener("change", function () {
+      sichtbarkeit();
+      if (art() === "empfehlung" && aktuell) waehle(); else vorlage(art(), sprache());
+      captionEigen = false; caption(); zeichne();
+    });
+  });
+  f.sprache.addEventListener("change", function () {
+    if (art() === "empfehlung" && aktuell) return waehle();
+    if (stand() === letzteVorlage) vorlage(art(), sprache());
+    captionEigen = false; caption(); zeichne();
+  });
+
+  // ---------- Verbindung (gleiche Angaben wie im Dining Pass Generator) ----------
+  var NT_KEY = "tk-dining-pass-notion";
+  try { var s = JSON.parse(localStorage.getItem(NT_KEY) || "{}"); $("nt-url").value = s.url || "https://tk-dining-pass.tablekansai.workers.dev"; $("nt-pw").value = s.pw || ""; } catch (e) {}
+  if (!$("nt-pw").value) $("setup").open = true;
+  var ntSave = function () { try { localStorage.setItem(NT_KEY, JSON.stringify({ url: $("nt-url").value.trim(), pw: $("nt-pw").value })); } catch (e) {} };
+  $("nt-url").addEventListener("change", ntSave); $("nt-pw").addEventListener("change", ntSave);
+  var info = function (t, err) { $("info").textContent = t; $("info").className = "hint" + (err ? " err" : ""); };
+  var basis = function () { return $("nt-url").value.trim().replace(/\/+$/, ""); };
+
+  $("laden").addEventListener("click", function () {
+    if (!$("nt-pw").value) { $("setup").open = true; return info("Bitte zuerst das Passwort eintragen.", true); }
+    ntSave(); info("Lade …");
+    fetch(basis() + "/empfehlungen", { headers: { "X-TK-Passwort": $("nt-pw").value } })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.fehler || r.status); return d; }); })
+      .then(function (d) {
+        daten = (d.empfehlungen || []).sort(function (a, b) { return (a.stadt + a.name).localeCompare(b.stadt + b.name); });
+        $("liste").innerHTML = '<option value="">Empfehlung wählen …</option>' + daten.map(function (e, i) {
+          return '<option value="' + i + '">' + esc(e.stadt + " · " + e.name) + (/prüfen/i.test(e.status) ? " (zu prüfen)" : "") + "</option>";
+        }).join("");
+        $("setup").open = false; info(daten.length + " Empfehlungen geladen.");
+      })
+      .catch(function (e) { info(/fetch|Load failed/i.test(e.message) ? "Keine Verbindung zum Worker." : e.message, true); });
+  });
+
+  function code(kurz, lang) { // gleicher Code wie der Gästelink /e/#CODE
+    var b = [1, lang === "fr" ? 1 : 0];
+    for (var i = 0; i < 12; i += 2) b.push(parseInt(kurz.slice(i, i + 2), 16));
+    return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function waehle() {
+    var e = daten[$("liste").value]; if (!e) return;
+    aktuell = e;
+    var lang = sprache();
+    var kat = KAT.filter(function (k) { return k[0].test(e.kategorie || ""); })[0];
+    f.stadt.value = e.stadt || "";
+    f.kanji.value = kat ? kat[1] : "食";
+    f.rubrik.value = "";
+    f.titel.value = e.name.replace(/\s*\(.*\)\s*$/, "");
+    f.ort.value = [e.viertel, e.preis].filter(Boolean).join(" · ");
+    f.text.value = e.kurztext || "";
+    f.fuss.value = "tablekansai.com";
+    rohText = ""; captionEigen = false;
+    caption(); zeichne();
+    fetch(basis() + "/e/" + code(e.kurz, lang)).then(function (r) { return r.json(); }).then(function (d) {
+      var x = (d.empfehlungen || [])[0]; if (!x) return;
+      rohText = x.text || "";
+      var teile = zerlege(rohText);
+      if (teile.besch.length && (lang === "fr" || !f.text.value)) f.text.value = kuerze(teile.besch.join(" "), 220);
+      caption(); zeichne();
+    }).catch(function () {});
+  }
+  $("liste").addEventListener("change", waehle);
+
+  function zerlege(t) {
+    var titel = "", besch = [], meta = [];
+    String(t || "").split(/\r?\n/).forEach(function (z) {
+      z = z.trim(); if (!z) return;
+      if (!titel) { titel = z; return; }
+      if (/https?:\/\//.test(z) || /^🗺/.test(z)) return;
+      if (/^(📍|🕒|🕐|⏰|💴|🚃)/.test(z)) meta.push(z); else besch.push(z);
+    });
+    return { titel: titel, besch: besch, meta: meta };
+  }
+  function kuerze(t, n) { if (t.length <= n) return t; var k = t.slice(0, n); k = k.slice(0, Math.max(k.lastIndexOf(". ") + 1, k.lastIndexOf(" "))); return k.replace(/[,;:\s]+$/, "") + (/[.!?]$/.test(k) ? "" : " …"); }
+  var ohneSterne = function (t) { return String(t || "").replace(/\*/g, ""); };
+
+  // ---------- Bildunterschrift ----------
+  function caption() {
+    if (captionEigen) return;
+    var a = art(), lang = sprache(), L = T[lang], z;
+    var titel = ohneSterne(f.titel.value).trim(), text = f.text.value.trim();
+    if (a === "empfehlung") {
+      var e = aktuell || {}, teile = zerlege(rohText);
+      var kat = KAT.filter(function (k) { return k[0].test(e.kategorie || ""); })[0];
+      var stadtTag = f.stadt.value ? "#" + f.stadt.value.toLowerCase().replace(/\s+/g, "") : "";
+      z = [teile.titel || (titel ? "✨ " + titel : ""), "", teile.besch.length ? teile.besch.join("\n") : text, "",
+           teile.meta.length ? teile.meta.join("\n") : (f.ort.value ? "📍 " + [f.ort.value, f.stadt.value].filter(Boolean).join(", ") : ""), "",
+           L.tippIntro + " " + L.cta, "",
+           [L.tags, stadtTag, kat ? (lang === "fr" ? kat[3] : kat[2]) : ""].filter(Boolean).join(" ")];
+    } else if (a === "angebot") {
+      z = [titel, "", text.split(/\n/).map(function (x) { return "✔︎ " + x; }).join("\n"), "", L.cta, "", L.tags];
+    } else {
+      z = [titel, "", a === "tipp" ? text : (lang === "fr" ? "Glissez pour découvrir nos conseils →" : "Wisch dich durch unsere Tipps →"), "", L.cta, "", L.tags + (lang === "fr" ? " #etiquette #savoirvivre" : " #knigge #etikette")];
+    }
+    $("caption").value = z.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  $("caption").addEventListener("input", function () { captionEigen = true; });
+
+  // ---------- Zeichenhilfen ----------
+  function woerter(text) { // *markiert* → farbig/kursiv
+    var out = [];
+    String(text || "").split(/(\*[^*]+\*)/).forEach(function (teil) {
+      var hi = /^\*[^*]+\*$/.test(teil); if (hi) teil = teil.slice(1, -1);
+      teil.split(/(\n)/).forEach(function (s) {
+        if (s === "\n") return out.push({ nl: true });
+        s.split(/\s+/).filter(Boolean).forEach(function (w) { out.push({ w: w, hi: hi }); });
+      });
+    });
+    return out;
+  }
+  // Titel mit Hervorhebung: Serif, markierte Wörter kursiv in Akzentfarbe. Gibt Zeilen zurück.
+  function richZeilen(text, size, maxB, maxZ) {
+    var norm = size + "px " + F.serif, kurs = "italic " + size + "px " + F.serif;
+    ctx.font = norm; var sp = ctx.measureText(" ").width;
+    var zeilen = [[]], b = 0;
+    woerter(text).forEach(function (t) {
+      if (t.nl) { zeilen.push([]); b = 0; return; }
+      ctx.font = t.hi ? kurs : norm; var w = ctx.measureText(t.w).width;
+      var z = zeilen[zeilen.length - 1];
+      if (z.length && b + sp + w > maxB) { zeilen.push([]); z = zeilen[zeilen.length - 1]; b = 0; }
+      t.b = w; b += (z.length ? sp : 0) + w; z.push(t);
+    });
+    zeilen = zeilen.filter(function (z) { return z.length; });
+    if (maxZ && zeilen.length > maxZ) zeilen = zeilen.slice(0, maxZ);
+    return { zeilen: zeilen, sp: sp, norm: norm, kurs: kurs };
+  }
+  function richZeichne(r, x, y, lh, farbe, hiFarbe, punkt) {
+    r.zeilen.forEach(function (z, i) {
+      var xx = x;
+      z.forEach(function (t) { ctx.font = t.hi ? r.kurs : r.norm; ctx.fillStyle = t.hi ? hiFarbe : farbe; ctx.fillText(t.w, xx, y + i * lh); xx += t.b + r.sp; });
+      if (punkt && i === r.zeilen.length - 1 && !/[.!?…]$/.test(z[z.length - 1].w)) { ctx.fillStyle = ROSE; ctx.beginPath(); ctx.arc(xx - r.sp + 20, y + i * lh - 10, 10, 0, 2 * Math.PI); ctx.fill(); }
+    });
+    return y + (r.zeilen.length - 1) * lh;
+  }
+  function umbruch(text, maxB, maxZ) {
+    var zeilen = [];
+    String(text || "").split(/\n/).forEach(function (absatz) {
+      var z = "";
+      absatz.split(/\s+/).filter(Boolean).forEach(function (w) { var t = z ? z + " " + w : w; if (ctx.measureText(t).width > maxB && z) { zeilen.push(z); z = w; } else z = t; });
+      if (z) zeilen.push(z);
+    });
+    if (maxZ && zeilen.length > maxZ) { zeilen = zeilen.slice(0, maxZ); var l = zeilen[maxZ - 1]; while (l.indexOf(" ") > 0 && ctx.measureText(l + " …").width > maxB) l = l.slice(0, l.lastIndexOf(" ")); zeilen[maxZ - 1] = l.replace(/[,;:]$/, "") + " …"; }
+    return zeilen;
+  }
+  function text(t, x, y, size, farbe, lh, maxB, maxZ, gewicht) {
+    ctx.font = (gewicht || 400) + " " + size + "px " + F.sans; ctx.fillStyle = farbe;
+    var z = umbruch(t, maxB, maxZ); z.forEach(function (s, i) { ctx.fillText(s, x, y + i * lh); });
+    return z.length;
+  }
+  function sperr(t, x, y, abstand) { for (var i = 0; i < t.length; i++) { ctx.fillText(t[i], x, y); x += ctx.measureText(t[i]).width + abstand; } return x; }
+  function rubrik(t, x, y, farbe, zusatzJp) {
+    if (!t) return;
+    ctx.fillStyle = farbe; ctx.font = "600 26px " + F.sans;
+    var e = sperr(t.toUpperCase(), x, y, 5);
+    if (zusatzJp) { ctx.font = "500 26px " + F.jp; ctx.fillText(zusatzJp, e + 14, y); }
+  }
+  function bild(img, x, y, w, h, fokus, radius) {
+    var sk = Math.max(w / img.width, h / img.height), bw = img.width * sk, bh = img.height * sk;
+    ctx.save(); ctx.beginPath();
+    if (radius && ctx.roundRect) ctx.roundRect(x, y, w, h, radius); else ctx.rect(x, y, w, h);
+    ctx.clip(); ctx.drawImage(img, x + (w - bw) / 2, y + (h - bh) * fokus, bw, bh); ctx.restore();
+  }
+  function kanji(k, rechts, unten, size, farbe) {
+    if (!k) return; ctx.fillStyle = farbe; ctx.font = "500 " + size + "px " + F.jp; ctx.textAlign = "right"; ctx.fillText(k, rechts, unten); ctx.textAlign = "left";
+  }
+  function fusszeile(C, rechts) {
+    ctx.strokeStyle = C.linie; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(M, 1200); ctx.lineTo(W - M, 1200); ctx.stroke();
+    if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, M, 1228, 54, 54 * logo.naturalHeight / logo.naturalWidth);
+    ctx.fillStyle = C.text; ctx.font = "500 24px " + F.sans; sperr("TABLE KANSAI", M + 74, 1264, 6);
+    ctx.fillStyle = C.leise; ctx.font = "500 26px " + F.sans; ctx.textAlign = "right"; ctx.fillText(rechts || "", W - M, 1264); ctx.textAlign = "left";
+  }
+
+  // ---------- Beitragsarten ----------
+  function empfehlung(C) {
+    var fokus = parseFloat(f.fokus.value), stadt = f.stadt.value.trim();
+    var rub = f.rubrik.value.trim() || (T[sprache()].empf + (stadt ? " · " + stadt : ""));
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    if (foto) {
+      rubrik(rub, M, 150, C.gold, STADT_JP[stadt]);
+      var r = richZeilen(f.titel.value, 86, W - 2 * M - 40, 2);
+      var y = richZeichne(r, M, 246, 90, C.text, C.hi, true);
+      var y0 = y + 50, y1 = 920;
+      bild(foto, M, y0, W - 2 * M, y1 - y0, fokus, 18);
+      var n = text(f.text.value, M, 990, 32, C.leise, 46, W - 2 * M, 3);
+      ctx.font = "600 26px " + F.sans; ctx.fillStyle = C.gold; if (f.ort.value) ctx.fillText(f.ort.value, M, 990 + n * 46 + 22);
+    } else {
+      kanji(f.kanji.value.trim(), W - 60, 720, f.kanji.value.trim().length > 2 ? 330 : 470, C.kanji);
+      rubrik(rub, M, 190, C.gold, STADT_JP[stadt]);
+      var r2 = richZeilen(f.titel.value, 112, W - 2 * M - 40, 3);
+      var yt = richZeichne(r2, M, 830 - (r2.zeilen.length - 1) * 114, 114, C.text, C.hi, true);
+      var n2 = text(f.text.value, M, yt + 82, 35, C.leise, 52, W - 2 * M, 4);
+      ctx.font = "600 26px " + F.sans; ctx.fillStyle = C.gold; if (f.ort.value) ctx.fillText(f.ort.value, M, yt + 82 + n2 * 52 + 22);
+    }
+    fusszeile(C, f.fuss.value);
+  }
+  function hook() {
+    var C = FARBEN.dunkel;
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    if (foto) {
+      bild(foto, 0, 0, W, H, parseFloat(f.fokus.value));
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, "rgba(30,24,20,.82)"); g.addColorStop(.5, "rgba(30,24,20,.25)"); g.addColorStop(.78, "rgba(30,24,20,.2)"); g.addColorStop(1, "rgba(30,24,20,.85)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    } else {
+      kanji(f.kanji.value.trim(), W - 50, 1110, f.kanji.value.trim().length > 2 ? 330 : 500, C.kanji);
+    }
+    rubrik(f.rubrik.value.trim(), M, 150, C.gold);
+    var r = richZeilen(f.titel.value, 104, W - 2 * M, 5);
+    richZeichne(r, M, 268, 106, "#fffaf2", C.hi, false);
+    var C2 = { linie: "rgba(244,240,232,.35)", text: "#fffaf2", leise: "#fffaf2" };
+    fusszeile(C2, f.fuss.value.trim() || T[sprache()].wischen);
+  }
+  function tipp(C) {
+    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+    rubrik(f.rubrik.value.trim(), M, 150, C.gold);
+    ctx.fillStyle = C.gold; ctx.font = "italic " + (foto ? 230 : 400) + "px " + F.serif; ctx.fillText(f.nummer.value.trim(), M - 10, foto ? 400 : 590);
+    var y = 790;
+    if (foto) { bild(foto, M, 440, W - 2 * M, 300, parseFloat(f.fokus.value), 18); y = 850; }
+    var r = richZeilen(f.titel.value, 92, W - 2 * M, foto ? 1 : 2);
+    var yt = richZeichne(r, M, y, 96, C.text, C.hi, false);
+    text(f.text.value, M, yt + 78, 36, C.leise, 54, W - 2 * M, foto ? 4 : 7);
+    fusszeile(C, f.fuss.value.trim() || T[sprache()].weiter);
+  }
+  function angebot() {
+    var C = FARBEN.dunkel;
+    var g = ctx.createRadialGradient(W * .85, H * .1, 50, W * .6, H * .4, 1100);
+    g.addColorStop(0, "#5b5446"); g.addColorStop(.45, "#3b312a"); g.addColorStop(1, "#2a221e");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    kanji("食卓", W - 50, 560, 300, "rgba(201,164,101,.12)");
+    rubrik(f.rubrik.value.trim(), M, 420, C.gold);
+    var r = richZeilen(f.titel.value, 132, W - 2 * M, 2);
+    var y = richZeichne(r, M, 560, 132, "#fffaf2", C.hi, false);
+    ctx.font = "400 36px " + F.sans; ctx.fillStyle = C.leise;
+    f.text.value.split(/\n/).filter(function (z) { return z.trim(); }).slice(0, 4).forEach(function (z, i) { ctx.fillText(z.trim(), M, y + 100 + i * 54); });
+    var py = 1080;
+    if (foto) {
+      ctx.save(); ctx.beginPath(); ctx.arc(M + 52, py - 12, 52, 0, 2 * Math.PI); ctx.clip();
+      bild(foto, M, py - 64, 104, 104, parseFloat(f.fokus.value)); ctx.restore();
+      ctx.strokeStyle = C.gold; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(M + 52, py - 12, 53, 0, 2 * Math.PI); ctx.stroke();
+    }
+    var px = foto ? M + 130 : M;
+    ctx.fillStyle = "#fffaf2"; ctx.font = "600 32px " + F.sans; ctx.fillText(f.person.value, px, py - 18);
+    ctx.fillStyle = C.leise; ctx.font = "400 26px " + F.sans; ctx.fillText(f.rolle.value, px, py + 22);
+    fusszeile(C, f.fuss.value);
+  }
+  function zeichne() {
+    var a = art(), C = FARBEN[f.farbe.value] || FARBEN.hell;
+    ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+    if (a === "hook") hook(); else if (a === "tipp") tipp(C); else if (a === "angebot") angebot(); else empfehlung(C);
+  }
+
+  form.addEventListener("input", function (e) {
+    if (e.target.id === "caption" || e.target.name === "art" || e.target.name === "sprache") return;
+    if (FELDER.indexOf(e.target.name) >= 0) caption();
+    zeichne();
+  });
+  $("foto").addEventListener("change", function () {
+    var d = this.files && this.files[0]; if (!d) return;
+    var img = new Image(); img.onload = function () { foto = img; zeichne(); }; img.src = URL.createObjectURL(d);
+  });
+  $("foto-weg").addEventListener("click", function () { foto = null; $("foto").value = ""; zeichne(); });
+
+  // ---------- Sichern / Kopieren ----------
+  function dateiname() {
+    var n = art() === "tipp" ? (f.nummer.value || "") + "-" : "";
+    return "TK-" + art() + "_" + n + (ohneSterne(f.titel.value) || "Beitrag").slice(0, 40).replace(/[^\w-]+/g, "-").replace(/^-|-$/g, "") + ".png";
+  }
+  $("bild").addEventListener("click", function () {
+    cv.toBlob(function (blob) {
+      var datei = new File([blob], dateiname(), { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [datei] }) && /iP(hone|ad|od)|Android/.test(navigator.userAgent)) {
+        navigator.share({ files: [datei] }).catch(function () {});
+      } else {
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = datei.name; document.body.appendChild(a); a.click(); a.remove();
+        $("meldung").textContent = "Gespeichert als " + datei.name + " (Ordner «Downloads»).";
+      }
+    }, "image/png");
+  });
+  $("kopieren").addEventListener("click", function () {
+    var t = $("caption").value;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).catch(function () { $("caption").select(); document.execCommand("copy"); });
+    $("meldung").textContent = "Text kopiert. Jetzt in Instagram einfügen.";
+  });
+
+  function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  sichtbarkeit(); vorlage("empfehlung", "de"); caption();
+  Promise.all(["112px \"Instrument Serif\"", "italic 112px \"Instrument Serif\"", "36px \"Hanken Grotesk\"", "600 28px \"Hanken Grotesk\""].map(function (x) { return document.fonts.load(x); }))
+    .then(zeichne, zeichne);
+  zeichne();
+})();
+</script>
+</body>
+</html>
