@@ -268,8 +268,9 @@ a.btn { text-decoration: none; text-align: center; }
       <label class="f"><span>Text <small>(kann vor dem Kopieren angepasst werden)</small></span><textarea id="msg-text" rows="10"></textarea></label>
       <div class="msg-btns">
         <button type="button" class="btn small" id="msg-kopieren">Kopieren</button>
-        <a class="btn small ghost" id="msg-wa" href="#" target="_blank" rel="noopener">In WhatsApp öffnen</a>
+        <a class="btn small ghost" id="msg-wa" href="#">WhatsApp Business</a>
       </div>
+      <p class="hint"><a id="msg-wa2" href="#" target="_blank" rel="noopener">Im normalen WhatsApp öffnen</a></p>
       <p class="hint" id="msg-info"></p>
     </fieldset>
 
@@ -742,6 +743,7 @@ const QR = (() => {
     text: document.getElementById("msg-text"),
     kopieren: document.getElementById("msg-kopieren"),
     wa: document.getElementById("msg-wa"),
+    wa2: document.getElementById("msg-wa2"),
     info: document.getElementById("msg-info")
   };
   Object.entries(REGELN.nachrichten.de).forEach(([key, v]) => {
@@ -776,8 +778,11 @@ const QR = (() => {
   }
   function waLink() {
     const nr = (form.elements.whatsapp.value || "").replace(/[^\d+]/g, "").replace(/^(\+|00)/, "");
-    msg.wa.href = `https://wa.me/${nr}?text=${encodeURIComponent(msg.text.value)}`;
-    msg.wa.textContent = nr ? "In WhatsApp öffnen" : "WhatsApp (Chat wählen)";
+    const text = encodeURIComponent(msg.text.value);
+    // WhatsApp Business hat eine eigene App-Adresse; wa.me öffnet auf dem iPhone sonst das normale WhatsApp
+    msg.wa.href = `whatsapp-business://send?${nr ? `phone=${nr}&` : ""}text=${text}`;
+    msg.wa.textContent = nr ? "WhatsApp Business" : "WhatsApp Business (Chat wählen)";
+    msg.wa2.href = `https://wa.me/${nr}?text=${text}`;
   }
   form.addEventListener("input", (e) => {
     if (e.target === msg.text) return waLink(); // eigene Anpassungen am Text nicht überschreiben
