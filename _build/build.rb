@@ -30,25 +30,25 @@ PRICE = "39" # Servicehonorar in CHF/EUR – an einer Stelle ändern
 # Vorschau-Modus: solange die Seite nur unter tablekansai.github.io läuft (Domain noch bei Infomaniak).
 # true  = Suchmaschinen gesperrt, keine CNAME-Datei (sonst leitet GitHub auf die alte Seite um)
 # false = Domain-Umstellung erledigt: Seite für Google offen, CNAME «tablekansai.com»
-PREVIEW = true
+PREVIEW = false
 
 T = {
   "de" => {
-    locale: "de_CH", home: "/", team: "/team", tally: "https://tally.so/r/Pd7Xax",
+    locale: "de_CH", home: "/", team: "/team", tally: "https://tally.so/r/Qo5QN8",
     nav: [["Ablauf", "/#ablauf"], ["Dining Pass", "/#pass"], ["Über uns", "/team"], ["FAQ", "/#faq"]],
     cta: "Anfragen", contact: "Kontakt", menu: "Menü", skip: "Zum Inhalt springen", lang_label: "Sprache",
     mobile_lang: ["Deutsch", "Français"], nav_label: "Hauptnavigation", legal_label: "Rechtliches",
     thanks: "Danke für das wunderbare Essen.", place: "Ort", place_lines: ["Bern, Schweiz", "Osaka · Kyoto · Kobe"],
-    request: "Reservation anfragen ↗", home_label: "TABLE KANSAI Startseite",
+    request: "Reservation anfragen ↗︎", home_label: "TABLE KANSAI Startseite",
     legal: [["Impressum", "/impressum"], ["Datenschutz", "/datenschutzbestimmungen"], ["Buchungsbedingungen", "/buchungsbedingungen"]],
   },
   "fr" => {
-    locale: "fr_CH", home: "/fr", team: "/fr-team", tally: "https://tally.so/r/BzvarQ",
+    locale: "fr_CH", home: "/fr", team: "/fr-team", tally: "https://tally.so/r/gbMo8l",
     nav: [["Déroulement", "/fr#ablauf"], ["Dining Pass", "/fr#pass"], ["À propos", "/fr-team"], ["FAQ", "/fr#faq"]],
     cta: "Réserver", contact: "Contact", menu: "Menu", skip: "Aller au contenu", lang_label: "Langue",
     mobile_lang: ["Deutsch", "Français"], nav_label: "Navigation principale", legal_label: "Informations légales",
     thanks: "Merci pour ce merveilleux repas.", place: "Lieu", place_lines: ["Berne, Suisse", "Osaka · Kyoto · Kobe"],
-    request: "Demander une réservation ↗", home_label: "Page d’accueil TABLE KANSAI",
+    request: "Demander une réservation ↗︎", home_label: "Page d’accueil TABLE KANSAI",
     legal: [["Mentions légales", "/fr-mentions-legales"], ["Politique de confidentialité", "/fr-politique-de-confidentialite"], ["Conditions de réservation", "/fr-conditions-de-reservation"]],
   },
 }
@@ -116,6 +116,7 @@ def footer_html(t)
             <p class="footer-label">#{t[:contact]}</p>
             <a href="mailto:contact@tablekansai.com">contact@tablekansai.com</a>
             <a href="#{t[:tally]}" target="_blank" rel="noopener">#{t[:request]}</a>
+            <a href="https://www.instagram.com/tablekansai/" target="_blank" rel="noopener">Instagram @tablekansai</a>
           </div>
           <div>
             <p class="footer-label">#{t[:place]}</p>
@@ -160,6 +161,8 @@ def page_html(meta, body)
   image = meta[:image] || "/assets/img/kaiseki.jpg"
   dark = meta[:hero] == "dark"
 
+  # Bausteine: {{TEIL:name}} fügt _build/teile/name.html ein (z.B. {{TEIL:huerden-de}})
+  body = body.gsub(/\{\{TEIL:([a-z0-9-]+)\}\}/) { File.read(File.join(__dir__, "teile", "#{$1}.html")) }
   body = body.gsub("{{TALLY}}", t[:tally]).gsub("{{HOME}}", t[:home]).gsub("{{TEAM}}", t[:team]).gsub("{{PRICE}}", PRICE)
 
   <<~HTML
@@ -185,8 +188,9 @@ def page_html(meta, body)
       <meta property="og:locale" content="#{t[:locale]}">
       <meta name="twitter:card" content="summary_large_image">
 
-      <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-      <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+      <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+      <link rel="icon" type="image/png" href="/assets/img/icon-192.png?v=2" sizes="192x192">
+      <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
       <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
       <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
       <link rel="stylesheet" href="/assets/css/style.css">
