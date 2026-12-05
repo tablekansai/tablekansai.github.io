@@ -100,6 +100,7 @@
         <label><span>Name</span><input name="person"></label>
         <label><span>Zeile darunter</span><input name="rolle"></label>
       </div>
+      <label data-arten="angebot"><span>Porträt</span><select name="portraet"><option value="kreise">Zwei Kreise unten</option><option value="duo">Zwei Porträts oben (gross)</option><option value="foto">Eigenes Foto (rund, Feld «Bild»)</option></select></label>
       <label><span>Unten rechts</span><input name="fuss"></label>
     </fieldset>
 
@@ -415,24 +416,58 @@
     text(f.text.value, M, yt + 78, 36, C.leise, 54, W - 2 * M, foto ? 4 : 7);
     fusszeile(C, f.fuss.value.trim() || T[sprache()].weiter);
   }
+  // Porträts von Benjamin und Yumi (gleiche Bilder wie auf der Team-Seite)
+  var TEAM = { b: new Image(), y: new Image() };
+  TEAM.b.onload = TEAM.y.onload = function () { zeichne(); };
+  TEAM.b.src = "/assets/img/benjamin.jpg"; TEAM.y.src = "/assets/img/yumi.jpg";
+  function geladen(img) { return img.complete && img.naturalWidth > 0; }
+  // Beide Porträts nebeneinander oben, nach unten weich ins Braun auslaufend
+  function duoBand(C) {
+    var h = 380, o = document.createElement("canvas"); o.width = W; o.height = h;
+    var c = o.getContext("2d"), halb = W / 2;
+    [[TEAM.b, 0], [TEAM.y, halb + 3]].forEach(function (p) {
+      var img = p[0], w = halb - 3, sk = Math.max(w / img.width, h / img.height), bw = img.width * sk, bh = img.height * sk;
+      c.save(); c.beginPath(); c.rect(p[1], 0, w, h); c.clip();
+      c.drawImage(img, p[1] + (w - bw) / 2, (h - bh) * 0.1, bw, bh); c.restore();
+    });
+    c.fillStyle = "rgba(60,44,30,.18)"; c.fillRect(0, 0, W, h); // leicht warm
+    var m = c.createLinearGradient(0, 0, 0, h);
+    m.addColorStop(0, "rgba(0,0,0,1)"); m.addColorStop(0.55, "rgba(0,0,0,.95)"); m.addColorStop(1, "rgba(0,0,0,0)");
+    c.globalCompositeOperation = "destination-in"; c.fillStyle = m; c.fillRect(0, 0, W, h);
+    ctx.drawImage(o, 0, 0);
+    var fr = sprache() === "fr";
+    ctx.fillStyle = "rgba(255,250,242,.9)"; ctx.font = "600 22px " + F.sans;
+    sperr("BENJAMIN · " + (fr ? "SUISSE" : "SCHWEIZ"), M, 318, 4);
+    sperr("YUMI · OSAKA", halb + 3 + M - 40, 318, 4);
+  }
   function angebot() {
     var C = FARBEN.dunkel;
     var g = ctx.createRadialGradient(W * .85, H * .1, 50, W * .6, H * .4, 1100);
     g.addColorStop(0, "#5b5446"); g.addColorStop(.45, "#3b312a"); g.addColorStop(1, "#2a221e");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (f.portraet.value === "duo" && geladen(TEAM.b) && geladen(TEAM.y)) duoBand(C);
     kanji("食卓", W - 50, 560, 300, "rgba(201,164,101,.12)");
     rubrik(f.rubrik.value.trim(), M, 420, C.gold);
     var r = richZeilen(f.titel.value, 132, W - 2 * M, 2);
     var y = richZeichne(r, M, 560, 132, "#fffaf2", C.hi, false);
     ctx.font = "400 36px " + F.sans; ctx.fillStyle = C.leise;
     f.text.value.split(/\n/).filter(function (z) { return z.trim(); }).slice(0, 4).forEach(function (z, i) { ctx.fillText(z.trim(), M, y + 100 + i * 54); });
-    var py = 1080;
-    if (foto) {
+    var py = 1080, px = M, stil = f.portraet.value;
+    if (stil === "kreise" && geladen(TEAM.b) && geladen(TEAM.y)) {
+      var kreis = function (img, cx) {
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, py - 12, 62, 0, 2 * Math.PI); ctx.clip();
+        bild(img, cx - 62, py - 74, 124, 124, 0.3); ctx.restore();
+        ctx.lineWidth = 6; ctx.strokeStyle = "#2f2722"; ctx.beginPath(); ctx.arc(cx, py - 12, 64, 0, 2 * Math.PI); ctx.stroke();
+        ctx.lineWidth = 3; ctx.strokeStyle = C.gold; ctx.beginPath(); ctx.arc(cx, py - 12, 66, 0, 2 * Math.PI); ctx.stroke();
+      };
+      kreis(TEAM.y, M + 66 + 96); kreis(TEAM.b, M + 66);
+      px = M + 66 + 96 + 66 + 34;
+    } else if (stil === "foto" && foto) {
       ctx.save(); ctx.beginPath(); ctx.arc(M + 52, py - 12, 52, 0, 2 * Math.PI); ctx.clip();
       bild(foto, M, py - 64, 104, 104, parseFloat(f.fokus.value)); ctx.restore();
       ctx.strokeStyle = C.gold; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(M + 52, py - 12, 53, 0, 2 * Math.PI); ctx.stroke();
+      px = M + 130;
     }
-    var px = foto ? M + 130 : M;
     ctx.fillStyle = "#fffaf2"; ctx.font = "600 32px " + F.sans; ctx.fillText(f.person.value, px, py - 18);
     ctx.fillStyle = C.leise; ctx.font = "400 26px " + F.sans; ctx.fillText(f.rolle.value, px, py + 22);
     fusszeile(C, f.fuss.value);
