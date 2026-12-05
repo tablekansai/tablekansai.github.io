@@ -495,6 +495,25 @@ em { font-style: italic; }
 .band-dark-inner { max-width: calc(var(--max) - 2 * var(--pad)); margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 7vw, 120px); align-items: start; }
 .band-dark .steps { margin-top: 0; }
 
+/* Hürden (Baustein _build/teile/huerden-*.html) */
+.hurdles {
+  background: var(--brown-deep); color: var(--paper);
+  padding: clamp(90px, 12vw, 160px) max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
+}
+.hurdles-head .display { max-width: 18ch; }
+.hurdle-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 clamp(24px, 3vw, 44px); margin-top: clamp(48px, 6vw, 80px); }
+.hurdle-list li { padding: 28px 0 40px; border-top: 1px solid rgba(244,240,232,.18); display: flex; flex-direction: column; }
+.hurdle-no { font-family: var(--serif); font-size: clamp(3.2rem, 5.5vw, 5.2rem); line-height: .9; color: #e3c993; margin-bottom: 18px; }
+.hurdle-list h3 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.15; margin-bottom: 10px; }
+.hurdle-list p { color: rgba(244,240,232,.75); font-size: 15px; }
+.hurdle-list .hurdle-fix { margin-top: auto; padding-top: 16px; color: var(--paper); font-weight: 500; }
+.hurdle-fix::before { content: "→ "; color: #e3c993; }
+.hurdles-close { margin-top: clamp(40px, 5vw, 64px); display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center; justify-content: space-between; }
+.hurdles-close p { font-family: var(--serif); font-size: clamp(1.8rem, 3.4vw, 3rem); line-height: 1.1; max-width: 24ch; }
+.hurdles-close em { color: #e3c993; }
+@media (max-width: 1080px) { .hurdle-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .hurdle-list { grid-template-columns: 1fr; } .hurdle-list li { padding-bottom: 30px; } }
+
 /* Erklär-Abschnitt mit grossem Schriftzeichen (z. B. Kappo) */
 .feature { background: var(--paper-2); padding: clamp(90px, 12vw, 160px) var(--pad); overflow: hidden; }
 .feature-inner { max-width: calc(var(--max) - 2 * var(--pad)); margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: clamp(40px, 8vw, 140px); align-items: center; }
