@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Empfehlungen · TABLE KANSAI</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<style>
+  :root { --paper: #f4f0e8; --paper-2: #ebe4d8; --ink: #473B33; --brown-deep: #362d27; --gold: #b08a4a; --olive: #4E5545; --rose: #c99599; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; }
+  header { text-align: center; padding: 40px 24px 8px; }
+  header img { width: 52px; height: auto; }
+  .brand { letter-spacing: .3em; font-size: 12px; margin: 12px 0 30px; }
+  h1 { font: 400 30px/1.15 Georgia, "Times New Roman", serif; margin: 0 0 10px; }
+  .intro { max-width: 460px; margin: 0 auto; font-size: 15px; opacity: .8; }
+  main { max-width: 560px; margin: 0 auto; padding: 8px 18px 40px; }
+  h2 { font: 400 13px/1 -apple-system, sans-serif; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin: 38px 4px 14px; display: flex; gap: 10px; align-items: baseline; }
+  h2 span { letter-spacing: .1em; opacity: .8; }
+  .karte { background: #fffdf9; border: 1px solid var(--paper-2); border-radius: 14px; padding: 20px 20px 18px; margin-bottom: 14px; }
+  .karte h3 { font: 400 21px/1.25 Georgia, "Times New Roman", serif; margin: 0 0 8px; }
+  .karte p { margin: 0 0 10px; font-size: 15px; }
+  .meta { font-size: 14px; opacity: .75; margin: 0 0 4px !important; }
+  .btn { display: inline-block; margin-top: 8px; padding: 10px 18px; border-radius: 999px; background: var(--olive); color: var(--paper); text-decoration: none; font-weight: 600; font-size: 14px; }
+  footer { background: var(--brown-deep); color: var(--paper); text-align: center; padding: 44px 24px 52px; }
+  footer .jp { font: 400 30px/1.3 "Hiragino Mincho ProN", "Yu Mincho", serif; margin: 0 0 6px; }
+  footer .jp b { color: var(--rose); font-weight: 400; }
+  footer p { margin: 0 0 8px; font-size: 14px; opacity: .85; }
+  footer a { color: inherit; }
+  .hinweis { text-align: center; padding: 40px 0; opacity: .75; }
+</style>
+</head>
+<body>
+<header>
+  <img src="/assets/img/logo.png" alt="">
+  <p class="brand">TABLE KANSAI</p>
+  <h1 id="titel">Unsere Empfehlungen für dich</h1>
+  <p class="intro" id="intro"></p>
+</header>
+<main id="inhalt"><p class="hinweis">…</p></main>
+<footer>
+  <p class="jp">ごちそうさまでした<b>.</b></p>
+  <p id="danke"></p>
+  <p id="kontakt"></p>
+</footer>
+<script>
+// Empfehlungsseite für Gäste: /e/#CODE
+// CODE enthält nur Kurz-IDs aus der Notion-Datenbank «Kansai Recommendations» und die Sprache, keine Kundendaten.
+// Die Einträge liefert der Table-Kansai-Worker (nur diese Datenbank, nur lesen).
+(function () {
+  var DIENST = "https://tk-dining-pass.tablekansai.workers.dev/e/";
+  var T = {
+    de: { titel: "Unsere Empfehlungen für dich", intro: "Kleine Lieblingsorte in Kansai, persönlich für dich ausgewählt. Speichere dir die Seite, die Maps-Knöpfe führen dich direkt hin.",
+          maps: "In Google Maps öffnen", danke: "Danke für das wunderbare Essen.", kontakt: "Fragen unterwegs? WhatsApp", fehler: "Dieser Link ist unvollständig oder nicht mehr gültig. Schreib uns einfach, wir schicken ihn dir gerne nochmals.",
+          laden: "Einen Moment …", seite: "tablekansai.com" },
+    fr: { titel: "Nos recommandations pour vous", intro: "De petites adresses que nous aimons dans le Kansai, choisies pour vous. Enregistrez cette page, les boutons Maps vous y mènent directement.",
+          maps: "Ouvrir dans Google Maps", danke: "Merci pour ce merveilleux repas.", kontakt: "Une question pendant le voyage ? WhatsApp", fehler: "Ce lien est incomplet ou n’est plus valable. Écrivez-nous, nous vous le renverrons volontiers.",
+          laden: "Un instant …", seite: "tablekansai.com" }
+  };
+  var JP = { Osaka: "大阪", Kyoto: "京都", Kobe: "神戸" };
+  var REIHE = ["Osaka", "Kyoto", "Kobe"];
+  var esc = function (s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var $ = function (id) { return document.getElementById(id); };
+
+  var code = location.hash.slice(1);
+  var lang = "de";
+  try { lang = atob(code.slice(0, 4).replace(/-/g, "+").replace(/_/g, "/")).charCodeAt(1) === 1 ? "fr" : "de"; } catch (e) {}
+  function texte(L) {
+    document.documentElement.lang = L === T.fr ? "fr" : "de";
+    document.title = (L === T.fr ? "Recommandations" : "Empfehlungen") + " · TABLE KANSAI";
+    $("titel").textContent = L.titel; $("intro").textContent = L.intro; $("danke").textContent = L.danke;
+    $("kontakt").innerHTML = esc(L.kontakt) + ' <a href="https://wa.me/41783041116">+41 78 304 11 16</a> · <a href="https://tablekansai.com">' + L.seite + "</a>";
+  }
+  var L = T[lang];
+  texte(L);
+  $("inhalt").innerHTML = '<p class="hinweis">' + L.laden + "</p>";
+  var fehler = function () { $("inhalt").innerHTML = '<p class="hinweis">' + esc(L.fehler) + "</p>"; };
+  if (!/^[A-Za-z0-9_-]{8,}$/.test(code)) return fehler();
+
+  // WhatsApp-Text aus Notion zerlegen: erste Zeile = Titel, 📍/🕒-Zeilen = Angaben, Links weglassen, Rest = Beschreibung
+  function karte(e) {
+    var zeilen = String(e.text || "").split(/\r?\n/).map(function (z) { return z.trim(); });
+    var titel = "", besch = [], meta = [];
+    zeilen.forEach(function (z) {
+      if (!z) return;
+      if (!titel) { titel = z; return; }
+      if (/https?:\/\//.test(z) || /^🗺/.test(z)) return;
+      if (/^(📍|🕒|🕐|⏰|💴|💰|🚃)/.test(z)) meta.push(z); else besch.push(z);
+    });
+    if (!titel) titel = e.name;
+    if (!meta.length && (e.viertel || e.stadt)) meta.push("📍 " + [e.viertel, e.stadt].filter(Boolean).join(", "));
+    if (e.preis) meta.push("💴 " + e.preis);
+    return '<article class="karte"><h3>' + esc(titel) + "</h3>" +
+      besch.map(function (b) { return "<p>" + esc(b) + "</p>"; }).join("") +
+      meta.map(function (m) { return '<p class="meta">' + esc(m) + "</p>"; }).join("") +
+      (/^https:\/\//.test(e.maps || "") ? '<a class="btn" href="' + esc(e.maps) + '" target="_blank" rel="noopener">' + L.maps + "</a>" : "") +
+      "</article>";
+  }
+
+  fetch(DIENST + code).then(function (r) { return r.json(); }).then(function (d) {
+    var liste = (d && d.empfehlungen) || [];
+    if (!liste.length) return fehler();
+    if (d.sprache && T[d.sprache] !== L) { L = T[d.sprache]; texte(L); }
+    var staedte = REIHE.concat(liste.map(function (e) { return e.stadt; }).filter(function (s) { return REIHE.indexOf(s) < 0; }));
+    $("inhalt").innerHTML = staedte.filter(function (s, i) { return staedte.indexOf(s) === i; }).map(function (s) {
+      var l = liste.filter(function (e) { return (e.stadt || "") === s; });
+      if (!l.length) return "";
+      return (s ? "<h2>" + esc(s) + (JP[s] ? " <span>" + JP[s] + "</span>" : "") + "</h2>" : "") + l.map(karte).join("");
+    }).join("");
+  }).catch(fehler);
+})();
+</script>
+</body>
+</html>
