@@ -478,6 +478,12 @@
 
   function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
+  // Für Serien: Foto per Adresse einsetzen (z.B. Bilder der Website)
+  window.tkPost = {
+    foto: function (u) { return new Promise(function (ok, nein) { var img = new Image(); img.onload = function () { foto = img; zeichne(); ok(); }; img.onerror = nein; img.src = u; }); },
+    ohneFoto: function () { foto = null; $("foto").value = ""; zeichne(); },
+    neu: function () { sichtbarkeit(); captionEigen = false; caption(); zeichne(); }
+  };
   sichtbarkeit(); vorlage("empfehlung", "de"); caption();
   Promise.all(["112px \"Instrument Serif\"", "italic 112px \"Instrument Serif\"", "36px \"Hanken Grotesk\"", "600 28px \"Hanken Grotesk\""].map(function (x) { return document.fonts.load(x); }))
     .then(zeichne, zeichne);
