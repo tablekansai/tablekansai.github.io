@@ -110,7 +110,7 @@ module Formular
     c = laden(id)
     {
       id: c["id"], datenbank: c["notion_datenbank"], nummer_spalte: c["nummer_spalte"], nummer_praefix: c["nummer_praefix"],
-      kontakt: c["kontakt"], name_feld: c["name_feld"],
+      kontakt: c["kontakt"], name_feld: c["name_feld"], seiteninhalt: c["seiteninhalt"] == true,
       felder: alle_felder(c).reject { |f| f["typ"] == "info" }.map do |f|
         g = { id: f["id"], typ: f["typ"], frage: tx(f["frage"], "de") }
         %w[pflicht max wenn nach ab_heute notion exklusiv].each { |k| g[k.to_sym] = f[k] unless f[k].nil? }
