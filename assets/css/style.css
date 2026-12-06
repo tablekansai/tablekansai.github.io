@@ -643,3 +643,20 @@ em { font-style: italic; }
   .hero-vertical { display: none; }
   .cities a { padding: 12px 18px; }
 }
+
+/* Hürden als wischbare Karten (2026-12-06, macht die Startseite kürzer) */
+.hurdles-lead { max-width: 46ch; margin-top: 18px; color: rgba(244,240,232,.8); font-size: 17px; }
+.hurdle-nav { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: clamp(32px, 4vw, 48px); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(244,240,232,.6); }
+.hurdle-nav span { margin-right: 6px; }
+.hurdle-nav button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(244,240,232,.35); background: none; color: var(--paper); font-size: 18px; cursor: pointer; }
+.hurdle-nav button:hover { background: rgba(244,240,232,.12); }
+.hurdles .hurdle-list { display: flex; gap: clamp(16px, 2vw, 24px); margin-top: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; }
+.hurdles .hurdle-list::-webkit-scrollbar { display: none; }
+.hurdles .hurdle-list li { flex: 0 0 clamp(260px, 26vw, 330px); scroll-snap-align: start; border: 1px solid rgba(244,240,232,.18); border-radius: 14px; padding: 24px 24px 26px; }
+.hurdles .hurdle-no { font-size: clamp(2.4rem, 3.6vw, 3.4rem); margin-bottom: 12px; }
+.hurdles .hurdle-list h3 { font-size: 1.4rem; }
+@media (max-width: 560px) { .hurdles .hurdle-list li { flex-basis: 80vw; } .hurdle-nav span { display: none; } }
+
+/* Logo B (2026-12-06): inline im Kopf, hell über dem Hero, rot sobald die Kopfzeile hell ist */
+.brand .brand-mark { width: 34px; height: 34px; color: #d9472b; flex: none; transition: color .3s; }
+.top-dark .site-header:not(.is-solid) .brand .brand-mark { color: var(--paper); }
