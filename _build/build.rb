@@ -21,6 +21,7 @@
 # Platzhalter im Inhalt: {{TALLY}} {{HOME}} {{TEAM}} {{PRICE}}
 
 require "cgi"
+require_relative "formular"
 
 ROOT  = File.expand_path("..", __dir__)
 PAGES = File.join(__dir__, "pages")
@@ -163,6 +164,8 @@ def page_html(meta, body)
 
   # Bausteine: {{TEIL:name}} fügt _build/teile/name.html ein (z.B. {{TEIL:huerden-de}})
   body = body.gsub(/\{\{TEIL:([a-z0-9-]+)\}\}/) { File.read(File.join(__dir__, "teile", "#{$1}.html")) }
+  # Formular-Baukasten: {{FORMULAR:id}} setzt das Formular aus _build/formulare/id.yml ein
+  body = body.gsub(/\{\{FORMULAR:([a-z0-9-]+)\}\}/) { Formular.html($1, lang) }
   body = body.gsub("{{TALLY}}", t[:tally]).gsub("{{HOME}}", t[:home]).gsub("{{TEAM}}", t[:team]).gsub("{{PRICE}}", PRICE)
 
   <<~HTML
