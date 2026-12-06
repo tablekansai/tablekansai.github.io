@@ -1,0 +1,269 @@
+# TABLE KANSAI · Anfrageformular (Formular-Baukasten)
+#
+# Aus dieser Datei entstehen:
+#   • das Formular auf der Website (build.rb, Platzhalter {{FORMULAR:anfrage}})
+#   • die Prüfregeln im Worker (ruby _build/formular-worker.rb)
+# Nach jeder Änderung beides laufen lassen, siehe formular/README.md.
+#
+# Feldtypen: text, textarea, email, telefon, datum, einfach (Radio), auswahl (Dropdown),
+#            mehrfach (Checkboxen), zustimmung (alle müssen angekreuzt sein), info (nur Text)
+# Optionen:  wert = was in Notion landet (immer Deutsch, damit die Auswahllisten einheitlich bleiben),
+#            de/fr = was der Gast sieht. versteckt: true = nicht anzeigen, aber gültig.
+# wenn:      {feld: <id>, ist: [werte]} → Feld nur zeigen, wenn dort einer der Werte gewählt ist.
+# notion:    Name der Spalte in «Table Kansai - Bookings». Typ liest der Worker selbst aus Notion.
+
+id: anfrage
+notion_datenbank: 3d1634612d3d80e49b28c297c59b9e1e
+nummer_spalte: ID          # eindeutige Nummer (TK-xx), die der Gast am Schluss sieht
+nummer_praefix: TK-
+kontakt:                   # für die Bestätigung «Wir melden uns per … unter …»
+  kanal: kontakt
+  ziel: { "WhatsApp": telefon, "E-Mail": email }
+name_feld: name
+turnstile_sitekey: ""      # leer = ohne Cloudflare Turnstile (Honigtopf + Zeitprüfung bleiben aktiv)
+
+texte:
+  titel:
+    de: "Deine Reservationsdetails"
+    fr: "Vos informations de réservation"
+  einleitung:
+    de: "Erzähl uns von deiner Reise und deinen kulinarischen Wünschen, das dauert etwa 3 Minuten. Wir wählen passende Restaurants aus, reservieren für dich und übernehmen die Kommunikation auf Japanisch. **Du bezahlst erst, wenn deine Reservation bestätigt ist.**"
+    fr: "Parlez-nous de votre voyage et de vos envies culinaires, cela prend environ 3 minutes. Nous sélectionnons des restaurants adaptés, réservons pour vous et nous chargeons de la communication en japonais. **Vous ne payez qu’une fois votre réservation confirmée.**"
+  kontakt_pruefen:
+    de: "So melden wir uns bei dir"
+    fr: "Voici comment nous vous contacterons"
+  danke_titel:
+    de: "Danke, {vorname}! Wir übernehmen ab hier."
+    fr: "Merci, {vorname} ! Nous prenons le relais."
+  danke_text:
+    de: "Deine Anfrage **{nummer}** ist angekommen. Wir melden uns per **{kanal}** unter **{ziel}**."
+    fr: "Votre demande **{nummer}** nous est bien parvenue. Nous vous contacterons par **{kanal}** au **{ziel}**."
+  danke_falsch:
+    de: "Stimmt die Angabe nicht? Schreib uns kurz an [contact@tablekansai.com](mailto:contact@tablekansai.com) oder auf [WhatsApp](https://wa.me/41783041116)."
+    fr: "Cette coordonnée est erronée ? Écrivez-nous à [contact@tablekansai.com](mailto:contact@tablekansai.com) ou sur [WhatsApp](https://wa.me/41783041116)."
+  danke_schritte:
+    de:
+      - "**Wir prüfen deine Wünsche.** Wir gleichen deine Vorstellungen mit Reiseroute, Budget und Verfügbarkeit ab und wählen passende Erlebnisse aus."
+      - "**Wir reservieren auf Japanisch.** Wir klären Reservation, Menü, Allergien und alle wichtigen Details direkt mit dem Lokal."
+      - "**Du erhältst Bestätigung und Zahlungslink.** Sobald die Reservation steht, melden wir uns mit allen Details und dem Zahlungslink über CHF/EUR 39."
+      - "**Du erhältst deinen Dining Pass.** Mit Adresse, Taxi-Adresse auf Japanisch, Kalendereintrag und Tipps für den Besuch."
+    fr:
+      - "**Nous examinons vos souhaits.** Nous comparons vos préférences avec votre itinéraire, votre budget et les disponibilités afin de sélectionner des expériences adaptées."
+      - "**Nous réservons en japonais.** Nous réglons la réservation, le menu, les allergies et tous les détails importants directement avec le restaurant."
+      - "**Vous recevez la confirmation et le lien de paiement.** Dès que la réservation est confirmée, nous vous envoyons tous les détails et le lien de paiement de 39 CHF/EUR."
+      - "**Vous recevez votre Dining Pass.** Avec l’adresse, l’adresse pour le taxi en japonais, l’entrée de calendrier et des conseils pour votre visite."
+  danke_schluss:
+    de: "Ist ein Wunsch nicht verfügbar, schlagen wir dir Alternativen vor. Kommt keine Reservation zustande, bezahlst du nichts. どうぞお楽しみに！"
+    fr: "Si une demande n’est pas disponible, nous vous proposons des alternatives. Si aucune réservation n’aboutit, vous ne payez rien. どうぞお楽しみに！"
+  fehler_senden:
+    de: "Das Senden hat leider nicht geklappt. Deine Angaben sind gespeichert, versuch es bitte gleich nochmals. Klappt es weiterhin nicht, schreib uns an [contact@tablekansai.com](mailto:contact@tablekansai.com) oder auf [WhatsApp](https://wa.me/41783041116)."
+    fr: "L’envoi n’a malheureusement pas fonctionné. Vos réponses sont enregistrées, veuillez réessayer. Si le problème persiste, écrivez-nous à [contact@tablekansai.com](mailto:contact@tablekansai.com) ou sur [WhatsApp](https://wa.me/41783041116)."
+
+seiten:
+  - titel: { de: "Deine Reise", fr: "Votre voyage" }
+    felder:
+      - id: route
+        typ: mehrfach
+        pflicht: true
+        frage: { de: "Wohin reist du?", fr: "Où voyagez-vous ?" }
+        hilfe: { de: "Mehrfachauswahl möglich.", fr: "Plusieurs choix possibles." }
+        notion: Route
+        optionen:
+          - { wert: Kyoto, de: Kyoto, fr: Kyoto }
+          - { wert: Osaka, de: Osaka, fr: Osaka }
+          - { wert: Kobe, de: Kobe, fr: Kobe }
+          - { wert: Noch unsicher, de: Noch unsicher, fr: Je ne sais pas encore }
+      - id: reisestart
+        typ: datum
+        pflicht: true
+        ab_heute: true
+        halb: true
+        frage: { de: "Ankunft in Kansai", fr: "Arrivée au Kansai" }
+        notion: Reisestart
+      - id: reiseende
+        typ: datum
+        pflicht: true
+        nach: reisestart
+        ab_heute: true
+        halb: true
+        frage: { de: "Abreise", fr: "Départ" }
+        notion: Reiseende
+      - id: stationen
+        typ: textarea
+        frage: { de: "Hast du schon feste Stationen oder Wunschtage für bestimmte Städte?", fr: "Avez-vous déjà prévu certaines étapes ou des dates précises dans certaines villes ?" }
+        platzhalter: { de: "Beispiel: 12.–15. Oktober in Kyoto, danach bis 20. Oktober in Osaka.", fr: "Par exemple : du 12 au 15 octobre à Kyoto, puis à Osaka jusqu’au 20 octobre." }
+        notion: "Feste Stationen & Wunschtage / 滞在地・希望日"
+
+  - titel: { de: "Deine kulinarischen Wünsche", fr: "Vos envies culinaires" }
+    felder:
+      - id: auswahlart
+        typ: einfach
+        pflicht: true
+        frage: { de: "Wie möchtest du deine Erlebnisse auswählen?", fr: "Comment souhaitez-vous choisir vos expériences ?" }
+        optionen:
+          - { wert: "Persönliche Empfehlungen", de: "Ich wünsche persönliche Empfehlungen von Table Kansai", fr: "Je souhaite recevoir des recommandations personnalisées de TABLE KANSAI" }
+          - { wert: "Bestimmter Wunsch", de: "Ich habe bereits ein bestimmtes Restaurant oder Erlebnis im Kopf", fr: "J’ai déjà un restaurant ou une expérience précise en tête" }
+          - { wert: "Mischung", de: "Eine Mischung aus beidem", fr: "Un mélange des deux" }
+      - id: wunschlokal
+        typ: textarea
+        wenn: { feld: auswahlart, ist: ["Bestimmter Wunsch", "Mischung"] }
+        frage: { de: "Bestimmte Restaurants oder Erlebnisse", fr: "Restaurant(s) ou expérience(s) souhaité(s)" }
+        platzhalter: { de: "Nenne uns hier dein Wunschlokal oder Erlebnis. Den Rest wählen wir für dich aus.", fr: "Indiquez ici le restaurant ou l’expérience souhaité(e). Nous sélectionnons le reste pour vous." }
+        notion: "Restaurant-/Erlebniswunsch / 希望店舗・体験"
+      - id: kueche
+        typ: mehrfach
+        pflicht: true
+        frage: { de: "Kulinarische Vorlieben", fr: "Préférences culinaires" }
+        hilfe: { de: "Mehrfachauswahl möglich. Wir berücksichtigen deine Auswahl bei der Zusammenstellung deiner Erlebnisse.", fr: "Plusieurs choix possibles. Nous tiendrons compte de vos préférences lors de la sélection de vos expériences." }
+        notion: Kulinarische Vorlieben
+        optionen:
+          - { wert: "Ich bin offen – überrascht mich", de: "Ich bin offen – überrascht mich", fr: "Je suis ouvert(e) – surprenez-moi" }
+          - { wert: "Omakase Sushi – exklusives Sushi-Menü vom Chef", de: "Omakase Sushi – exklusives Sushi-Menü vom Chef", fr: "Omakase Sushi (menu au choix du maître sushi)" }
+          - { wert: "Wagyu / Kobe Beef", de: "Wagyu / Kobe Beef", fr: "Wagyu / bœuf de Kobe" }
+          - { wert: "Traditionelles Kaiseki (mehrgängiges Menü)", de: "Traditionelles Kaiseki (mehrgängiges Menü)", fr: "Kaiseki traditionnel (menu en plusieurs services)" }
+          - { wert: "Tempura – fein & traditionell", de: "Tempura – fein & traditionell", fr: "Tempura – raffiné & traditionnel" }
+          - { wert: "Traditionelle Teezeremonie (Kyoto / Uji)", de: "Traditionelle Teezeremonie (Kyoto / Uji)", fr: "Cérémonie du thé traditionnelle (Kyoto / Uji)", versteckt: true }
+          - { wert: "Privates Sake-Tasting / Brauereierlebnis", de: "Privates Sake-Tasting / Brauereierlebnis", fr: "Dégustation privée de saké / visite de brasserie", versteckt: true }
+          - { wert: "Izakaya / Yakitori – authentisch & ungezwungen", de: "Izakaya / Yakitori – authentisch & ungezwungen", fr: "Izakaya / Yakitori – authentique & décontracté" }
+          - { wert: Teppanyaki, de: Teppanyaki, fr: Teppanyaki }
+          - { wert: "Fugu (Kugelfisch)", de: "Fugu (Kugelfisch)", fr: "Fugu (poisson-globe)" }
+          - { wert: Kappo, de: Kappo, fr: Kappo }
+          - { wert: Sonstiges, de: Sonstiges, fr: Autre }
+      - id: tageszeit
+        typ: mehrfach
+        frage: { de: "Gibt es Wünsche zur Tageszeit deiner Erlebnisse?", fr: "Avez-vous des préférences concernant l’horaire de vos expériences ?" }
+        hilfe: { de: "Mehrfachauswahl möglich.", fr: "Plusieurs choix possibles." }
+        notion: "Tageszeit-Wünsche / 希望時間帯"
+        optionen:
+          - { wert: Mittag, de: Mittag, fr: Midi }
+          - { wert: Abend, de: Abend, fr: Soir }
+          - { wert: Egal, de: Egal, fr: Peu importe }
+      - id: atmosphaere
+        typ: mehrfach
+        pflicht: true
+        max: 3
+        frage: { de: "Welche Atmosphäre wünschst du dir?", fr: "Quelle atmosphère recherchez-vous ?" }
+        hilfe: { de: "Bis zu drei Antworten.", fr: "Jusqu’à trois réponses." }
+        notion: "Atmosphäre / 雰囲気"
+        optionen:
+          - { wert: "Klein & intim", de: "Klein & intim", fr: "Intime & convivial" }
+          - { wert: "Elegant & besonders", de: "Elegant & besonders", fr: "Élégant & exceptionnel" }
+          - { wert: "Lebendig & authentisch", de: "Lebendig & authentisch", fr: "Animé & authentique" }
+          - { wert: "Modern & kreativ", de: "Modern & kreativ", fr: "Moderne & créatif" }
+          - { wert: "Traditionell japanisch", de: "Traditionell japanisch", fr: "Traditionnel japonais" }
+          - { wert: "Keine Präferenz", de: "Keine Präferenz", fr: "Aucune préférence" }
+      - id: budget
+        typ: mehrfach
+        pflicht: true
+        frage: { de: "Budget pro Person & Erlebnis", fr: "Budget par personne & par expérience" }
+        hilfe: { de: "Dein Budget dient uns als Orientierung für die Auswahl von Restaurant und Menü. Bei Abweichungen fragen wir vorher nach. Speisen, Getränke und Erlebnisse bezahlst du direkt vor Ort.", fr: "Votre budget nous guide dans le choix du restaurant et du menu. En cas de dépassement, nous vous consultons au préalable. Les repas, boissons et expériences sont à régler directement sur place." }
+        notion: "Budget / 予算"
+        optionen:
+          - { wert: "Moderat (¥5'000–10'000, ca. CHF/EUR 30–60)", de: "Moderat (¥5'000–10'000, ca. CHF/EUR 30–60)", fr: "Modéré (5'000–10'000 ¥, env. 30–60 CHF/EUR)" }
+          - { wert: "Gehoben (¥10'000–20'000, ca. CHF/EUR 60–120)", de: "Gehoben (¥10'000–20'000, ca. CHF/EUR 60–120)", fr: "Haut de gamme (10'000–20'000 ¥, env. 60–120 CHF/EUR)" }
+          - { wert: "Spitzenklasse / Michelin-Niveau (ab ¥20'000, ab ca. CHF/EUR 120)", de: "Spitzenklasse / Michelin-Niveau (ab ¥20'000, ab ca. CHF/EUR 120)", fr: "Exceptionnel / niveau Michelin (dès 20'000 ¥, dès env. 120 CHF/EUR)" }
+      - id: allergien
+        typ: einfach
+        pflicht: true
+        frage: { de: "Gibt es Allergien, Unverträglichkeiten oder besondere Ernährungsanforderungen?", fr: "Y a-t-il des allergies, intolérances ou exigences alimentaires particulières ?" }
+        optionen:
+          - { wert: Nein, de: Nein, fr: Non }
+          - { wert: Ja, de: Ja, fr: Oui }
+      - id: allergie_details
+        typ: textarea
+        pflicht: true
+        wenn: { feld: allergien, ist: [Ja] }
+        frage: { de: "Welche Person hat welche Allergie, Unverträglichkeit oder Anforderung?", fr: "Quelle personne présente quelle allergie, intolérance ou exigence alimentaire ?" }
+        hilfe: { de: "Bitte gib nur Angaben an, die für deine Reservation relevant sind. Erforderliche Angaben können zur Abklärung an unseren lokalen Partner sowie an das jeweilige Restaurant oder den Anbieter in Japan weitergegeben werden.", fr: "Merci d’indiquer uniquement les informations pertinentes pour la réservation. Les informations nécessaires pourront être transmises à notre partenaire local ainsi qu’au restaurant ou prestataire concerné au Japon." }
+        platzhalter: { de: "Beispiel: Person 2 hat eine schwere Erdnussallergie. Person 1 isst keine Schalentiere.", fr: "Exemple : la personne 2 souffre d’une allergie sévère aux arachides. La personne 1 ne mange pas de fruits de mer." }
+        notion: "Allergie-Details / アレルギー詳細"
+      - id: wyta
+        typ: mehrfach
+        pflicht: true
+        frage: { de: "Welche zusätzlichen Empfehlungen würdest du während deiner Reise besonders schätzen?", fr: "Quelles recommandations supplémentaires vous intéresseraient particulièrement pendant votre voyage ?" }
+        hilfe: { de: "Zu deiner Reservation erhältst du kurz vor der Reise persönliche Tipps für spontane kulinarische Momente entlang deiner Route («While you’re there»).", fr: "En plus de votre réservation, vous recevez peu avant votre voyage des conseils personnalisés pour des moments culinaires spontanés le long de votre itinéraire (« While you’re there »)." }
+        notion: WYTA Wünsche
+        exklusiv: "Keine zusätzlichen Empfehlungen gewünscht"
+        optionen:
+          - { wert: "Izakaya & ungezwungene lokale Küche", de: "Izakaya & ungezwungene lokale Küche", fr: "Izakaya & cuisine locale décontractée" }
+          - { wert: "Sake-Bars & besondere Drinks", de: "Sake-Bars & besondere Drinks", fr: "Bars à saké & cocktails originaux" }
+          - { wert: "Matcha, Tee & Wagashi", de: "Matcha, Tee & Wagashi", fr: "Matcha, thé & wagashi" }
+          - { wert: "Cafés & besondere Kaffee-Spots", de: "Cafés & besondere Kaffee-Spots", fr: "Cafés & adresses originales autour du café" }
+          - { wert: "Märkte & kulinarische Viertel", de: "Märkte & kulinarische Viertel", fr: "Marchés & quartiers gourmands" }
+          - { wert: "Kleine lokale Spezialitäten & Snacks", de: "Kleine lokale Spezialitäten & Snacks", fr: "Spécialités locales & snacks" }
+          - { wert: "Souvenirs & Kunsthandwerk", de: "Souvenirs & Kunsthandwerk", fr: "Souvenirs & artisanat" }
+          - { wert: "Ich lasse mich gerne überraschen", de: "Ich lasse mich gerne überraschen", fr: "J’aime me laisser surprendre" }
+          - { wert: "Keine zusätzlichen Empfehlungen gewünscht", de: "Keine zusätzlichen Empfehlungen gewünscht", fr: "Je ne souhaite pas recevoir de recommandations supplémentaires" }
+
+  - titel: { de: "Deine Kontaktdaten", fr: "Vos coordonnées" }
+    felder:
+      - id: name
+        typ: text
+        pflicht: true
+        autocomplete: name
+        frage: { de: "Vor- und Nachname", fr: "Prénom et nom" }
+        notion: Name
+      - id: telefon
+        typ: telefon
+        pflicht: true
+        halb: true
+        frage: { de: "Telefonnummer (WhatsApp)", fr: "Numéro de téléphone (WhatsApp)" }
+        platzhalter: { de: "+41 79 123 45 67", fr: "+41 79 123 45 67" }
+        notion: WhatsApp
+      - id: email
+        typ: email
+        pflicht: true
+        halb: true
+        frage: { de: "E-Mail-Adresse", fr: "Adresse e-mail" }
+        platzhalter: { de: "name@email.com", fr: "nom@email.com" }
+        notion: E-Mail
+      - id: kontakt
+        typ: einfach
+        pflicht: true
+        frage: { de: "Wie sollen wir dich kontaktieren?", fr: "Comment souhaitez-vous être contacté(e) ?" }
+        hilfe: { de: "Über diesen Weg erhältst du Rückfragen, die Bestätigung, den Zahlungslink, deinen Dining Pass mit Kalendereintrag und deine «While you’re there»-Tipps.", fr: "Par ce canal, vous recevrez nos éventuelles questions, la confirmation, le lien de paiement, votre Dining Pass avec l’entrée de calendrier et vos conseils « While you’re there »." }
+        notion: "Kontaktpräferenz / 連絡方法"
+        reihe: true
+        optionen:
+          - { wert: WhatsApp, de: WhatsApp, fr: WhatsApp }
+          - { wert: E-Mail, de: E-Mail, fr: E-mail }
+      - id: waehrung
+        typ: einfach
+        pflicht: true
+        frage: { de: "In welcher Währung möchtest du bezahlen?", fr: "Dans quelle devise souhaitez-vous payer ?" }
+        hilfe: { de: "Unsere Servicegebühr von CHF/EUR 39 bezahlst du erst, wenn deine Reservation bestätigt ist.", fr: "Nos frais de service de CHF/EUR 39 ne sont à régler qu’une fois votre réservation confirmée." }
+        notion: "Währung / 通貨"
+        reihe: true
+        optionen:
+          - { wert: CHF, de: CHF, fr: CHF }
+          - { wert: EUR, de: EUR, fr: EUR }
+      - id: personen
+        typ: einfach
+        pflicht: true
+        frage: { de: "Für wie viele Personen sollen wir reservieren?", fr: "Pour combien de personnes devons-nous réserver ?" }
+        hilfe: { de: "Für Gruppen ab fünf Personen schreib uns bitte vorab per E-Mail oder WhatsApp.", fr: "Pour les groupes de cinq personnes ou plus, merci de nous contacter au préalable par e-mail ou WhatsApp." }
+        notion: "Personen / 人数"
+        reihe: true
+        optionen:
+          - { wert: "1 Person", de: "1", fr: "1" }
+          - { wert: "2 Personen", de: "2", fr: "2" }
+          - { wert: "3 Personen", de: "3", fr: "3" }
+          - { wert: "4 Personen", de: "4", fr: "4" }
+      - id: kinder
+        typ: text
+        frage: { de: "Reisen Kinder oder Jugendliche unter 18 mit?", fr: "Des enfants ou des jeunes de moins de 18 ans vous accompagnent-ils ?" }
+        hilfe: { de: "Je nach Restaurant gelten unterschiedliche Altersvorgaben. Wir berücksichtigen das bei der Auswahl.", fr: "Selon le restaurant, différentes conditions d’âge peuvent s’appliquer. Nous en tenons compte lors de la sélection." }
+        platzhalter: { de: "z. B. 2 Kinder, 8 und 12 Jahre", fr: "p. ex. 2 enfants, 8 et 12 ans" }
+        notion: "Kinder / 子ども"
+      - id: vereinbarungen
+        typ: zustimmung
+        pflicht: true
+        frage: { de: "Wichtige Vereinbarungen für deinen Besuch", fr: "Accords importants pour votre visite" }
+        optionen:
+          - { wert: Pünktlichkeit, de: "**Pünktlichkeit:** Ich bestätige, mindestens 5 bis 10 Minuten vor der reservierten Zeit beim Lokal zu sein.", fr: "**Ponctualité :** Je confirme que nous arriverons au restaurant au moins 5 à 10 minutes avant l’heure réservée." }
+          - { wert: Stornierung, de: "**Stornierung & No-Show:** Mir ist bewusst, dass Restaurants bei kurzfristiger Stornierung oder Nichterscheinen eigene Gebühren bis zur Höhe des Menü- oder Leistungspreises verlangen können.", fr: "**Annulation & absence :** Je comprends qu’en cas d’annulation tardive ou de non-présentation, le restaurant peut facturer ses propres frais pouvant aller jusqu’au prix total du menu ou de la prestation." }
+          - { wert: Buchungsbedingungen, de: "Ich habe die [Buchungsbedingungen](/buchungsbedingungen) gelesen und akzeptiere sie.", fr: "J’ai lu et j’accepte les [conditions de réservation](/fr-conditions-de-reservation)." }
+      - id: bezahlung
+        typ: info
+        frage: { de: "Bezahlung", fr: "Paiement" }
+        hilfe: { de: "Du bezahlst jetzt noch nichts. Sobald deine Reservation bestätigt ist, senden wir dir einen sicheren Zahlungslink (Stripe) über CHF 39 bzw. EUR 39 für deine ganze Gruppe. Die Zahlung ist innert 48 Stunden fällig, danach erhältst du deinen Dining Pass.", fr: "Vous ne payez rien pour l’instant. Dès que votre réservation est confirmée, nous vous envoyons un lien de paiement sécurisé (Stripe) de 39 CHF ou 39 EUR pour l’ensemble de votre groupe. Le paiement est dû dans les 48 heures ; vous recevez ensuite votre Dining Pass." }
