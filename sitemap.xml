@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://tablekansai.com/anfrage</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/anfrage"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-demande"/>
+  </url>
+  <url>
     <loc>https://tablekansai.com/buchungsbedingungen</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/buchungsbedingungen"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-conditions-de-reservation"/>
@@ -14,6 +19,11 @@
     <loc>https://tablekansai.com/fr-conditions-de-reservation</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-conditions-de-reservation"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/buchungsbedingungen"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/fr-demande</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-demande"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/anfrage"/>
   </url>
   <url>
     <loc>https://tablekansai.com/fr-mentions-legales</loc>
