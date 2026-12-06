@@ -21,6 +21,8 @@ kontakt:                   # für die Bestätigung «Wir melden uns per … unte
   ziel: { "WhatsApp": telefon, "E-Mail": email }
 name_feld: name
 turnstile_sitekey: ""      # leer = ohne Cloudflare Turnstile (Honigtopf + Zeitprüfung bleiben aktiv)
+# Antworten zusätzlich als Text in die Notion-Seite schreiben? Kostet ~30 Blöcke pro Anfrage (Notion-Gratisplan!).
+seiteninhalt: false
 
 texte:
   titel:
