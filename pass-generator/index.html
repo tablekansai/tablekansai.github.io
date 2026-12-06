@@ -809,7 +809,7 @@ const QR = (() => {
     return link;
   }
   // Klar zeigen, was der Gast an Tipps wünscht («WYTA Wünsche» aus Tally/Notion)
-  const KEINE = /^\s*(keine|keine,? danke|nein|aucune?|non(,? merci)?|pas besoin)\b/i;
+  const KEINE = /(^\s*(keine|nein|aucune?|non|pas besoin)\b|keine zusätzlichen empfehlungen|ne souhaite pas recevoir)/i;
   function wunschHinweis() {
     if (!empfKontext.geladen) { em.wunsch.hidden = true; return; }
     const w = (empfKontext.wuensche || "").trim();
