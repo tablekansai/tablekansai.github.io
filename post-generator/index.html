@@ -173,6 +173,8 @@
 
   var daten = [], aktuell = null, rohText = "", foto = null, captionEigen = false, letzteVorlage = "";
   var logo = new Image(); logo.src = "/assets/img/logo-360.png"; logo.onload = function () { zeichne(); };
+  var logoHell = new Image(); logoHell.src = "/assets/img/logo-creme-360.png"; logoHell.onload = function () { zeichne(); };
+  var istDunkel = function (farbe) { var m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(farbe || ""); if (!m) return false; return (0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16)) < 128; };
   var art = function () { return form.querySelector("input[name=art]:checked").value; };
   var sprache = function () { return f.sprache.value; };
 
@@ -360,7 +362,8 @@
   }
   function fusszeile(C, rechts) {
     ctx.strokeStyle = C.linie; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(M, 1200); ctx.lineTo(W - M, 1200); ctx.stroke();
-    if (logo.complete && logo.naturalWidth) ctx.drawImage(logo, M, 1228, 54, 54 * logo.naturalHeight / logo.naturalWidth);
+    var lg = istDunkel(C.bg) || C.foto ? logoHell : logo; // Logo B: creme auf dunkel, rot auf hell
+    if (lg.complete && lg.naturalWidth) ctx.drawImage(lg, M, 1228, 54, 54 * lg.naturalHeight / lg.naturalWidth);
     ctx.fillStyle = C.text; ctx.font = "500 24px " + F.sans; sperr("TABLE KANSAI", M + 74, 1264, 6);
     ctx.fillStyle = C.leise; ctx.font = "500 26px " + F.sans; ctx.textAlign = "right"; ctx.fillText(rechts || "", W - M, 1264); ctx.textAlign = "left";
   }
