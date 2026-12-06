@@ -35,7 +35,7 @@ PREVIEW = false
 
 T = {
   "de" => {
-    locale: "de_CH", home: "/", team: "/team", tally: "https://tally.so/r/Qo5QN8",
+    locale: "de_CH", home: "/", team: "/team", tally: "/anfrage",
     nav: [["Ablauf", "/#ablauf"], ["Dining Pass", "/#pass"], ["Über uns", "/team"], ["FAQ", "/#faq"]],
     cta: "Anfragen", contact: "Kontakt", menu: "Menü", skip: "Zum Inhalt springen", lang_label: "Sprache",
     mobile_lang: ["Deutsch", "Français"], nav_label: "Hauptnavigation", legal_label: "Rechtliches",
@@ -44,7 +44,7 @@ T = {
     legal: [["Impressum", "/impressum"], ["Datenschutz", "/datenschutzbestimmungen"], ["Buchungsbedingungen", "/buchungsbedingungen"]],
   },
   "fr" => {
-    locale: "fr_CH", home: "/fr", team: "/fr-team", tally: "https://tally.so/r/gbMo8l",
+    locale: "fr_CH", home: "/fr", team: "/fr-team", tally: "/fr-demande",
     nav: [["Déroulement", "/fr#ablauf"], ["Dining Pass", "/fr#pass"], ["À propos", "/fr-team"], ["FAQ", "/fr#faq"]],
     cta: "Réserver", contact: "Contact", menu: "Menu", skip: "Aller au contenu", lang_label: "Langue",
     mobile_lang: ["Deutsch", "Français"], nav_label: "Navigation principale", legal_label: "Informations légales",
@@ -87,7 +87,7 @@ def header_html(t, lang, alt_url, cur_url)
         <div class="lang" aria-label="#{t[:lang_label]}">
           <a href="#{de_url}" hreflang="de" lang="de"#{lang == "de" ? ' aria-current="page"' : ""}>DE</a><span>/</span><a href="#{fr_url}" hreflang="fr" lang="fr"#{lang == "fr" ? ' aria-current="page"' : ""}>FR</a>
         </div>
-        <a class="btn btn-small" href="#{t[:tally]}" target="_blank" rel="noopener">#{t[:cta]}</a>
+        <a class="btn btn-small" href="#{t[:tally]}">#{t[:cta]}</a>
         <button class="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">
           <span class="sr">#{t[:menu]}</span><i></i><i></i>
         </button>
@@ -116,7 +116,7 @@ def footer_html(t)
           <div>
             <p class="footer-label">#{t[:contact]}</p>
             <a href="mailto:contact@tablekansai.com">contact@tablekansai.com</a>
-            <a href="#{t[:tally]}" target="_blank" rel="noopener">#{t[:request]}</a>
+            <a href="#{t[:tally]}">#{t[:request]}</a>
             <a href="https://www.instagram.com/tablekansai/" target="_blank" rel="noopener">Instagram @tablekansai</a>
           </div>
           <div>
