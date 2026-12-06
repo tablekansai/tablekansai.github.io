@@ -3,8 +3,10 @@
   <div class="hurdles-head">
     <p class="eyebrow eyebrow-light">Difficile sans aide</p>
     <h2 class="display display-light reveal">Huit obstacles entre vous et <em>la bonne table.</em></h2>
+    <p class="hurdles-lead reveal">Une réception réserve la table que vous lui indiquez. Nous choisissons celle qui vous correspond et levons ce qui se trouve entre les deux.</p>
   </div>
 
+  <div class="hurdle-nav" aria-hidden="true"><span>Faites défiler</span><button type="button" data-dir="-1">←</button><button type="button" data-dir="1">→</button></div>
   <ol class="hurdle-list">
     <li class="reveal">
       <span class="hurdle-no">01</span>
@@ -38,7 +40,7 @@
     </li>
     <li class="reveal">
       <span class="hurdle-no">06</span>
-      <h3>Les allergies se perdent.</h3>
+      <h3>Des ingrédients cachés.</h3>
       <p>La sauce soja contient du blé, et le dashi (bouillon de poisson) se cache presque partout, même dans des plats qui semblent végétariens.</p>
       <p class="hurdle-fix">Nous transmettons vos besoins avec précision, en japonais.</p>
     </li>
@@ -61,3 +63,9 @@
     <a class="btn btn-light" href="{{TALLY}}" target="_blank" rel="noopener">Demander sans engagement</a>
   </div>
 </section>
+<script>
+  document.querySelectorAll(".hurdle-nav button").forEach((b) => b.addEventListener("click", () => {
+    const l = b.closest(".hurdles").querySelector(".hurdle-list");
+    l.scrollBy({ left: Number(b.dataset.dir) * l.querySelector("li").offsetWidth * 1.05, behavior: "smooth" });
+  }));
+</script>
