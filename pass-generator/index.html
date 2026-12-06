@@ -262,7 +262,7 @@ a.btn { text-decoration: none; text-align: center; }
         <label class="f"><span>&nbsp;</span><select name="einheit"><option value="person">pro Person</option><option value="total">gesamt</option><option value="">(ohne Zusatz)</option></select></label>
       </div>
       <label class="f"><span>Allergien & Wünsche <small>(leer lassen, wenn keine)</small></span><textarea name="hinweise" rows="2"></textarea></label>
-      <label class="f"><span>Stornoregeln des Restaurants <small>(aus Notion «Storno / 取消»; leer = allgemeiner Satz)</small></span><textarea name="storno" rows="2" placeholder="z.B. Storno bis 3 Tage vorher kostenlos, danach 100 % des Menüpreises."></textarea></label>
+      <label class="f"><span>Stornoregeln des Restaurants <small>(aus Notion «Storno / 取消»; japanische Zeilen kommen nicht in den Pass; leer = allgemeiner Satz)</small></span><textarea name="storno" rows="3" placeholder="z.B. Storno bis 3 Tage vorher kostenlos, danach 100 % des Menüpreises."></textarea></label>
       <p class="warn" id="warn-storno"></p>
     </fieldset>
 
@@ -546,10 +546,15 @@ const QR = (() => {
 
     const rest = esc(b.restaurant || "Restaurant");
     const jp = b.restaurant_jp ? ` <span class="jp" lang="ja">${esc(b.restaurant_jp)}</span>` : "";
-    const storno = (b.storno || "").trim();
-    document.getElementById("warn-storno").textContent = !storno
+    // Yumi trägt die Regeln japanisch ein und darunter die KI-Übersetzung: Zeilen mit japanischen Zeichen kommen nicht in den Pass.
+    const JP = /[぀-ヿ㐀-鿿]/;
+    const stornoRoh = (b.storno || "").trim();
+    const storno = stornoRoh.split(/\n+/).filter((z) => z.trim() && !JP.test(z)).join("\n").trim();
+    document.getElementById("warn-storno").textContent = !stornoRoh
       ? "Keine Stornoregeln dieses Restaurants: Im Pass steht der allgemeine Satz. Am besten in Notion (Kansai Experiences → «Storno / 取消») ergänzen."
-      : lang === "fr" && /\b(und|bis|vorher|Tage|kostenlos|ab)\b/.test(storno) ? "Der Stornotext ist auf Deutsch. Für den französischen Pass bitte übersetzen." : "";
+      : !storno ? "Stornoregeln nur auf Japanisch: Im Pass steht der allgemeine Satz. Bitte die deutsche Übersetzung darunter ergänzen."
+      : lang === "fr" && /\b(und|bis|vorher|Tage|kostenlos|ab)\b/.test(storno) ? "Der Stornotext ist auf Deutsch. Für den französischen Pass bitte übersetzen."
+      : storno !== stornoRoh ? "Japanische Zeilen werden im Pass weggelassen, es erscheint nur die Übersetzung. Bitte kurz gegenlesen." : "";
     const hinweise = (b.hinweise || "").trim()
       ? `<div class="wide"><p class="label">${t.hinweise}</p><p class="value small">${esc(b.hinweise).replace(/\n/g, "<br>")}</p></div>` : "";
     const head = (right) => `
