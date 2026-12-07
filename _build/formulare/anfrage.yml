@@ -167,7 +167,7 @@ seiten:
       - id: allergien
         typ: einfach
         pflicht: true
-        frage: { de: "Gibt es Allergien, Unverträglichkeiten oder besondere Ernährungsanforderungen?", fr: "Y a-t-il des allergies, intolérances ou exigences alimentaires particulières ?" }
+        frage: { de: "Gibt es Allergien oder Unverträglichkeiten?", fr: "Y a-t-il des allergies ou des intolérances ?" }
         optionen:
           - { wert: Nein, de: Nein, fr: Non }
           - { wert: Ja, de: Ja, fr: Oui }
@@ -175,10 +175,31 @@ seiten:
         typ: textarea
         pflicht: true
         wenn: { feld: allergien, ist: [Ja] }
-        frage: { de: "Welche Person hat welche Allergie, Unverträglichkeit oder Anforderung?", fr: "Quelle personne présente quelle allergie, intolérance ou exigence alimentaire ?" }
+        frage: { de: "Welche Person hat welche Allergie oder Unverträglichkeit?", fr: "Quelle personne présente quelle allergie ou intolérance ?" }
         hilfe: { de: "Bitte gib nur Angaben an, die für deine Reservation relevant sind. Erforderliche Angaben können zur Abklärung an unseren lokalen Partner sowie an das jeweilige Restaurant oder den Anbieter in Japan weitergegeben werden.", fr: "Merci d’indiquer uniquement les informations pertinentes pour la réservation. Les informations nécessaires pourront être transmises à notre partenaire local ainsi qu’au restaurant ou prestataire concerné au Japon." }
         platzhalter: { de: "Beispiel: Person 2 hat eine schwere Erdnussallergie. Person 1 isst keine Schalentiere.", fr: "Exemple : la personne 2 souffre d’une allergie sévère aux arachides. La personne 1 ne mange pas de fruits de mer." }
         notion: "Allergie-Details / アレルギー詳細"
+      - id: ernaehrung
+        typ: mehrfach
+        pflicht: true
+        frage: { de: "Isst jemand in eurer Gruppe vegetarisch, vegan oder nach einer anderen Ernährungsweise?", fr: "Une personne de votre groupe est-elle végétarienne, végane ou suit-elle un autre régime alimentaire ?" }
+        hilfe: { de: "Wähle alles, was in eurer Gruppe vorkommt, auch wenn es nur eine Person betrifft. In Japan steckt Dashi (Fischsud) in sehr vielen Gerichten, auch in solchen, die vegetarisch wirken. Darum fragen wir unten genauer nach.", fr: "Sélectionnez tout ce qui concerne votre groupe, même s’il ne s’agit que d’une personne. Au Japon, le dashi (bouillon de poisson) se trouve dans de très nombreux plats, même dans ceux qui semblent végétariens. C’est pourquoi nous vous demandons quelques précisions ci-dessous." }
+        notion: "Ernährung / 食事"
+        exklusiv: "Keine besondere Ernährung"
+        optionen:
+          - { wert: "Keine besondere Ernährung", de: "Nein, alle essen alles", fr: "Non, tout le monde mange de tout" }
+          - { wert: Pescetarisch, de: "Pescetarisch (kein Fleisch, Fisch ist ok)", fr: "Pescétarien (pas de viande, poisson ok)" }
+          - { wert: Vegetarisch, de: Vegetarisch, fr: Végétarien }
+          - { wert: Vegan, de: Vegan, fr: Végan }
+          - { wert: Anderes, de: "Anderes (z. B. halal, kein Schweinefleisch)", fr: "Autre (p. ex. halal, sans porc)" }
+      - id: ernaehrung_details
+        typ: textarea
+        pflicht: true
+        wenn: { feld: ernaehrung, ist: [Pescetarisch, Vegetarisch, Vegan, Anderes] }
+        frage: { de: "Wer isst so, und ist Dashi (Fischsud) für diese Person in Ordnung?", fr: "Qui est concerné, et le dashi (bouillon de poisson) est-il acceptable pour cette personne ?" }
+        hilfe: { de: "Wenn nur ein Teil der Gruppe so isst, suchen wir ein Lokal, das für diese Personen ein eigenes Menü zubereitet. Nicht jedes Restaurant kann das, besonders bei streng vegan ohne Dashi. Wir klären es vorab mit dem Restaurant.", fr: "Si seule une partie du groupe est concernée, nous cherchons un établissement qui prépare un menu adapté pour ces personnes. Tous les restaurants ne peuvent pas le faire, surtout pour un régime strictement végan sans dashi. Nous le vérifions à l’avance avec le restaurant." }
+        platzhalter: { de: "Beispiel: Person 2 isst vegetarisch, Dashi ist ok. Wir anderen essen alles.", fr: "Exemple : la personne 2 est végétarienne, le dashi est acceptable. Les autres mangent de tout." }
+        notion: "Ernährung Details / 食事の詳細"
       - id: wyta
         typ: mehrfach
         pflicht: true
