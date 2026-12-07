@@ -887,6 +887,21 @@ const QR = (() => {
     msg.vorlage.appendChild(o);
   });
   // Währung aus der Vorwahl raten, falls nichts gewählt: +41/+423 → CHF, sonst EUR
+  // Ernährung aus Notion (Werte auf Deutsch) → Zeile für «Allergien & Wünsche», mit Japanisch fürs Personal
+  const ERNAEHRUNG = {
+    Pescetarisch: { de: "pescetarisch", fr: "pescétarien", jp: "ペスカタリアン（魚OK）" },
+    Vegetarisch: { de: "vegetarisch", fr: "végétarien", jp: "ベジタリアン" },
+    Vegan: { de: "vegan", fr: "végan", jp: "ヴィーガン" },
+    Anderes: { de: "besondere Ernährung", fr: "régime particulier", jp: "食事制限あり" }
+  };
+  const ernaehrungZeile = (r, lang) => {
+    const arten = (r.ernaehrung || "").split(", ").map((x) => ERNAEHRUNG[x]).filter(Boolean);
+    if (!arten.length) return "";
+    const wort = arten.map((a) => a[lang]).join(", ");
+    const jp = arten.map((a) => a.jp).join("・");
+    const det = (r.ernaehrung_details || "").trim();
+    return `${lang === "fr" ? "Régime" : "Ernährung"}: ${wort} (${jp})${det ? ` – ${det}` : ""}`;
+  };
   const waehrungRaten = (nr) => (/^\s*(\+|00)\s*(41|423)/.test(nr || "") ? "CHF" : /^\s*(\+|00)/.test(nr || "") ? "EUR" : "");
   function nachricht() {
     const b = data();
@@ -992,6 +1007,8 @@ const QR = (() => {
     if (!r) return;
     const felder = ["buchung", "gast", "datum", "zeit", "personen", "kategorie", "restaurant", "restaurant_jp", "ort", "erlebnis", "preis", "einheit", "hinweise", "storno", "taxi", "maps", "restaurant_nr", "whatsapp"];
     felder.forEach((k) => { if (form.elements[k] && r[k] != null) form.elements[k].value = r[k]; });
+    const ern = ernaehrungZeile(r, form.elements.sprache?.value === "fr" ? "fr" : "de");
+    if (ern) form.elements.hinweise.value = [ern, (r.hinweise || "").trim()].filter(Boolean).join("\n");
     const w = /^(CHF|EUR)$/.test(r.waehrung || "") ? r.waehrung : waehrungRaten(r.whatsapp);
     if (w) form.elements.waehrung.value = w;
     delete form.elements.waehrung.dataset.manuell;
