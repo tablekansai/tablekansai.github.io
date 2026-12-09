@@ -83,8 +83,8 @@ module Formular
       seiten: c["seiten"].map do |s|
         { titel: tx(s["titel"], lang), felder: s["felder"].map do |f|
           g = { id: f["id"], typ: f["typ"], frage: tx(f["frage"], lang) }
-          %w[hilfe platzhalter].each { |k| g[k.to_sym] = tx(f[k], lang) if f[k] }
-          %w[pflicht max wenn nach ab_heute halb reihe exklusiv autocomplete].each { |k| g[k.to_sym] = f[k] unless f[k].nil? }
+          %w[hilfe platzhalter kompakt wechseln].each { |k| g[k.to_sym] = tx(f[k], lang) if f[k] }
+          %w[pflicht max wenn nach ab_heute halb reihe exklusiv autocomplete auto].each { |k| g[k.to_sym] = f[k] unless f[k].nil? }
           g[:optionen] = f["optionen"].reject { |o| o["versteckt"] }.map { |o| { wert: o["wert"], text: o[lang] } } if f["optionen"]
           g
         end }
