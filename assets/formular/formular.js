@@ -87,8 +87,36 @@
   }
 
   // ---------- Darstellen ----------
+  // Automatische Vorauswahl (z. B. Währung nach Telefonvorwahl oder Zeitzone), solange nicht von Hand gewechselt
+  function autoWert(f) {
+    var a = f.auto, nr = String(A[a.feld] || "").replace(/[\s().\/-]/g, "");
+    if (nr.length > 3) {
+      var r = (a.regeln || []).find(function (x) { return new RegExp(x.muster).test(nr); });
+      return r ? r.wert : a.sonst;
+    }
+    var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    return (a.zeitzonen || {})[tz] || a.sonst;
+  }
+  function autoSetzen() {
+    var manuell = A._manuell || {};
+    felder.forEach(function (f) {
+      if (!f.auto || manuell[f.id]) return;
+      var w = autoWert(f);
+      if (A[f.id] === w) return;
+      A[f.id] = w;
+      var el = root.querySelector('[data-feld="' + f.id + '"]'); if (el) el.outerHTML = feldHtml(f);
+    });
+  }
+
   function feldHtml(f) {
     var id = "fm-" + f.id;
+    if (f.kompakt) { // nur eine Zeile mit kleinem Wechsel-Link statt einer Frage
+      var andere = f.optionen.filter(function (o) { return o.wert !== A[f.id]; });
+      return '<div class="fm-feld fm-kompakt" data-feld="' + f.id + '"' + (sichtbar(f) ? "" : " hidden") + '><p class="fm-hilfe">' +
+        md(fill(f.kompakt, { wert: A[f.id] || "" })) + " " +
+        andere.map(function (o) { return '<button type="button" class="fm-wechsel" data-feld="' + f.id + '" data-wert="' + esc(o.wert) + '">' + esc(fill(f.wechseln || "{anders}", { anders: o.text })) + "</button>"; }).join(" ") +
+        '</p><p class="fm-fehler" id="' + id + '-f" role="alert"></p></div>';
+    }
     var req = f.pflicht || f.typ === "zustimmung";
     var kopf = f.typ === "info"
       ? '<h3 class="fm-info-titel">' + esc(f.frage) + "</h3>"
@@ -199,6 +227,7 @@
       if (g.nach === f.id) { var i = root.querySelector("#fm-" + g.id); if (i && t.value) i.min = t.value; }
     });
     var box = root.querySelector(".fm-kontakt-ort"); if (box) box.innerHTML = kontaktBox();
+    autoSetzen();
     if (root.querySelector('[data-feld="' + id + '"].fm-hat-fehler')) zeigeFehler(f, fehlerVon(f));
     speichern();
   }
@@ -208,6 +237,8 @@
     var f = feld(e.target.name); if (f && !leer(A[f.id]) && /^(text|email|telefon|datum)$/.test(f.typ)) zeigeFehler(f, fehlerVon(f));
   });
   root.addEventListener("click", function (e) {
+    var w = e.target.closest(".fm-wechsel");
+    if (w) { var wf = feld(w.dataset.feld); A[wf.id] = w.dataset.wert; A._manuell = Object.assign({}, A._manuell, { [wf.id]: true }); root.querySelector('[data-feld="' + wf.id + '"]').outerHTML = feldHtml(wf); speichern(); }
     if (e.target.closest(".fm-zurueck")) { seite--; speichern(); zeichnen(true); }
     if (e.target.closest(".fm-neu")) { try { localStorage.removeItem(SPEICHER); } catch (x) {} A = {}; seite = 0; zeichnen(true); }
   });
@@ -270,6 +301,7 @@
 
   // ---------- Start ----------
   laden();
+  autoSetzen();
   // Optionen in der Sprache aufbereiten (versteckte weglassen, aber gespeicherte Werte behalten)
   zeichnen(false);
 })();
