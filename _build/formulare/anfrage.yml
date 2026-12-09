@@ -257,6 +257,15 @@ seiten:
         hilfe: { de: "Unsere Servicegebühr von CHF/EUR 39 bezahlst du erst, wenn deine Reservation bestätigt ist.", fr: "Nos frais de service de CHF/EUR 39 ne sont à régler qu’une fois votre réservation confirmée." }
         notion: "Währung / 通貨"
         reihe: true
+        # Statt Frage nur eine Zeile; Währung automatisch: Schweizer/Liechtensteiner Nummer → CHF,
+        # ohne Nummer nach Zeitzone des Geräts, sonst EUR. Ein Klick auf den Link wechselt.
+        auto:
+          feld: telefon
+          regeln: [{ muster: "^(\\+|00)(41|423)", wert: CHF }]
+          zeitzonen: { Europe/Zurich: CHF, Europe/Vaduz: CHF, Europe/Busingen: CHF }
+          sonst: EUR
+        kompakt: { de: "Servicegebühr **{wert} 39**, zahlbar erst nach bestätigter Reservation.", fr: "Frais de service **{wert} 39**, payables uniquement après confirmation de la réservation." }
+        wechseln: { de: "Lieber in {anders} bezahlen", fr: "Payer plutôt en {anders}" }
         optionen:
           - { wert: CHF, de: CHF, fr: CHF }
           - { wert: EUR, de: EUR, fr: EUR }
