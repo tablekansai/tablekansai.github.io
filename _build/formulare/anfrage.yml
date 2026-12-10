@@ -197,7 +197,7 @@ seiten:
         pflicht: true
         wenn: { feld: ernaehrung, ist: [Pescetarisch, Vegetarisch, Vegan, Anderes] }
         frage: { de: "Wer isst so, und ist Dashi (Fischsud) für diese Person in Ordnung?", fr: "Qui est concerné, et le dashi (bouillon de poisson) est-il acceptable pour cette personne ?" }
-        hilfe: { de: "Wenn nur ein Teil der Gruppe so isst, suchen wir ein Lokal, das für diese Personen ein eigenes Menü zubereitet. Nicht jedes Restaurant kann das, besonders bei streng vegan ohne Dashi. Wir klären es vorab mit dem Restaurant.", fr: "Si seule une partie du groupe est concernée, nous cherchons un établissement qui prépare un menu adapté pour ces personnes. Tous les restaurants ne peuvent pas le faire, surtout pour un régime strictement végan sans dashi. Nous le vérifions à l’avance avec le restaurant." }
+        hilfe: { de: "Traditionelle Restaurants kochen meist mit Fisch-Dashi und können oft kein eigenes vegetarisches Menü zubereiten. Wir fragen vorab nach und schlagen sonst ein Lokal vor, in dem alle gut essen.", fr: "Les restaurants traditionnels cuisinent le plus souvent avec un dashi de poisson et ne peuvent souvent pas préparer de menu végétarien à part. Nous nous renseignons à l’avance et, si besoin, vous proposons une adresse où tout le monde mange bien." }
         platzhalter: { de: "Beispiel: Person 2 isst vegetarisch, Dashi ist ok. Wir anderen essen alles.", fr: "Exemple : la personne 2 est végétarienne, le dashi est acceptable. Les autres mangent de tout." }
         notion: "Ernährung Details / 食事の詳細"
       - id: wyta
