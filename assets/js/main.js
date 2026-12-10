@@ -57,15 +57,13 @@ document.documentElement.classList.add('js');
     items.forEach((el) => el.classList.add('is-in'));
   }
 
-  // Währung CHF / EUR (gleicher Betrag, nur die Bezeichnung wechselt)
-  const PRICE = (document.querySelector('.price-amount') || {}).textContent || '';
-  const label = document.querySelector('[data-cur-label]');
-  const inline = document.querySelectorAll('[data-price-inline]');
-  document.querySelectorAll('.currency button').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.currency button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      label.textContent = btn.dataset.cur;
-      inline.forEach((el) => { el.textContent = btn.dataset.cur + ' ' + PRICE; });
-    });
-  });
+  // Währung automatisch: Geräte in der Schweiz/Liechtenstein CHF, sonst EUR (gleicher Betrag)
+  let tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  if (!/^Europe\/(Zurich|Vaduz|Busingen)$/.test(tz)) {
+    const PRICE = (document.querySelector(".price-amount") || {}).textContent || "";
+    const label = document.querySelector("[data-cur-label]");
+    if (label) label.textContent = "EUR";
+    document.querySelectorAll("[data-price-inline]").forEach((el) => { el.textContent = "EUR " + PRICE; });
+  }
 })();
