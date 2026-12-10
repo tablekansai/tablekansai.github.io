@@ -35,7 +35,7 @@ PREVIEW = false
 
 T = {
   "de" => {
-    locale: "de_CH", home: "/", team: "/team", tally: "/anfrage",
+    locale: "de_CH", home: "/", team: "/team", tally: "/anfrage", guide: ["Ratgeber", "/ratgeber"],
     nav: [["Ablauf", "/#ablauf"], ["Dining Pass", "/#pass"], ["Über uns", "/team"], ["FAQ", "/#faq"]],
     cta: "Anfragen", contact: "Kontakt", menu: "Menü", skip: "Zum Inhalt springen", lang_label: "Sprache",
     mobile_lang: ["Deutsch", "Français"], nav_label: "Hauptnavigation", legal_label: "Rechtliches",
@@ -44,7 +44,7 @@ T = {
     legal: [["Impressum", "/impressum"], ["Datenschutz", "/datenschutzbestimmungen"], ["Buchungsbedingungen", "/buchungsbedingungen"]],
   },
   "fr" => {
-    locale: "fr_CH", home: "/fr", team: "/fr-team", tally: "/fr-demande",
+    locale: "fr_CH", home: "/fr", team: "/fr-team", tally: "/fr-demande", guide: ["Guides", "/guide"],
     nav: [["Déroulement", "/fr#ablauf"], ["Dining Pass", "/fr#pass"], ["À propos", "/fr-team"], ["FAQ", "/fr#faq"]],
     cta: "Réserver", contact: "Contact", menu: "Menu", skip: "Aller au contenu", lang_label: "Langue",
     mobile_lang: ["Deutsch", "Français"], nav_label: "Navigation principale", legal_label: "Informations légales",
@@ -117,6 +117,7 @@ def footer_html(t)
             <p class="footer-label">#{t[:contact]}</p>
             <a href="mailto:contact@tablekansai.com">contact@tablekansai.com</a>
             <a href="#{t[:tally]}">#{t[:request]}</a>
+            <a href="#{t[:guide][1]}">#{t[:guide][0]}</a>
             <a href="https://www.instagram.com/tablekansai/" target="_blank" rel="noopener">Instagram @tablekansai</a>
           </div>
           <div>
