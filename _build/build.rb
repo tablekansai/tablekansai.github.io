@@ -209,6 +209,7 @@ def page_html(meta, body)
 
     #{footer_html(t)}
     <script src="/assets/js/main.js" defer></script>
+    <script data-goatcounter="https://tablekansai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
     </body>
     </html>
   HTML
