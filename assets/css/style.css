@@ -740,3 +740,17 @@ textarea.fm-input { resize: vertical; min-height: 92px; line-height: 1.5; }
   .fm-feld.fm-halb { flex-basis: 100%; }
   .fm-knoepfe .btn { flex: 1; }
 }
+
+/* ---------- Ratgeber ---------- */
+.artikel .legal-body h2 { margin-top: 56px; }
+.artikel-kurz { margin: 0 0 40px; padding: 22px 26px; background: var(--paper-2); border-radius: var(--radius); border-left: 3px solid var(--gold); }
+.artikel-kurz p { margin: 0; }
+.artikel-kurz .eyebrow { margin-bottom: 8px; }
+.artikel-jp { font-size: 1.25rem; line-height: 1.6; color: var(--ink); padding: 18px 22px; border: 1px solid var(--line); border-radius: var(--radius); margin: 8px 0 18px; }
+.artikel-meta { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.ratgeber-liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ratgeber-liste li { border-bottom: 1px solid var(--line); }
+.ratgeber-liste a { display: block; padding: 26px 0; color: inherit; text-decoration: none; }
+.ratgeber-liste h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.15; }
+.ratgeber-liste a:hover h2 { color: var(--olive); }
+.ratgeber-liste p { margin-top: 8px; color: var(--muted); max-width: 62ch; }
