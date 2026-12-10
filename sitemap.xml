@@ -46,6 +46,21 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/"/>
   </url>
   <url>
+    <loc>https://tablekansai.com/guide-kaiseki-kappo-omakase</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-kaiseki-kappo-omakase"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kaiseki-kappo-omakase"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/guide-vegetarien-vegan-japon</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-vegetarien-vegan-japon"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-vegetarisch-vegan-japan"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/guide</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber"/>
+  </url>
+  <url>
     <loc>https://tablekansai.com/impressum</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/impressum"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-mentions-legales"/>
@@ -54,6 +69,21 @@
     <loc>https://tablekansai.com/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/ratgeber-kaiseki-kappo-omakase</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kaiseki-kappo-omakase"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-kaiseki-kappo-omakase"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/ratgeber-vegetarisch-vegan-japan</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-vegetarisch-vegan-japan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-vegetarien-vegan-japon"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/ratgeber</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide"/>
   </url>
   <url>
     <loc>https://tablekansai.com/reserver-un-restaurant-a-kyoto</loc>
