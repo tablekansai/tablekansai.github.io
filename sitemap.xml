@@ -46,6 +46,11 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/"/>
   </url>
   <url>
+    <loc>https://tablekansai.com/guide-enfants-restaurant-japon</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-enfants-restaurant-japon"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kinder-restaurant-japan"/>
+  </url>
+  <url>
     <loc>https://tablekansai.com/guide-etiquette-restaurant-japon</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-etiquette-restaurant-japon"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-knigge-japanisches-restaurant"/>
@@ -79,6 +84,11 @@
     <loc>https://tablekansai.com/ratgeber-kaiseki-kappo-omakase</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kaiseki-kappo-omakase"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-kaiseki-kappo-omakase"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/ratgeber-kinder-restaurant-japan</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kinder-restaurant-japan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-enfants-restaurant-japon"/>
   </url>
   <url>
     <loc>https://tablekansai.com/ratgeber-knigge-japanisches-restaurant</loc>
