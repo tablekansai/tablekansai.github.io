@@ -182,6 +182,7 @@ def page_html(meta, body)
       <link rel="alternate" hreflang="fr" href="#{SITE}#{fr_url}">
       <link rel="alternate" hreflang="x-default" href="#{SITE}#{de_url}">
       <meta name="theme-color" content="#473B33">
+      #{meta[:slug] == "index" ? %(<meta name="p:domain_verify" content="e21db1c283b23a12cf03c14b5569d043">) : ""}
 
       <meta property="og:type" content="website">
       <meta property="og:site_name" content="TABLE KANSAI">
