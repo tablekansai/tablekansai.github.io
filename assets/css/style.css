@@ -344,14 +344,12 @@ em { font-style: italic; }
 .price-card { background: var(--paper); border-radius: 14px; padding: clamp(28px, 4vw, 52px); box-shadow: 0 0 0 1px var(--line); }
 .price-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .price-name { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
-.currency { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-.currency button { border: 0; background: none; font: inherit; font-size: 12px; font-weight: 600; letter-spacing: .08em; padding: 6px 12px; border-radius: 999px; cursor: pointer; color: var(--muted); }
-.currency button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
 .price { display: flex; align-items: flex-start; gap: 10px; margin-top: 28px; }
 .price-cur { font-size: 15px; font-weight: 600; letter-spacing: .1em; margin-top: 18px; }
 .price-amount { font-family: var(--serif); font-size: clamp(5rem, 9vw, 7.5rem); line-height: .9; }
 .price-sub { margin-top: 10px; color: var(--muted); font-size: 14px; }
+.price-sub-cur { margin-top: 2px; font-size: 13px; }
 
 .checks { margin: 32px 0; border-top: 1px solid var(--line); }
 .checks li { position: relative; padding: 14px 0 14px 32px; border-bottom: 1px solid var(--line); font-size: 15.5px; }
