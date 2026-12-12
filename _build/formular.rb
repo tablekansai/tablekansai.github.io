@@ -15,7 +15,7 @@ module Formular
   ZIEL = "https://tk-dining-pass.tablekansai.workers.dev/formular"
   TYPEN = %w[text textarea email telefon datum einfach auswahl mehrfach zustimmung info].freeze
   MIT_OPTIONEN = %w[einfach auswahl mehrfach zustimmung].freeze
-  SPRACHEN = %w[de fr].freeze
+  SPRACHEN = %w[de fr en].freeze
 
   module_function
 
@@ -47,7 +47,7 @@ module Formular
         fehler << "#{fid}: keine Optionen" if opts.empty?
         werte = opts.map { |o| o["wert"].to_s }
         fehler << "#{fid}: Optionswert doppelt" if werte.uniq.size != werte.size
-        opts.each { |o| SPRACHEN.each { |l| fehler << "#{fid}: Option «#{o["wert"]}» ohne #{l}" if o[l].to_s.empty? } }
+        opts.each { |o| (o["nur"] || SPRACHEN).each { |l| fehler << "#{fid}: Option «#{o["wert"]}» ohne #{l}" if o[l].to_s.empty? } }
         fehler << "#{fid}: exklusiv «#{f["exklusiv"]}» ist keine Option" if f["exklusiv"] && !werte.include?(f["exklusiv"])
       end
     end
@@ -84,8 +84,9 @@ module Formular
         { titel: tx(s["titel"], lang), felder: s["felder"].map do |f|
           g = { id: f["id"], typ: f["typ"], frage: tx(f["frage"], lang) }
           %w[hilfe platzhalter kompakt wechseln].each { |k| g[k.to_sym] = tx(f[k], lang) if f[k] }
-          %w[pflicht max wenn nach ab_heute halb reihe exklusiv autocomplete auto].each { |k| g[k.to_sym] = f[k] unless f[k].nil? }
-          g[:optionen] = f["optionen"].reject { |o| o["versteckt"] }.map { |o| { wert: o["wert"], text: o[lang] } } if f["optionen"]
+          %w[pflicht max wenn nach ab_heute halb reihe exklusiv autocomplete preise].each { |k| g[k.to_sym] = f[k] unless f[k].nil? }
+          g[:auto] = f["auto"].merge("sonst" => tx(f["auto"]["sonst"], lang)) if f["auto"]
+          g[:optionen] = f["optionen"].reject { |o| o["versteckt"] || (o["nur"] && !o["nur"].include?(lang)) }.map { |o| { wert: o["wert"], text: o[lang] } } if f["optionen"]
           g
         end }
       end
@@ -95,7 +96,7 @@ module Formular
   def html(id, lang)
     json = JSON.generate(client(id, lang)).gsub("</", "<\\/")
     <<~HTML
-      <form id="fm" class="fm" novalidate aria-live="polite"><noscript>#{lang == "fr" ? "Ce formulaire nécessite JavaScript." : "Dieses Formular braucht JavaScript."}</noscript></form>
+      <form id="fm" class="fm" novalidate aria-live="polite"><noscript>#{{ "fr" => "Ce formulaire nécessite JavaScript.", "en" => "This form requires JavaScript." }[lang] || "Dieses Formular braucht JavaScript."}</noscript></form>
       <script type="application/json" id="fm-config">#{json}</script>
       <script src="/assets/formular/formular.js?v=#{version}" defer></script>
     HTML
