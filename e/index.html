@@ -57,7 +57,10 @@
           laden: "Einen Moment …", seite: "tablekansai.com" },
     fr: { titel: "Nos recommandations pour vous", intro: "De petites adresses que nous aimons dans le Kansai, choisies pour vous. Enregistrez cette page, les boutons Maps vous y mènent directement.",
           maps: "Ouvrir dans Google Maps", danke: "Merci pour ce merveilleux repas.", kontakt: "Une question pendant le voyage ? WhatsApp", fehler: "Ce lien est incomplet ou n’est plus valable. Écrivez-nous, nous vous le renverrons volontiers.",
-          laden: "Un instant …", seite: "tablekansai.com" }
+          laden: "Un instant …", seite: "tablekansai.com" },
+    en: { titel: "Our recommendations for you", intro: "Little favourite places in Kansai, chosen for you. Save this page, the Maps buttons take you straight there.",
+          maps: "Open in Google Maps", danke: "Thank you for the wonderful meal.", kontakt: "Questions on the go? WhatsApp", fehler: "This link is incomplete or no longer valid. Just message us and we’ll gladly send it again.",
+          laden: "One moment …", seite: "tablekansai.com" }
   };
   var JP = { Osaka: "大阪", Kyoto: "京都", Kobe: "神戸" };
   var REIHE = ["Osaka", "Kyoto", "Kobe"];
@@ -66,10 +69,11 @@
 
   var code = location.hash.slice(1);
   var lang = "de";
-  try { lang = atob(code.slice(0, 4).replace(/-/g, "+").replace(/_/g, "/")).charCodeAt(1) === 1 ? "fr" : "de"; } catch (e) {}
+  try { lang = ["de", "fr", "en"][atob(code.slice(0, 4).replace(/-/g, "+").replace(/_/g, "/")).charCodeAt(1)] || "de"; } catch (e) {}
   function texte(L) {
-    document.documentElement.lang = L === T.fr ? "fr" : "de";
-    document.title = (L === T.fr ? "Recommandations" : "Empfehlungen") + " · TABLE KANSAI";
+    var sp = L === T.fr ? "fr" : L === T.en ? "en" : "de";
+    document.documentElement.lang = sp;
+    document.title = { de: "Empfehlungen", fr: "Recommandations", en: "Recommendations" }[sp] + " · TABLE KANSAI";
     $("titel").textContent = L.titel; $("intro").textContent = L.intro; $("danke").textContent = L.danke;
     $("kontakt").innerHTML = esc(L.kontakt) + ' <a href="https://wa.me/41783041116">+41 78 304 11 16</a> · <a href="https://tablekansai.com">' + L.seite + "</a>";
   }
