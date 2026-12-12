@@ -1,0 +1,71 @@
+<!-- ============ HURDLES (block, German source in marketing/HUERDEN.md) ============ -->
+<section class="hurdles" id="huerden">
+  <div class="hurdles-head">
+    <p class="eyebrow eyebrow-light">Hard to do alone</p>
+    <h2 class="display display-light reveal">Eight hurdles between you and <em>the right table.</em></h2>
+    <p class="hurdles-lead reveal">A hotel front desk books the table you name. We choose the one that suits you and clear away everything in between.</p>
+  </div>
+
+  <div class="hurdle-nav" aria-hidden="true"><span>Swipe or browse</span><button type="button" data-dir="-1">←</button><button type="button" data-dir="1">→</button></div>
+  <ol class="hurdle-list">
+    <li class="reveal">
+      <span class="hurdle-no">01</span>
+      <h3>Japanese only.</h3>
+      <p>Many small restaurants only take reservations by phone, and only in Japanese.</p>
+      <p class="hurdle-fix">Yumi calls and handles everything in Japanese.</p>
+    </li>
+    <li class="reveal">
+      <span class="hurdle-no">02</span>
+      <h3>The booking window.</h3>
+      <p>Popular places often open reservations one to two months ahead, sometimes on a fixed day, and fill up fast.</p>
+      <p class="hurdle-fix">We know the deadlines and ask in time.</p>
+    </li>
+    <li class="reveal">
+      <span class="hurdle-no">03</span>
+      <h3>No first-time guests.</h3>
+      <p>Some traditional houses in Kyoto only accept new guests through a referral. After many no-shows, others ask for a contact person in Japan or a deposit, sometimes even from Japanese guests.</p>
+      <p class="hurdle-fix">We make the request in Japanese as your contact and tell you honestly where it won’t work.</p>
+    </li>
+    <li class="reveal">
+      <span class="hurdle-no">04</span>
+      <h3>Booking sites with a catch.</h3>
+      <p>Japanese booking sites are often Japanese only, sometimes require SMS confirmation to a Japanese phone number and often hold only a few seats for overseas guests.</p>
+      <p class="hurdle-fix">We book directly with the restaurant, using our Japanese number if needed.</p>
+    </li>
+    <li class="reveal">
+      <span class="hurdle-no">05</span>
+      <h3>Strict cancellation rules.</h3>
+      <p>Many restaurants ask for a credit card guarantee and charge up to 100&nbsp;% of the menu price for late cancellations.</p>
+      <p class="hurdle-fix">We explain the conditions upfront.</p>
+    </li>
+    <li class="reveal">
+      <span class="hurdle-no">06</span>
+      <h3>Hidden ingredients.</h3>
+      <p>Soy sauce contains wheat, and dashi (fish stock) is in almost everything, even in dishes that look vegetarian.</p>
+      <p class="hurdle-fix">We pass on your dietary needs precisely, in Japanese.</p>
+    </li>
+    <li class="reveal">
+      <span class="hurdle-no">07</span>
+      <h3>Not every “Kobe” is Kobe.</h3>
+      <p>Many places advertise wagyu or “Kobe”. Genuine Kobe beef is only served by registered restaurants. They display a certificate from the association or a small bronze cow figure.</p>
+      <p class="hurdle-fix">We choose places where you get what’s on the menu.</p>
+    </li>
+    <li class="reveal">
+      <span class="hurdle-no">08</span>
+      <h3>On the night itself.</h3>
+      <p>Many small restaurants have no English sign, and taxi drivers need the address in Japanese.</p>
+      <p class="hurdle-fix">Your Dining Pass shows the taxi address in Japanese.</p>
+    </li>
+  </ol>
+
+  <div class="hurdles-close reveal">
+    <p>For <span data-price-inline>USD {{PRICE_USD}}</span> we take care of <em>all eight</em>, for your whole group.</p>
+    <a class="btn btn-light" href="{{TALLY}}">Send a free request</a>
+  </div>
+</section>
+<script>
+  document.querySelectorAll(".hurdle-nav button").forEach((b) => b.addEventListener("click", () => {
+    const l = b.closest(".hurdles").querySelector(".hurdle-list");
+    l.scrollBy({ left: Number(b.dataset.dir) * l.querySelector("li").offsetWidth * 1.05, behavior: "smooth" });
+  }));
+</script>
