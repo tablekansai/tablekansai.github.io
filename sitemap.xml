@@ -94,36 +94,55 @@
     <loc>https://tablekansai.com/guide-enfants-restaurant-japon</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-enfants-restaurant-japon"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kinder-restaurant-japan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/japan-restaurants-with-kids"/>
   </url>
   <url>
     <loc>https://tablekansai.com/guide-etiquette-restaurant-japon</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-etiquette-restaurant-japon"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-knigge-japanisches-restaurant"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/japanese-restaurant-etiquette"/>
   </url>
   <url>
     <loc>https://tablekansai.com/guide-kaiseki-kappo-omakase</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-kaiseki-kappo-omakase"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kaiseki-kappo-omakase"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/kaiseki-kappo-omakase-explained"/>
   </url>
   <url>
     <loc>https://tablekansai.com/guide-reserver-restaurant-japon</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-reserver-restaurant-japon"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-restaurant-reservieren-japan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/why-booking-restaurants-in-japan-is-hard"/>
   </url>
   <url>
     <loc>https://tablekansai.com/guide-vegetarien-vegan-japon</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-vegetarien-vegan-japon"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-vegetarisch-vegan-japan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/vegetarian-vegan-japan-dashi"/>
   </url>
   <url>
     <loc>https://tablekansai.com/guide-voyage-de-noces-japon-restaurant</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-voyage-de-noces-japon-restaurant"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-hochzeitsreise-japan-restaurant"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/honeymoon-japan-restaurant"/>
   </url>
   <url>
     <loc>https://tablekansai.com/guide</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/guides"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/guides</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/guides"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/honeymoon-japan-restaurant</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/honeymoon-japan-restaurant"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-hochzeitsreise-japan-restaurant"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-voyage-de-noces-japon-restaurant"/>
   </url>
   <url>
     <loc>https://tablekansai.com/impressum</loc>
@@ -144,6 +163,24 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/reserver-un-restaurant-au-japon"/>
   </url>
   <url>
+    <loc>https://tablekansai.com/japan-restaurants-with-kids</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/japan-restaurants-with-kids"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kinder-restaurant-japan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-enfants-restaurant-japon"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/japanese-restaurant-etiquette</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/japanese-restaurant-etiquette"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-knigge-japanisches-restaurant"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-etiquette-restaurant-japon"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/kaiseki-kappo-omakase-explained</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/kaiseki-kappo-omakase-explained"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kaiseki-kappo-omakase"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-kaiseki-kappo-omakase"/>
+  </url>
+  <url>
     <loc>https://tablekansai.com/kyoto-restaurant-reservation</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/kyoto-restaurant-reservation"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/restaurant-reservieren-kyoto"/>
@@ -159,36 +196,43 @@
     <loc>https://tablekansai.com/ratgeber-hochzeitsreise-japan-restaurant</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-hochzeitsreise-japan-restaurant"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-voyage-de-noces-japon-restaurant"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/honeymoon-japan-restaurant"/>
   </url>
   <url>
     <loc>https://tablekansai.com/ratgeber-kaiseki-kappo-omakase</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kaiseki-kappo-omakase"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-kaiseki-kappo-omakase"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/kaiseki-kappo-omakase-explained"/>
   </url>
   <url>
     <loc>https://tablekansai.com/ratgeber-kinder-restaurant-japan</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kinder-restaurant-japan"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-enfants-restaurant-japon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/japan-restaurants-with-kids"/>
   </url>
   <url>
     <loc>https://tablekansai.com/ratgeber-knigge-japanisches-restaurant</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-knigge-japanisches-restaurant"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-etiquette-restaurant-japon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/japanese-restaurant-etiquette"/>
   </url>
   <url>
     <loc>https://tablekansai.com/ratgeber-restaurant-reservieren-japan</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-restaurant-reservieren-japan"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-reserver-restaurant-japon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/why-booking-restaurants-in-japan-is-hard"/>
   </url>
   <url>
     <loc>https://tablekansai.com/ratgeber-vegetarisch-vegan-japan</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-vegetarisch-vegan-japan"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-vegetarien-vegan-japon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/vegetarian-vegan-japan-dashi"/>
   </url>
   <url>
     <loc>https://tablekansai.com/ratgeber</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/guides"/>
   </url>
   <url>
     <loc>https://tablekansai.com/reserver-un-restaurant-a-kyoto</loc>
@@ -231,5 +275,17 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/team"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/en-team"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-team"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/vegetarian-vegan-japan-dashi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/vegetarian-vegan-japan-dashi"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-vegetarisch-vegan-japan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-vegetarien-vegan-japon"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/why-booking-restaurants-in-japan-is-hard</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/why-booking-restaurants-in-japan-is-hard"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-restaurant-reservieren-japan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-reserver-restaurant-japon"/>
   </url>
 </urlset>
