@@ -12,21 +12,21 @@
   var C = JSON.parse(cfgEl.textContent);
   var L = C.sprache;
   var T = Object.assign({
-    weiter: L === "fr" ? "Continuer" : "Weiter",
-    zurueck: L === "fr" ? "Retour" : "Zurück",
-    senden: L === "fr" ? "Envoyer la demande" : "Anfrage senden",
-    sendet: L === "fr" ? "Envoi en cours…" : "Wird gesendet…",
-    schritt: L === "fr" ? "Étape {n} sur {m}" : "Schritt {n} von {m}",
-    pflicht: L === "fr" ? "Merci de répondre à cette question." : "Bitte beantworte diese Frage.",
-    alle: L === "fr" ? "Merci de cocher toutes les cases." : "Bitte bestätige alle Punkte.",
-    max: L === "fr" ? "Maximum {n} réponses." : "Höchstens {n} Antworten.",
-    email: L === "fr" ? "Cette adresse e-mail semble incorrecte." : "Diese E-Mail-Adresse scheint nicht zu stimmen.",
-    telefon: L === "fr" ? "Merci d’indiquer le numéro avec l’indicatif du pays, p. ex. +41 79 123 45 67." : "Bitte gib die Nummer mit Ländervorwahl an, z. B. +41 79 123 45 67.",
-    datum_vergangen: L === "fr" ? "Cette date est déjà passée." : "Dieses Datum liegt in der Vergangenheit.",
-    datum_nach: L === "fr" ? "La date de départ doit suivre la date d’arrivée." : "Die Abreise muss nach der Ankunft liegen.",
-    optional: L === "fr" ? "facultatif" : "optional",
-    gespeichert: L === "fr" ? "Vos réponses sont enregistrées dans ce navigateur jusqu’à l’envoi." : "Deine Antworten bleiben in diesem Browser gespeichert, bis du sie sendest.",
-    neu: L === "fr" ? "Effacer et recommencer" : "Löschen und neu beginnen"
+    weiter: L === "fr" ? "Continuer" : L === "en" ? "Continue" : "Weiter",
+    zurueck: L === "fr" ? "Retour" : L === "en" ? "Back" : "Zurück",
+    senden: L === "fr" ? "Envoyer la demande" : L === "en" ? "Send request" : "Anfrage senden",
+    sendet: L === "fr" ? "Envoi en cours…" : L === "en" ? "Sending…" : "Wird gesendet…",
+    schritt: L === "fr" ? "Étape {n} sur {m}" : L === "en" ? "Step {n} of {m}" : "Schritt {n} von {m}",
+    pflicht: L === "fr" ? "Merci de répondre à cette question." : L === "en" ? "Please answer this question." : "Bitte beantworte diese Frage.",
+    alle: L === "fr" ? "Merci de cocher toutes les cases." : L === "en" ? "Please confirm all points." : "Bitte bestätige alle Punkte.",
+    max: L === "fr" ? "Maximum {n} réponses." : L === "en" ? "Maximum {n} answers." : "Höchstens {n} Antworten.",
+    email: L === "fr" ? "Cette adresse e-mail semble incorrecte." : L === "en" ? "This email address doesn’t look right." : "Diese E-Mail-Adresse scheint nicht zu stimmen.",
+    telefon: L === "fr" ? "Merci d’indiquer le numéro avec l’indicatif du pays, p. ex. +41 79 123 45 67." : L === "en" ? "Please include the country code, e.g. +1 555 123 4567." : "Bitte gib die Nummer mit Ländervorwahl an, z. B. +41 79 123 45 67.",
+    datum_vergangen: L === "fr" ? "Cette date est déjà passée." : L === "en" ? "This date is in the past." : "Dieses Datum liegt in der Vergangenheit.",
+    datum_nach: L === "fr" ? "La date de départ doit suivre la date d’arrivée." : L === "en" ? "Departure must be after arrival." : "Die Abreise muss nach der Ankunft liegen.",
+    optional: L === "fr" ? "facultatif" : L === "en" ? "optional" : "optional",
+    gespeichert: L === "fr" ? "Vos réponses sont enregistrées dans ce navigateur jusqu’à l’envoi." : L === "en" ? "Your answers are saved in this browser until you send them." : "Deine Antworten bleiben in diesem Browser gespeichert, bis du sie sendest.",
+    neu: L === "fr" ? "Effacer et recommencer" : L === "en" ? "Clear and start over" : "Löschen und neu beginnen"
   }, C.texte || {});
 
   var SPEICHER = "fm:" + C.id + ":" + L;
@@ -95,7 +95,10 @@
       return r ? r.wert : a.sonst;
     }
     var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-    return (a.zeitzonen || {})[tz] || a.sonst;
+    var zz = a.zeitzonen || {};
+    if (zz[tz]) return zz[tz];
+    var p = Object.keys(zz).find(function (k) { return /\/\*$/.test(k) && tz.indexOf(k.slice(0, -1)) === 0; });
+    return p ? zz[p] : a.sonst;
   }
   function autoSetzen() {
     var manuell = A._manuell || {};
@@ -113,7 +116,7 @@
     if (f.kompakt) { // nur eine Zeile mit kleinem Wechsel-Link statt einer Frage
       var andere = f.optionen.filter(function (o) { return o.wert !== A[f.id]; });
       return '<div class="fm-feld fm-kompakt" data-feld="' + f.id + '"' + (sichtbar(f) ? "" : " hidden") + '><p class="fm-hilfe">' +
-        md(fill(f.kompakt, { wert: A[f.id] || "" })) + " " +
+        md(fill(f.kompakt, { wert: A[f.id] || "", preis: (f.preise || {})[A[f.id]] || "" })) + " " +
         andere.map(function (o) { return '<button type="button" class="fm-wechsel" data-feld="' + f.id + '" data-wert="' + esc(o.wert) + '">' + esc(fill(f.wechseln || "{anders}", { anders: o.text })) + "</button>"; }).join(" ") +
         '</p><p class="fm-fehler" id="' + id + '-f" role="alert"></p></div>';
     }
