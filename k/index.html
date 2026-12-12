@@ -46,7 +46,13 @@
           tipp: "iPhone : confirmez « Ajouter au calendrier ? » avec « Ajouter », puis touchez encore « Ajouter » en bas de l’événement (la coche en haut ferme seulement la fenêtre).",
           alt: "Cela ne fonctionne pas ? Ouvrir l’autre variante", fehler: "Ce lien de calendrier est incomplet.", google: "Ouverture de Google Agenda …",
           tage: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
-          monate: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"] }
+          monate: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"] },
+    en: { personen: "guests", buchung: "Booking", rnr: "Restaurant reservation no.", notiz: "Please arrive 5–10 minutes before the reserved time.", notfall: "Emergency",
+          erinnerung: "Your experience starts in 2 hours", ortszeit: "local time in Japan", knopf: "Add to calendar",
+          tipp: "iPhone: confirm “Add to Calendar?” with “Add”, then tap “Add” again at the bottom of the event (the tick at the top only closes the window).",
+          alt: "Not working? Open the other option", fehler: "This calendar link is incomplete.", google: "Opening Google Calendar …",
+          tage: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          monate: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] }
   };
   var inhalt = document.getElementById("inhalt");
   var esc = function (s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -63,8 +69,10 @@
     } catch (e) { f = null; }
   }
   var z = f && f[0] === "1" && (f[2] || "").match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/);
-  var L = T[f && f[4]] || T[/^fr\b/i.test(navigator.language || "") ? "fr" : "de"];
-  document.documentElement.lang = L === T.fr ? "fr" : "de";
+  var nav = String(navigator.language || "");
+  var sp = T[f && f[4]] ? f[4] : /^fr\b/i.test(nav) ? "fr" : /^de\b/i.test(nav) ? "de" : "en";
+  var L = T[sp];
+  document.documentElement.lang = sp;
   if (!z) { zeige("<p>" + L.fehler + "</p>"); return; }
 
   var buchung = f[1], dauer = Math.min(Math.max(+f[3] || 120, 30), 600), name = f[5], nameJp = f[6], lage = f[7], maps = f[8], personen = f[9], rnr = f[10];
@@ -122,7 +130,9 @@
   var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var dienst = "https://tk-dining-pass.tablekansai.workers.dev/k/i." + m[2];
   var d = new Date(+z[1], +z[2] - 1, +z[3]);
-  var datum = L === T.fr
+  var datum = sp === "en"
+    ? L.tage[d.getDay()] + ", " + (+z[3]) + " " + L.monate[+z[2] - 1] + " " + z[1]
+    : sp === "fr"
     ? L.tage[d.getDay()].replace(/^./, function (c) { return c.toUpperCase(); }) + " " + (+z[3] === 1 ? "1er" : +z[3]) + " " + L.monate[+z[2] - 1] + " " + z[1]
     : L.tage[d.getDay()] + ", " + (+z[3]) + ". " + L.monate[+z[2] - 1] + " " + z[1];
 
