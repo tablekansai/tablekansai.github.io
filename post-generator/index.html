@@ -58,7 +58,7 @@
         <label><input type="radio" name="art" value="angebot"><span>Angebot<small>Wer wir sind, was es kostet</small></span></label>
       </div>
       <div class="row">
-        <label><span>Sprache</span><select name="sprache"><option value="de">Deutsch</option><option value="fr">Français</option></select></label>
+        <label><span>Sprache</span><select name="sprache"><option value="de">Deutsch</option><option value="fr">Français</option><option value="en">English</option></select></label>
         <label data-arten="empfehlung tipp"><span>Hintergrund</span><select name="farbe"><option value="hell">Hell (Papier)</option><option value="dunkel">Dunkel (Braun)</option></select></label>
       </div>
     </fieldset>
@@ -148,25 +148,32 @@
           tags: "#tablekansai #kansai #japanreise #japanreisen #reisetipps #japanfood" },
     fr: { empf: "Recommandation", tippIntro: "Notre conseil pour votre séjour dans le Kansai.", wischen: "Glisser →", weiter: "Suite →",
           cta: "Nous réservons votre restaurant à Osaka, Kyoto ou Kobe, en japonais et sans stress. Demande gratuite, lien en bio.",
-          tags: "#tablekansai #kansai #voyagejapon #japon #conseilsvoyage #cuisinejaponaise" }
+          tags: "#tablekansai #kansai #voyagejapon #japon #conseilsvoyage #cuisinejaponaise" },
+    en: { empf: "Recommendation", tippIntro: "Our tip for your time in Kansai.", wischen: "Swipe →", weiter: "Next →",
+          cta: "We book your restaurant in Osaka, Kyoto or Kobe for you, in Japanese and stress-free. Free request, link in bio.",
+          tags: "#tablekansai #kansai #japantravel #kyoto #osaka #japanfood" }
   };
   // Startinhalte je Beitragsart (alles änderbar)
   var VORLAGE = {
     hook: {
       de: { rubrik: "Dining-Knigge", titel: "5 Dinge, die du in einem japanischen Restaurant *nie* tun solltest.", kanji: "作法", fuss: "" },
-      fr: { rubrik: "Savoir-vivre à table", titel: "5 choses à ne *jamais* faire dans un restaurant japonais.", kanji: "作法", fuss: "" }
+      fr: { rubrik: "Savoir-vivre à table", titel: "5 choses à ne *jamais* faire dans un restaurant japonais.", kanji: "作法", fuss: "" },
+      en: { rubrik: "Dining etiquette", titel: "5 things you should *never* do in a Japanese restaurant.", kanji: "作法", fuss: "" }
     },
     tipp: {
       de: { nummer: "01", rubrik: "Dining-Knigge", titel: "Kein *Trinkgeld.*", text: "In Japan ist der Service im Preis inbegriffen. Trinkgeld sorgt eher für Verwirrung. Ein herzliches «Gochisōsama deshita» beim Gehen freut dafür umso mehr.", fuss: "" },
-      fr: { nummer: "01", rubrik: "Savoir-vivre à table", titel: "Pas de *pourboire.*", text: "Au Japon, le service est compris. Un pourboire crée plutôt de la confusion. Un chaleureux « Gochisōsama deshita » en partant fait d’autant plus plaisir.", fuss: "" }
+      fr: { nummer: "01", rubrik: "Savoir-vivre à table", titel: "Pas de *pourboire.*", text: "Au Japon, le service est compris. Un pourboire crée plutôt de la confusion. Un chaleureux « Gochisōsama deshita » en partant fait d’autant plus plaisir.", fuss: "" },
+      en: { nummer: "01", rubrik: "Dining etiquette", titel: "No *tipping.*", text: "In Japan, service is included in the price. A tip tends to cause confusion. A warm “Gochisōsama deshita” as you leave means all the more.", fuss: "" }
     },
     angebot: {
       de: { rubrik: "Restaurants in Osaka · Kyoto · Kobe", titel: "Dein Tisch in *Kansai.*", text: "Anfrage gratis und unverbindlich.\nCHF 39, erst nach bestätigter Reservation.\nPersönlich – von Benjamin & Yumi.", person: "Benjamin & Yumi", rolle: "Das Team hinter Table Kansai · Schweiz & Osaka", fuss: "tablekansai.com" },
-      fr: { rubrik: "Restaurants à Osaka · Kyoto · Kobe", titel: "Votre table au *Kansai.*", text: "Demande gratuite et sans engagement.\nCHF 39, seulement après confirmation.\nPersonnel – par Benjamin & Yumi.", person: "Benjamin & Yumi", rolle: "L’équipe de Table Kansai · Suisse & Osaka", fuss: "tablekansai.com" }
+      fr: { rubrik: "Restaurants à Osaka · Kyoto · Kobe", titel: "Votre table au *Kansai.*", text: "Demande gratuite et sans engagement.\nCHF 39, seulement après confirmation.\nPersonnel – par Benjamin & Yumi.", person: "Benjamin & Yumi", rolle: "L’équipe de Table Kansai · Suisse & Osaka", fuss: "tablekansai.com" },
+      en: { rubrik: "Restaurants in Osaka · Kyoto · Kobe", titel: "Your table in *Kansai.*", text: "Free, no-obligation request.\nUSD 45, only once your table is confirmed.\nPersonal – from Benjamin & Yumi.", person: "Benjamin & Yumi", rolle: "The team behind Table Kansai · Switzerland & Osaka", fuss: "tablekansai.com" }
     },
     empfehlung: {
       de: { stadt: "Kyoto", kanji: "抹茶", rubrik: "", titel: "Ippodo Tea", text: "Traditionsreiche Adresse für japanischen Tee seit 1717. Matcha frisch zubereitet, direkt am Teramachi.", ort: "Teramachi · ¥¥", fuss: "tablekansai.com" },
-      fr: { stadt: "Kyoto", kanji: "抹茶", rubrik: "", titel: "Ippodo Tea", text: "Maison de thé japonais depuis 1717. Matcha préparé minute, en plein Teramachi.", ort: "Teramachi · ¥¥", fuss: "tablekansai.com" }
+      fr: { stadt: "Kyoto", kanji: "抹茶", rubrik: "", titel: "Ippodo Tea", text: "Maison de thé japonais depuis 1717. Matcha préparé minute, en plein Teramachi.", ort: "Teramachi · ¥¥", fuss: "tablekansai.com" },
+      en: { stadt: "Kyoto", kanji: "抹茶", rubrik: "", titel: "Ippodo Tea", text: "A historic Japanese tea house since 1717. Matcha whisked fresh, right on Teramachi.", ort: "Teramachi · ¥¥", fuss: "tablekansai.com" }
     }
   };
   var FELDER = ["nummer", "stadt", "kanji", "rubrik", "titel", "text", "ort", "person", "rolle", "fuss"];
@@ -230,7 +237,7 @@
   });
 
   function code(kurz, lang) { // gleicher Code wie der Gästelink /e/#CODE
-    var b = [1, lang === "fr" ? 1 : 0];
+    var b = [1, { fr: 1, en: 2 }[lang] || 0];
     for (var i = 0; i < 12; i += 2) b.push(parseInt(kurz.slice(i, i + 2), 16));
     return btoa(String.fromCharCode.apply(null, b)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
   }
@@ -283,11 +290,11 @@
       z = [teile.titel || (titel ? "✨ " + titel : ""), "", teile.besch.length ? teile.besch.join("\n") : text, "",
            teile.meta.length ? teile.meta.join("\n") : (f.ort.value ? "📍 " + [f.ort.value, f.stadt.value].filter(Boolean).join(", ") : ""), "",
            L.tippIntro + " " + L.cta, "",
-           [L.tags, stadtTag, kat ? (lang === "fr" ? kat[3] : kat[2]) : ""].filter(Boolean).join(" ")];
+           [L.tags, stadtTag, kat ? (lang === "fr" ? kat[3] : lang === "en" ? "" : kat[2]) : ""].filter(Boolean).join(" ")];
     } else if (a === "angebot") {
       z = [titel, "", text.split(/\n/).map(function (x) { return "✔︎ " + x; }).join("\n"), "", L.cta, "", L.tags];
     } else {
-      z = [titel, "", a === "tipp" ? text : (lang === "fr" ? "Glissez pour découvrir nos conseils →" : "Wisch dich durch unsere Tipps →"), "", L.cta, "", L.tags + (lang === "fr" ? " #etiquette #savoirvivre" : " #knigge #etikette")];
+      z = [titel, "", a === "tipp" ? text : ({ fr: "Glissez pour découvrir nos conseils →", en: "Swipe through our tips →" }[lang] || "Wisch dich durch unsere Tipps →"), "", L.cta, "", L.tags + ({ fr: " #etiquette #savoirvivre", en: " #japaneseetiquette #traveltips" }[lang] || " #knigge #etikette")];
     }
     $("caption").value = z.join("\n").replace(/\n{3,}/g, "\n\n").trim();
   }
@@ -438,9 +445,8 @@
     m.addColorStop(0, "rgba(0,0,0,1)"); m.addColorStop(0.55, "rgba(0,0,0,.95)"); m.addColorStop(1, "rgba(0,0,0,0)");
     c.globalCompositeOperation = "destination-in"; c.fillStyle = m; c.fillRect(0, 0, W, h);
     ctx.drawImage(o, 0, 0);
-    var fr = sprache() === "fr";
     ctx.fillStyle = "rgba(255,250,242,.9)"; ctx.font = "600 22px " + F.sans;
-    sperr("BENJAMIN · " + (fr ? "SUISSE" : "SCHWEIZ"), M, 318, 4);
+    sperr("BENJAMIN · " + ({ fr: "SUISSE", en: "SWITZERLAND" }[sprache()] || "SCHWEIZ"), M, 318, 4);
     sperr("YUMI · OSAKA", halb + 3 + M - 40, 318, 4);
   }
   function angebot() {
