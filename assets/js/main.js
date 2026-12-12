@@ -57,13 +57,26 @@ document.documentElement.classList.add('js');
     items.forEach((el) => el.classList.add('is-in'));
   }
 
-  // Währung automatisch: Geräte in der Schweiz/Liechtenstein CHF, sonst EUR (gleicher Betrag)
+  // Währung automatisch nach Zeitzone des Geräts:
+  // Schweiz/Liechtenstein → CHF, übriges Europa → EUR (gleicher Betrag).
+  // Englische Seiten zeigen sonst USD (eigener Betrag), DE/FR-Seiten sonst EUR.
   let tz = "";
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-  if (!/^Europe\/(Zurich|Vaduz|Busingen)$/.test(tz)) {
-    const PRICE = (document.querySelector(".price-amount") || {}).textContent || "";
+  const en = document.documentElement.lang === "en";
+  const ch = /^Europe\/(Zurich|Vaduz|Busingen)$/.test(tz);
+  const eu = /^Europe\//.test(tz);
+  const cur = ch ? "CHF" : (en && !eu ? "USD" : "EUR");
+  const amountEl = document.querySelector(".price-amount");
+  const EU_PRICE = amountEl ? (amountEl.dataset.euPrice || amountEl.textContent) : "";
+  if (cur !== "USD" && !(cur === "CHF" && !en)) {
+    if (amountEl) amountEl.textContent = EU_PRICE;
     const label = document.querySelector("[data-cur-label]");
-    if (label) label.textContent = "EUR";
-    document.querySelectorAll("[data-price-inline]").forEach((el) => { el.textContent = "EUR " + PRICE; });
+    if (label) label.textContent = cur;
+    document.querySelectorAll("[data-price-inline]").forEach((el) => { el.textContent = cur + " " + EU_PRICE; });
   }
+
+  // Sprachwahl merken: Wer selbst DE/FR/EN anklickt, wird nicht mehr automatisch umgeleitet
+  document.querySelectorAll("a[data-lang]").forEach((a) => a.addEventListener("click", () => {
+    try { localStorage.setItem("tk-lang", a.dataset.lang); } catch (e) {}
+  }));
 })();
