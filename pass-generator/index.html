@@ -1033,9 +1033,13 @@ const QR = (() => {
     if (!r.buchung) fehlt.push("Buchungsnummer");
     if (!r.zeit) fehlt.push("Uhrzeit");
     if (!r.whatsapp) fehlt.push("WhatsApp-Nummer");
-    ntMeldung(`Übernommen. Bitte Sprache, Lage und Erlebnis prüfen${r.kategorie_notion ? ` (Notion-Kategorie: ${r.kategorie_notion})` : ""}.` +
+    const sprachName = { de: "Deutsch", fr: "Französisch", en: "Englisch" };
+    const sprachInfo = /^(de|fr|en)$/.test(r.sprache || "")
+      ? ` Sprache: ${sprachName[r.sprache]} (so hat der Gast das Formular ausgefüllt).`
+      : " Sprache unbekannt (in Notion leer), bitte von Hand wählen.";
+    ntMeldung(`Übernommen.${sprachInfo} Bitte Lage und Erlebnis prüfen${r.kategorie_notion ? ` (Notion-Kategorie: ${r.kategorie_notion})` : ""}.` +
       (fehlt.length ? ` In Notion fehlt: ${fehlt.join(", ")}.` : "") +
-      (vornameGeraten ? ` Vorname geraten («${form.elements.vorname.value}»), bitte prüfen.` : ""), fehlt.length > 0 || vornameGeraten);
+      (vornameGeraten ? ` Vorname geraten («${form.elements.vorname.value}»), bitte prüfen.` : ""), fehlt.length > 0 || vornameGeraten || !r.sprache);
     render();
     nachricht();
     save();
