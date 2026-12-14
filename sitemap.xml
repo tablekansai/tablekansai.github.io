@@ -91,6 +91,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/en"/>
   </url>
   <url>
+    <loc>https://tablekansai.com/guide-boeuf-de-kobe-authentique</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-boeuf-de-kobe-authentique"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kobe-beef-echt-erkennen"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/kobe-beef-real-or-fake"/>
+  </url>
+  <url>
     <loc>https://tablekansai.com/guide-enfants-restaurant-japon</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-enfants-restaurant-japon"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kinder-restaurant-japan"/>
@@ -181,6 +187,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-kaiseki-kappo-omakase"/>
   </url>
   <url>
+    <loc>https://tablekansai.com/kobe-beef-real-or-fake</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/kobe-beef-real-or-fake"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kobe-beef-echt-erkennen"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-boeuf-de-kobe-authentique"/>
+  </url>
+  <url>
     <loc>https://tablekansai.com/kyoto-restaurant-reservation</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/kyoto-restaurant-reservation"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/restaurant-reservieren-kyoto"/>
@@ -215,6 +227,12 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-knigge-japanisches-restaurant"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-etiquette-restaurant-japon"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/japanese-restaurant-etiquette"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/ratgeber-kobe-beef-echt-erkennen</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kobe-beef-echt-erkennen"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-boeuf-de-kobe-authentique"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/kobe-beef-real-or-fake"/>
   </url>
   <url>
     <loc>https://tablekansai.com/ratgeber-restaurant-reservieren-japan</loc>
