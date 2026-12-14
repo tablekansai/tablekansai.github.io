@@ -303,9 +303,9 @@ a.btn { text-decoration: none; text-align: center; }
       </div>
       <details class="vz" id="vz">
         <summary>Vorauszahlung <small>(nur wenn der Anbieter ausschliesslich mit Kreditkarte reserviert)</small></summary>
-        <p class="hint">Wir bezahlen den Anbieter mit unserer Karte, der Gast bezahlt uns Erlebnis + Servicegebühr über einen eigenen Stripe-Link. Umrechnung: Tageskurs + 5 %. Vorlage «03b» vor dem Reservieren schicken, danach 04 mit dem Link.</p>
+        <p class="hint">Kommt automatisch aus Notion (Reservations «Vorauszahlung ¥ / 事前決済額»). Yumi füllt das nur aus, wenn der Anbieter nur mit Kreditkarte reserviert, sonst bleibt es leer. Ablauf: Vorlage 03b (Gast fragen) → Yumi bezahlt mit TK-Karte, Status «Bestätigt» → «Stripe-Link erstellen» → Vorlage 04. Umrechnung: Tageskurs + 5 %.</p>
         <div class="row">
-          <label class="f"><span>Betrag in Yen <small>(ganze Gruppe)</small></span><input name="vz_yen" inputmode="numeric" placeholder="z. B. 44000"></label>
+          <label class="f"><span>Betrag in Yen <small>(aus Notion, ganze Gruppe)</small></span><input name="vz_yen" inputmode="numeric" placeholder="z. B. 44000"></label>
           <div class="f"><span>&nbsp;</span><button type="button" class="btn small" id="vz-link">Stripe-Link erstellen</button></div>
         </div>
         <input type="hidden" name="vz_fix">
@@ -1109,7 +1109,9 @@ const QR = (() => {
     const felder = ["buchung", "gast", "datum", "zeit", "personen", "kategorie", "restaurant", "restaurant_jp", "ort", "erlebnis", "preis", "einheit", "hinweise", "storno", "taxi", "maps", "restaurant_nr", "whatsapp"];
     const buchungVorher = form.elements.buchung.value || "";
     felder.forEach((k) => { if (form.elements[k] && r[k] != null) form.elements[k].value = r[k]; });
-    if (form.elements.vz_yen && buchungVorher !== (r.buchung || "")) { form.elements.vz_yen.value = ""; form.elements.vz_fix.value = ""; }
+    // Vorauszahlung kommt nur aus Notion («Vorauszahlung ¥ / 事前決済額» in Reservations). Leer = keine.
+    if (buchungVorher !== (r.buchung || "")) form.elements.vz_fix.value = "";
+    form.elements.vz_yen.value = r.vorauszahlung > 0 ? String(r.vorauszahlung) : "";
     if (/^(de|fr|en)$/.test(r.sprache || "")) form.elements.sprache.value = r.sprache;
     const ern = ernaehrungZeile(r, SPRACHE(form.elements.sprache?.value));
     if (ern) form.elements.hinweise.value = [ern, (r.hinweise || "").trim()].filter(Boolean).join("\n");
@@ -1134,7 +1136,8 @@ const QR = (() => {
     const sprachInfo = /^(de|fr|en)$/.test(r.sprache || "")
       ? ` Sprache: ${sprachName[r.sprache]} (so hat der Gast das Formular ausgefüllt).`
       : " Sprache unbekannt (in Notion leer), bitte von Hand wählen.";
-    ntMeldung(`Übernommen.${sprachInfo} Bitte Lage und Erlebnis prüfen${r.kategorie_notion ? ` (Notion-Kategorie: ${r.kategorie_notion})` : ""}.` +
+    const vzInfoText = r.vorauszahlung > 0 ? ` Vorauszahlung: ¥${Number(r.vorauszahlung).toLocaleString("de-CH")} (von Yumi mit TK-Karte bezahlt) → für Vorlage 04 «Stripe-Link erstellen» drücken.` : "";
+    ntMeldung(`Übernommen.${sprachInfo}${vzInfoText} Bitte Lage und Erlebnis prüfen${r.kategorie_notion ? ` (Notion-Kategorie: ${r.kategorie_notion})` : ""}.` +
       (fehlt.length ? ` In Notion fehlt: ${fehlt.join(", ")}.` : "") +
       (vornameGeraten ? ` Vorname geraten («${form.elements.vorname.value}»), bitte prüfen.` : ""), fehlt.length > 0 || vornameGeraten || !r.sprache);
     render();
