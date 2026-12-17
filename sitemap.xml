@@ -97,6 +97,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/kobe-beef-real-or-fake"/>
   </url>
   <url>
+    <loc>https://tablekansai.com/guide-ceremonie-du-the-kyoto</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-ceremonie-du-the-kyoto"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-teezeremonie-kyoto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/tea-ceremony-kyoto"/>
+  </url>
+  <url>
     <loc>https://tablekansai.com/guide-enfants-restaurant-japon</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-enfants-restaurant-japon"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-kinder-restaurant-japan"/>
@@ -119,6 +125,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-reserver-restaurant-japon"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-restaurant-reservieren-japan"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/why-booking-restaurants-in-japan-is-hard"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/guide-sushi-omakase-japon</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-sushi-omakase-japon"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-sushi-omakase-japan"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/sushi-omakase-japan-guide"/>
   </url>
   <url>
     <loc>https://tablekansai.com/guide-vegetarien-vegan-japon</loc>
@@ -241,6 +253,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/why-booking-restaurants-in-japan-is-hard"/>
   </url>
   <url>
+    <loc>https://tablekansai.com/ratgeber-sushi-omakase-japan</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-sushi-omakase-japan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-sushi-omakase-japon"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/sushi-omakase-japan-guide"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/ratgeber-teezeremonie-kyoto</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-teezeremonie-kyoto"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-ceremonie-du-the-kyoto"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/tea-ceremony-kyoto"/>
+  </url>
+  <url>
     <loc>https://tablekansai.com/ratgeber-vegetarisch-vegan-japan</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-vegetarisch-vegan-japan"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-vegetarien-vegan-japon"/>
@@ -287,6 +311,18 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/restaurant-reservieren-osaka"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/osaka-restaurant-reservation"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/reserver-un-restaurant-a-osaka"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/sushi-omakase-japan-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/sushi-omakase-japan-guide"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-sushi-omakase-japan"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-sushi-omakase-japon"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/tea-ceremony-kyoto</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/tea-ceremony-kyoto"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-teezeremonie-kyoto"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-ceremonie-du-the-kyoto"/>
   </url>
   <url>
     <loc>https://tablekansai.com/team</loc>
