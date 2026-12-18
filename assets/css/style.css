@@ -770,11 +770,15 @@ textarea.fm-input { resize: vertical; min-height: 92px; line-height: 1.5; }
 .pa-schritte li:nth-child(4) { animation-delay: .18s; } .pa-schritte li:nth-child(5) { animation-delay: .24s; } .pa-schritte li:nth-child(6) { animation-delay: .3s; }
 @keyframes pa-ein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .legal-body .pa-schritte li { animation: none; } }
-.pa-wer { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; margin-right: 8px; vertical-align: 2px; }
+.legal-body .pa-weg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 4px 0 0; }
+.pa-wer { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; }
+.pa-pfeil { color: var(--gold); font-size: 15px; line-height: 1; }
+.pa-und { color: var(--muted); font-size: 12px; }
+.pa-rest { background: transparent; color: var(--muted); border: 1px solid var(--line); }
 .pa-rb { background: #e6e1d2; color: var(--olive); }
 .pa-gast { background: #f0dfe0; color: #8a4f55; }
 .pa-tk { background: var(--brown); color: var(--paper); }
-.legal-body .pa-wann { display: inline; font-size: 13px; color: var(--muted); margin: 0; }
+.legal-body .pa-wann { font-size: 13px; color: var(--muted); margin-left: 6px; }
 .legal-body .pa-schritte h3, .legal-body .pa-karte h3 { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 8px 0 4px; }
 .legal-body .pa-schritte p:last-child { margin: 0; }
 .pa-karten { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 12px; }
