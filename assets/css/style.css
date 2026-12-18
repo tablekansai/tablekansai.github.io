@@ -807,3 +807,8 @@ textarea.fm-input { resize: vertical; min-height: 92px; line-height: 1.5; }
   .legal-body .pa-kontakt p, .pa-kontakt .btn { color: var(--ink); }
   body { font-size: 13px; }
 }
+.pa-muster { margin: 18px 0 22px; max-width: 420px; }
+.pa-muster img { width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 6px 24px rgba(42,35,30,.16); transition: transform .2s; }
+.pa-muster a:hover img { transform: translateY(-2px); }
+.pa-muster figcaption { margin-top: 10px; font-size: 14px; }
+@media print { .pa-muster { max-width: 260px; } }
