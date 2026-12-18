@@ -754,3 +754,52 @@ textarea.fm-input { resize: vertical; min-height: 92px; line-height: 1.5; }
 .ratgeber-liste h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.15; }
 .ratgeber-liste a:hover h2 { color: var(--olive); }
 .ratgeber-liste p { margin-top: 8px; color: var(--muted); max-width: 62ch; }
+
+/* ---------- Partnerseite (Reisebüros, /partner) ---------- */
+.pa-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0 28px; padding: 6px; background: var(--paper-2); border-radius: 10px; }
+.pa-tabs button { font: inherit; font-weight: 600; font-size: 15px; color: var(--muted); background: transparent; border: 0; border-radius: 7px; padding: 14px 12px; cursor: pointer; text-align: center; line-height: 1.3; transition: background .2s, color .2s; }
+.pa-tabs button span { display: block; font-weight: 400; font-size: 13px; margin-top: 2px; }
+.pa-tabs button[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(42,35,30,.12); }
+.pa-tabs button:hover { color: var(--ink); }
+.pa-intro { font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.35; color: var(--olive); margin-bottom: 26px; }
+.legal-body .pa-schritte { list-style: none; margin: 0 0 12px; padding: 0; border: 0; counter-reset: pa; position: relative; }
+.legal-body .pa-schritte::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 1px; background: var(--line); }
+.legal-body .pa-schritte li { counter-increment: pa; position: relative; padding: 0 0 30px 58px; border: 0; animation: pa-ein .45s ease both; }
+.legal-body .pa-schritte li::before { content: counter(pa); position: absolute; left: 0; top: 0; width: 35px; height: 35px; border-radius: 50%; background: var(--paper); border: 1px solid var(--gold); color: var(--gold); font-family: var(--serif); font-size: 18px; line-height: 33px; text-align: center; }
+.pa-schritte li:nth-child(2) { animation-delay: .06s; } .pa-schritte li:nth-child(3) { animation-delay: .12s; }
+.pa-schritte li:nth-child(4) { animation-delay: .18s; } .pa-schritte li:nth-child(5) { animation-delay: .24s; } .pa-schritte li:nth-child(6) { animation-delay: .3s; }
+@keyframes pa-ein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .legal-body .pa-schritte li { animation: none; } }
+.pa-wer { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; margin-right: 8px; vertical-align: 2px; }
+.pa-rb { background: #e6e1d2; color: var(--olive); }
+.pa-gast { background: #f0dfe0; color: #8a4f55; }
+.pa-tk { background: var(--brown); color: var(--paper); }
+.legal-body .pa-wann { display: inline; font-size: 13px; color: var(--muted); margin: 0; }
+.legal-body .pa-schritte h3, .legal-body .pa-karte h3 { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; letter-spacing: 0; text-transform: none; color: var(--ink); margin: 8px 0 4px; }
+.legal-body .pa-schritte p:last-child { margin: 0; }
+.pa-karten { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 12px; }
+.pa-karte { padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius); }
+.pa-karte:first-child { border-color: var(--gold); }
+.legal-body .pa-karte p:last-child { margin: 0; }
+.pa-kontakt { margin-top: 56px; padding: 28px 30px; background: var(--brown); color: var(--paper); border-radius: var(--radius); }
+.pa-kontakt .eyebrow { color: var(--gold); margin-bottom: 8px; }
+.legal-body .pa-kontakt p { color: var(--paper); }
+.pa-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0 !important; }
+.pa-kontakt .btn { background: var(--paper); color: var(--ink); text-decoration: none; }
+.pa-kontakt .btn-light { background: transparent; color: var(--paper); border: 1px solid rgba(244,240,232,.5); font: inherit; font-size: 15px; cursor: pointer; }
+@media (max-width: 640px) {
+  .pa-karten { grid-template-columns: 1fr; }
+  .pa-tabs button { font-size: 14px; padding: 12px 8px; }
+}
+@media print {
+  .site-header, .site-footer, .skip, .pa-tabs, .pa-knoepfe button { display: none !important; }
+  .pa-panel[hidden] { display: block !important; }
+  .pa-panel { break-inside: avoid-page; margin-bottom: 18px; }
+  #pa-empfehlen::before { content: "1 · Weiterempfehlen / Recommandation"; display: block; font-weight: 600; margin-bottom: 10px; }
+  #pa-verkauf::before { content: "2 · Partnerpreis / Tarif partenaire"; display: block; font-weight: 600; margin-bottom: 10px; }
+  .legal-body .pa-schritte li { animation: none; break-inside: avoid; padding-bottom: 16px; }
+  .legal { padding-top: 0; }
+  .pa-kontakt { background: none; color: var(--ink); border: 1px solid var(--line); }
+  .legal-body .pa-kontakt p, .pa-kontakt .btn { color: var(--ink); }
+  body { font-size: 13px; }
+}
