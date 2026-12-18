@@ -788,6 +788,7 @@ textarea.fm-input { resize: vertical; min-height: 92px; line-height: 1.5; }
 .pa-kontakt { margin-top: 56px; padding: 28px 30px; background: var(--brown); color: var(--paper); border-radius: var(--radius); }
 .pa-kontakt .eyebrow { color: var(--gold); margin-bottom: 8px; }
 .legal-body .pa-kontakt p { color: var(--paper); }
+.legal-body .pa-kontakt p a:not(.btn) { color: var(--paper); text-decoration-color: rgba(244,240,232,.6); white-space: nowrap; }
 .pa-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0 !important; }
 .pa-kontakt .btn { background: var(--paper); color: var(--ink); text-decoration: none; }
 .pa-kontakt .btn-light { background: transparent; color: var(--paper); border: 1px solid rgba(244,240,232,.5); font: inherit; font-size: 15px; cursor: pointer; }
@@ -804,7 +805,7 @@ textarea.fm-input { resize: vertical; min-height: 92px; line-height: 1.5; }
   .legal-body .pa-schritte li { animation: none; break-inside: avoid; padding-bottom: 16px; }
   .legal { padding-top: 0; }
   .pa-kontakt { background: none; color: var(--ink); border: 1px solid var(--line); }
-  .legal-body .pa-kontakt p, .pa-kontakt .btn { color: var(--ink); }
+  .legal-body .pa-kontakt p, .legal-body .pa-kontakt p a:not(.btn), .pa-kontakt .btn { color: var(--ink); }
   body { font-size: 13px; }
 }
 .pa-muster { margin: 18px 0 22px; max-width: 420px; }
