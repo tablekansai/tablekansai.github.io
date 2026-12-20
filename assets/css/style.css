@@ -881,3 +881,9 @@ textarea.fm-input { resize: vertical; min-height: 92px; line-height: 1.5; }
   .gochiso-kasten { grid-template-columns: 1fr; }
   .gk-bild { max-width: 170px; }
 }
+
+/* ---------- Ratgeber: «Passend dazu» (verwandt.yml, 2026-12-20) ---------- */
+.verwandt { max-width: 72ch; margin-top: clamp(48px, 6vw, 72px); }
+.verwandt .eyebrow { margin-bottom: 14px; }
+.verwandt .ratgeber-liste a { padding: 20px 0; }
+.verwandt .ratgeber-liste h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); }
