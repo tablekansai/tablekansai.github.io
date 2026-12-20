@@ -1,0 +1,12 @@
+# «Passend dazu»: je Ratgeber zwei verwandte Artikel (nur deutsche Slugs eintragen).
+# build.rb setzt den Block in DE/FR/EN unten in den Artikel; Titel und Text kommen aus
+# den Übersichten ratgeber.html / guide.html / guides.html (dort neue Artikel ohnehin eintragen).
+ratgeber-kaiseki-kappo-omakase: [ratgeber-sushi-omakase-japan, ratgeber-knigge-japanisches-restaurant]
+ratgeber-vegetarisch-vegan-japan: [ratgeber-kinder-restaurant-japan, ratgeber-kaiseki-kappo-omakase]
+ratgeber-knigge-japanisches-restaurant: [ratgeber-sushi-omakase-japan, ratgeber-teezeremonie-kyoto]
+ratgeber-kinder-restaurant-japan: [ratgeber-vegetarisch-vegan-japan, ratgeber-restaurant-reservieren-japan]
+ratgeber-restaurant-reservieren-japan: [ratgeber-hochzeitsreise-japan-restaurant, ratgeber-kobe-beef-echt-erkennen]
+ratgeber-hochzeitsreise-japan-restaurant: [ratgeber-kaiseki-kappo-omakase, ratgeber-teezeremonie-kyoto]
+ratgeber-kobe-beef-echt-erkennen: [ratgeber-restaurant-reservieren-japan, ratgeber-sushi-omakase-japan]
+ratgeber-teezeremonie-kyoto: [ratgeber-knigge-japanisches-restaurant, ratgeber-kaiseki-kappo-omakase]
+ratgeber-sushi-omakase-japan: [ratgeber-knigge-japanisches-restaurant, ratgeber-kobe-beef-echt-erkennen]

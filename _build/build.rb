@@ -285,9 +285,33 @@ gruppe_von = lambda do |slug|
   end
 end
 
+# «Passend dazu» unter Ratgebern (verwandt.yml, Karten aus den Übersichtsseiten)
+require "yaml"
+VERWANDT = YAML.load_file(File.join(__dir__, "verwandt.yml"))
+UEBERSICHT = { "de" => "ratgeber", "fr" => "guide", "en" => "guides" }
+VERWANDT_TITEL = { "de" => "Passend dazu", "fr" => "À lire aussi", "en" => "Related guides" }
+KARTEN = {}
+UEBERSICHT.each_value do |ue|
+  b = seiten.find { |m, _| m[:slug] == ue }&.last or next
+  b.scan(%r{<li><a href="/([a-z0-9-]+)">.*?</a></li>}m) { KARTEN[$1] = $& }
+end
+de_von = lambda do |slug|
+  g = gruppe_von.(slug)
+  g["de"]
+end
+verwandt_block = lambda do |meta|
+  lang = meta[:lang] || "de"
+  ziele = VERWANDT[de_von.(meta[:slug])] or return nil
+  karten = ziele.map { |z| s = gruppe_von.(z)[lang] or abort("verwandt: #{z} fehlt in #{lang}"); KARTEN[s] or abort("verwandt: #{s} fehlt in Übersicht") }
+  %(\n  <aside class="verwandt">\n    <p class="eyebrow">#{VERWANDT_TITEL[lang]}</p>\n    <ul class="ratgeber-liste">\n      #{karten.join("\n      ")}\n    </ul>\n  </aside>\n)
+end
+
 written = []
 seiten.each do |meta, body|
   slug = meta[:slug]
+  if (vb = verwandt_block.(meta)) && body.include?("</article>")
+    body = body.sub("</article>", vb + "</article>")
+  end
   out = File.join(ROOT, "#{slug}.html")
   html = meta[:redirect] ? redirect_html(meta) : page_html(meta, body, gruppe_von.(slug))
   File.write(out, html)
