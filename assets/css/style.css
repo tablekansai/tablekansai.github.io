@@ -887,3 +887,7 @@ textarea.fm-input { resize: vertical; min-height: 92px; line-height: 1.5; }
 .verwandt .eyebrow { margin-bottom: 14px; }
 .verwandt .ratgeber-liste a { padding: 20px 0; }
 .verwandt .ratgeber-liste h2 { font-size: clamp(1.35rem, 2vw, 1.7rem); }
+
+/* Ablauf: Porträt bei Schritt 02 (2026-12-20) */
+.step-face { display: block; width: 52px; height: 52px; margin-top: 14px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(244,240,232,.35); }
+@media (max-width: 720px) { .step-face { width: 40px; height: 40px; } }
