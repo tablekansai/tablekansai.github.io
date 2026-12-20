@@ -25,6 +25,12 @@
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-conditions-de-reservation"/>
   </url>
   <url>
+    <loc>https://tablekansai.com/en-cheat-sheet</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/en-cheat-sheet"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/spickkarte"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-aide-memoire"/>
+  </url>
+  <url>
     <loc>https://tablekansai.com/en-imprint</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/en-imprint"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/impressum"/>
@@ -53,6 +59,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/en"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/fr-aide-memoire</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-aide-memoire"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/spickkarte"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/en-cheat-sheet"/>
   </url>
   <url>
     <loc>https://tablekansai.com/fr-conditions-de-reservation</loc>
@@ -311,6 +323,12 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/restaurant-reservieren-osaka"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/osaka-restaurant-reservation"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/reserver-un-restaurant-a-osaka"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/spickkarte</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/spickkarte"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/en-cheat-sheet"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/fr-aide-memoire"/>
   </url>
   <url>
     <loc>https://tablekansai.com/sushi-omakase-japan-guide</loc>
