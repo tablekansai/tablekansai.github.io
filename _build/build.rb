@@ -57,7 +57,7 @@ T = {
     legal: [["Mentions légales", "/fr-mentions-legales"], ["Politique de confidentialité", "/fr-politique-de-confidentialite"], ["Conditions de réservation", "/fr-conditions-de-reservation"]],
   },
   "en" => {
-    locale: "en_US", home: "/en", team: "/en-team", tally: "/en-request", guide: nil,
+    locale: "en_US", home: "/en", team: "/en-team", tally: "/en-request", guide: ["Guides", "/guides"],
     nav: [["How it works", "/en#ablauf"], ["Dining Pass", "/en#pass"], ["About us", "/en-team"], ["FAQ", "/en#faq"]],
     cta: "Request", contact: "Contact", menu: "Menu", skip: "Skip to content", lang_label: "Language",
     nav_label: "Main navigation", legal_label: "Legal",
@@ -202,7 +202,8 @@ def page_html(meta, body, gruppe)
   dark = meta[:hero] == "dark"
 
   # Bausteine: {{TEIL:name}} fügt _build/teile/name.html ein (z.B. {{TEIL:huerden-de}})
-  body = body.gsub(/\{\{TEIL:([a-z0-9-]+)\}\}/) { File.read(File.join(__dir__, "teile", "#{$1}.html")) }
+  # Bausteine dürfen selbst Bausteine enthalten (z.B. gochiso-kasten-de → gochiso-form-de)
+  3.times { body = body.gsub(/\{\{TEIL:([a-z0-9-]+)\}\}/) { File.read(File.join(__dir__, "teile", "#{$1}.html")) } }
   # Formular-Baukasten: {{FORMULAR:id}} setzt das Formular aus _build/formulare/id.yml ein
   body = body.gsub(/\{\{FORMULAR:([a-z0-9-]+)\}\}/) { Formular.html($1, lang) }
   body = body.gsub("{{TALLY}}", t[:tally]).gsub("{{HOME}}", t[:home]).gsub("{{TEAM}}", t[:team])
