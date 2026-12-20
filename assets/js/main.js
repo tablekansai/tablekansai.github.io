@@ -75,6 +75,18 @@ document.documentElement.classList.add('js');
     document.querySelectorAll("[data-price-inline]").forEach((el) => { el.textContent = cur + " " + EU_PRICE; });
   }
 
+  // GoatCounter: Klicks auf Anfrage bzw. Spickkarte pro Seite zählen (Ereignisse, ohne Cookies),
+  // damit sichtbar bleibt, ob der Newsletter Anfragen verdrängt.
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !window.goatcounter || !window.goatcounter.count) return;
+    let p = "";
+    try { p = new URL(a.href, location.href).pathname; } catch (x) { return; }
+    const art = /^\/(anfrage|fr-demande|en-request)$/.test(p) ? "klick-anfrage"
+              : /^\/(spickkarte|fr-aide-memoire|en-cheat-sheet)$/.test(p) ? "klick-spickkarte" : "";
+    if (art) window.goatcounter.count({ path: art + location.pathname, title: art, event: true });
+  });
+
   // Sprachwahl merken: Wer selbst DE/FR/EN anklickt, wird nicht mehr automatisch umgeleitet
   document.querySelectorAll("a[data-lang]").forEach((a) => a.addEventListener("click", () => {
     try { localStorage.setItem("tk-lang", a.dataset.lang); } catch (e) {}
