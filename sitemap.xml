@@ -139,6 +139,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/why-booking-restaurants-in-japan-is-hard"/>
   </url>
   <url>
+    <loc>https://tablekansai.com/guide-reserver-top-restaurants-kansai</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-reserver-top-restaurants-kansai"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-top-restaurants-kansai-reservieren"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/how-to-book-kansai-top-restaurants"/>
+  </url>
+  <url>
     <loc>https://tablekansai.com/guide-sushi-omakase-japon</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-sushi-omakase-japon"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-sushi-omakase-japan"/>
@@ -173,6 +179,12 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/honeymoon-japan-restaurant"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-hochzeitsreise-japan-restaurant"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-voyage-de-noces-japon-restaurant"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/how-to-book-kansai-top-restaurants</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/how-to-book-kansai-top-restaurants"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-top-restaurants-kansai-reservieren"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-reserver-top-restaurants-kansai"/>
   </url>
   <url>
     <loc>https://tablekansai.com/impressum</loc>
@@ -275,6 +287,12 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-teezeremonie-kyoto"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-ceremonie-du-the-kyoto"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/tea-ceremony-kyoto"/>
+  </url>
+  <url>
+    <loc>https://tablekansai.com/ratgeber-top-restaurants-kansai-reservieren</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://tablekansai.com/ratgeber-top-restaurants-kansai-reservieren"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://tablekansai.com/guide-reserver-top-restaurants-kansai"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tablekansai.com/how-to-book-kansai-top-restaurants"/>
   </url>
   <url>
     <loc>https://tablekansai.com/ratgeber-vegetarisch-vegan-japan</loc>
