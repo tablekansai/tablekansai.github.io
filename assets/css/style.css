@@ -891,3 +891,17 @@ textarea.fm-input { resize: vertical; min-height: 92px; line-height: 1.5; }
 /* Ablauf: Porträt bei Schritt 02 (2026-12-20) */
 .step-face { display: block; width: 52px; height: 52px; margin-top: 14px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(244,240,232,.35); }
 @media (max-width: 720px) { .step-face { width: 40px; height: 40px; } }
+
+/* ---------- Auswertung: Einheiten-Grafik (Datenstück, 2026-12-24) ---------- */
+.daten-grafik { margin: 18px 0 28px; padding: clamp(20px, 3vw, 28px); background: var(--paper-2); border-radius: var(--radius); }
+.daten-grafik figcaption { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+.einheiten { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.einheiten li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin: 0; padding: 0; }
+.einheiten li::before { content: none; }
+.eh-label { font-size: 15px; }
+.eh-wert { font-family: var(--serif); font-size: 1.6rem; line-height: 1; }
+.eh-punkte { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(40, 1fr); gap: 2px; }
+.eh-punkte i { aspect-ratio: 1; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--line); }
+.eh-punkte i.an { background: var(--shu); box-shadow: none; }
+.daten-quelle { margin: 18px 0 0; font-size: 12px; color: var(--muted); }
+.einheiten, .einheiten li { border: 0; }
