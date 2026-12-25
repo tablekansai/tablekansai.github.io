@@ -905,3 +905,6 @@ textarea.fm-input { resize: vertical; min-height: 92px; line-height: 1.5; }
 .eh-punkte i.an { background: var(--shu); box-shadow: none; }
 .daten-quelle { margin: 18px 0 0; font-size: 12px; color: var(--muted); }
 .einheiten, .einheiten li { border: 0; }
+.artikel-zitat { margin: 40px 0 8px; padding: 4px 0 4px 26px; border-left: 3px solid var(--shu); }
+.artikel-zitat p { font-family: var(--serif); font-size: clamp(1.3rem, 2vw, 1.6rem); line-height: 1.35; }
+.artikel-zitat footer { margin-top: 12px; font-size: 13px; color: var(--muted); }
