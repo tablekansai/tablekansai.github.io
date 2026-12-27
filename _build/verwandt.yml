@@ -10,4 +10,5 @@ ratgeber-hochzeitsreise-japan-restaurant: [ratgeber-kaiseki-kappo-omakase, ratge
 ratgeber-kobe-beef-echt-erkennen: [ratgeber-restaurant-reservieren-japan, ratgeber-sushi-omakase-japan]
 ratgeber-teezeremonie-kyoto: [ratgeber-knigge-japanisches-restaurant, ratgeber-kaiseki-kappo-omakase]
 ratgeber-sushi-omakase-japan: [ratgeber-knigge-japanisches-restaurant, ratgeber-kobe-beef-echt-erkennen]
-ratgeber-top-restaurants-kansai-reservieren: [ratgeber-restaurant-reservieren-japan, ratgeber-sushi-omakase-japan]
+ratgeber-top-restaurants-kansai-reservieren: [ratgeber-chatgpt-restaurant-reservieren-japan, ratgeber-restaurant-reservieren-japan]
+ratgeber-chatgpt-restaurant-reservieren-japan: [ratgeber-top-restaurants-kansai-reservieren, ratgeber-restaurant-reservieren-japan]
